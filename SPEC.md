@@ -1,8 +1,8 @@
-# Neumorphism UI Standard (v1.1.0)
+# Neumorphism UI Standard (v1.2.0)
 
 An enterprise-grade, accessible **Hybrid Neumorphism** design standard modeled on Material Design 3 (component specs), IBM Carbon (state matrices), Apple HIG (materiality & light), Adobe Spectrum (dark-first creative tooling), Atlassian (semantic tokens), GOV.UK (strict usage guardrails), and the W3C Design Tokens Format Module.
 
-**Single Source of Truth:** All color, shadow, elevation, spacing, radius, and motion values live in `tokens.json`. Run `python3 scripts/build.py` to regenerate `tokens.css`, `qt-quick-tokens.js`, and `tokens-data.js`, and `python3 scripts/build.py --check` in CI to guarantee zero drift.
+**Single Source of Truth:** All color, shadow, elevation, spacing, radius, and motion values live in `tokens.json`. Run `python3 scripts/build.py` to regenerate `tokens.css`, `qt-quick-tokens.js`, and `tokens-data.js`, and `python3 scripts/build.py --check` in CI to guarantee zero drift and the contrast rules below. The standard changes before a product diverges from it: see [How this standard evolves](#8-how-this-standard-evolves) and [DECISIONS.md](DECISIONS.md).
 
 ---
 
@@ -13,7 +13,7 @@ Neumorphism is **garnish, not navigation**. Soft extrusion mimics sculpted physi
 ### When to Use
 - **Hardware-inspired creative & DSP controls:** audio mixers, rotary knobs, faders, transport buttons, parameter pads (e.g., Fugue).
 - **Calm, focused panels:** smart-home switches, thermostat/media cards, compact status tiles with generous whitespace.
-- **Tactile secondary controls:** secondary buttons, segmented toggles, recessed input wells — paired with a whisper-soft translucent edge at rest; High-Contrast mode upgrades them to crisp 2px solid borders.
+- **Tactile secondary controls:** secondary buttons, segmented toggles, recessed input wells. High-Contrast mode replaces the depth with 2px solid borders.
 
 ### When NOT to Use (Hard Prohibitions)
 - **Primary Calls to Action (CTAs):** Primary actions MUST be flat, solid-filled accent buttons (`.neu-btn-primary`), never soft-extruded surface-colored buttons.
@@ -27,23 +27,23 @@ Neumorphism is **garnish, not navigation**. Soft extrusion mimics sculpted physi
 ## 2. Material Physics & Light Model
 
 1. **Single Global Light Source:** Top-left (`145deg`). Every control on the page obeys the same light vector; never mix opposing light directions.
-2. **Matching Surface Law:** An extruded control shares the exact base surface (`--neu-surface`) of its parent container. Tinted panels override `--neu-surface` on the container (`[data-neu-surface]`) so children re-derive shadows automatically via relative OKLCH.
-3. **Elevation Ladder:**
-   - `sunken`: Recessed into the canvas (`inset` dark top-left + light bottom-right). Used for text inputs, toggle tracks, slider tracks, and active/pressed buttons.
-   - `flat`: Flush with the canvas (`box-shadow: none`). Used for reading areas, primary flat CTAs, and `prefers-contrast: more`.
-   - `raised-sm`: Tight elevation (`1px` contact + `3px` medium pair + `1px` top rim). Used for compact pills, active segmented tabs, and list controls.
-   - `raised-md`: Standard elevation (`1px` contact + `4px` medium + `10px/12px` wide pair + `1px` top rim). Used for cards, secondary buttons, and hardware knobs.
-   - `raised-lg`: Hover lift or hero panel (`2px` contact + `6px` medium + `14px/16px` wide pair). Crossfaded via pseudo-element `opacity` on `:hover` — never animate `box-shadow` directly.
-4. **Convex & Concave Faces:** Subtle `145deg in oklab` face gradients (`+/- 0.02–0.025 L`) model gentle curvature without degrading text contrast.
-5. **Dark-Mode Asymmetry & Top Specular Rim:**
-   - Never use pure black (`#000000`) as a dark canvas; use mid-dark `oklch(0.28 0.015 260)` (`#242930`) so downward shadows have headroom.
-   - In dark mode, low absolute luminance (`Y ~ L^3`) reduces outer shadow visibility. The **1px top inner specular rim** (`--neu-rim` at `+0.22 L`, 40% chroma) becomes the primary top-edge cue, paired with higher dark-shadow alpha (`0.85`).
+2. **Three surfaces:** the **canvas** (`--neu-surface`: the desktop or page), the **raised surface** (`--neu-surface-raised`: cards and floating surfaces such as menus, modals and tooltips) and the **well** (`--neu-surface-sunken`: fields, tracks, strips, the current row). Floating windows and menus stand apart from what is behind them by tone as well as shadow.
+3. **Matching Surface Law:** a control has the surface of the container it sits on. `.neu-card`, `.neu-menu`, `.neu-modal`, `.neu-tooltip`, `.neu-surface-sunken` and `.neu-card-concave` set `--neu-surface` for their children. A tinted panel sets `--neu-surface` on a `[data-neu-surface]` container, so its shadows re-derive.
+4. **Elevation Ladder:**
+   - `sunken`: Recessed (`inset` dark top-left + light bottom-right). Fields, toggle tracks, slider grooves, pressed buttons, the current row.
+   - `flat`: Flush (`box-shadow: none`). Reading areas, primary CTAs, high contrast.
+   - `raised-sm`: Tight elevation (`1px` contact + `3px` pair). Compact pills, the chosen segment, knobs.
+   - `raised-md`: Standard elevation (`1px` contact + `4px` + `10px/12px` wide pair). Cards, secondary buttons.
+   - `raised-lg`: Hover lift or hero panel. Crossfaded via pseudo-element `opacity` on `:hover`; never animate `box-shadow` directly.
+5. **Edges:** raised cards and raised buttons have **no edge line** at rest, neither a border nor an inset top rim. A soft outline (`--neu-border-control`, about 1.8:1) is drawn only on wells whose shape is their one cue: fields, sliders, switches, checkboxes, radios and meters.
+6. **Faces:** cards and floating surfaces are flat. Controls have a subtle `145deg` convex face (`+/- 0.02–0.025 L`) derived from their container's surface.
+7. **Dark mode:** never pure black; the canvas is `#1f2329`, so downward shadows have headroom. Depth comes from the tone step to the raised surface and a stronger dark shadow (alpha `0.85`).
 
 ---
 
 ## 3. Semantic & Perceptual Token System (OKLCH)
 
-HSL and HSV lightness are not perceptually uniform (and Qt's `Color.lighter()` uses HSV). All tokens are defined in **OKLCH** with explicit highlight chroma tapering (`55%` for highlights, `40%` for rims, `80%` for convex faces) to prevent gamut clipping, plus precomputed sRGB fallbacks in `tokens.json`.
+HSL and HSV lightness are not perceptually uniform (and Qt's `Color.lighter()` uses HSV). Colour tokens are written in **OKLCH** with an sRGB fallback that renders the same colour (`scripts/contrast.py` checks it).
 
 ### Relative OKLCH Derivation (CSS Color 5)
 ```css
@@ -51,31 +51,66 @@ HSL and HSV lightness are not perceptually uniform (and Qt's `Color.lighter()` u
 --neu-lo:      oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-dark), 1)  calc(c * 0.90) h);
 --neu-face-hi: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-face), 1)  calc(c * 0.80) h);
 --neu-face-lo: oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-face), 1)  c h);
---neu-rim:     oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-rim), 1)   calc(c * 0.40) h);
 ```
+Shadows derive from the canvas (or a `[data-neu-surface]` panel); faces derive from the surface of the control's container.
 
-| Token | Light Mode (OKLCH / sRGB) | Dark Mode (OKLCH / sRGB) | High-Contrast | Role |
+| Token | Light | Dark | High-Contrast | Role |
 |---|---|---|---|---|
-| `--neu-surface` | `oklch(0.92 0.015 260)` / `#e0e5ec` | `oklch(0.28 0.015 260)` / `#242930` | `#ffffff` | Primary canvas & raised base |
-| `--neu-surface-sunken` | `oklch(0.895 0.015 260)` / `#d6dce5` | `oklch(0.23 0.015 260)` / `#1b1f25` | `#f2f4f7` | Recessed well / input fill |
-| `--neu-hi` | `+0.05 L, 0.55 C` / `#f5f8fc` | `+0.10 L, 0.55 C` / `#3d444f` | `none` | Top-left outer highlight |
-| `--neu-lo` | `-0.08 L, 0.90 C` / `#c2cad6` | `-0.08 L, 0.90 C` / `#13161b` | `none` | Bottom-right outer shadow |
-| `--neu-rim` | `+0.07 L, 0.40 C` / `#fcfdff` | `+0.22 L, 0.40 C` / `#616873` | `none` | 1px top inner specular bevel |
-| `--neu-border-control` | `oklch(0.76 0.015 260 / 0.45)` / `rgba(164, 175, 192, 0.45)` | `oklch(0.46 0.015 260 / 0.45)` / `rgba(96, 106, 120, 0.45)` | `#101828` (2px) | Whisper-soft translucent edge on interactive controls at rest (never a hard dark outline) |
-| `--neu-text-primary` | `oklch(0.25 0.015 260)` / `#1f242b` | `oklch(0.95 0.01 260)` / `#edf0f5` | `#000000` | Primary labels (>= 10:1) |
-| `--neu-focus-ring` | `oklch(0.55 0.19 42)` / `#d9480f` | `oklch(0.76 0.16 50)` / `#ff944d` | `#0038ff` | 3px `:focus-visible` outline |
+| `--neu-surface` | `#e3e7ed` | `#1f2329` | `#ffffff` | Canvas |
+| `--neu-surface-raised` | `#eceff3` | `#282c34` | `#ffffff` | Cards and floating surfaces |
+| `--neu-surface-sunken` | `#e3e7ed` | `#1f2329` | `#f2f4f7` | Wells and the current row |
+| `--neu-hi` | `#fcfeff` (`+0.07 L`) | `#393c3f` (`+0.10 L`) | none | Top-left outer highlight |
+| `--neu-lo` | `#c9cdd2` (`-0.08 L`) | `#0d1116` (`-0.08 L`) | none | Bottom-right outer shadow |
+| `--neu-border-control` | `#a9b4c4` | `#4a515e` | `#101828` (2px) | Soft outline on wells only |
+| `--neu-text-primary` | `#1f242b` | `#eceff4` | `#000000` | Labels, body text |
+| `--neu-text-secondary` | `#566070` | `#9aa3b2` | `#1d2939` | Metadata, helper text |
+| `--neu-accent` | `#ff6a2b` | `#ff7a3d` | `#a93a0a` | Accent as a **fill** |
+| `--neu-on-accent` | `#1f242b` | `#1f2329` | `#ffffff` | Ink on the fill |
+| `--neu-accent-text` | `#a93a0a` | `#ff9a66` | `#a93a0a` | Accent as **text**, icon, ring, thin marker |
+| `--neu-focus-ring` | accent text | accent text | `#0038ff` | `:focus-visible` outline |
+
+### Two accents per hue
+A colour bright enough to read as a fill does not read as text, so every hue has both. Use `--neu-accent` only for filled shapes (primary CTA, switch, slider and progress fill, checked boxes and radios), with `--neu-on-accent` on top. Use `--neu-accent-text` wherever accent colours text, icons, rings and thin markers (underlines, current-row bars, spinner arcs, a hovered scrollbar thumb).
+
+| Hue (`data-accent`) | Light: text / fill / ink | Dark: text / fill / ink |
+|---|---|---|
+| `orange` (default) | `#a93a0a` / `#ff6a2b` / `#1f242b` | `#ff9a66` / `#ff7a3d` / `#1f2329` |
+| `indigo` | `#3452d1` / `#3b5bdb` / `#ffffff` | `#7d99ff` / `#748ffc` / `#0f1420` |
+| `emerald` | `#006d4b` / `#0c7c59` / `#ffffff` | `#38d9a9` / `#38d9a9` / `#0a1c16` |
+| `amber` | `#954c00` / `#a35800` / `#ffffff` | `#f59f00` / `#f59f00` / `#1c1304` |
+
+High contrast uses the light text colour as both fill and text, with white ink.
 
 ---
 
 ## 4. Accessibility & Contrast Contract
 
-- **Moulded surfaces first:** Raised cards, sunken wells, and moulded controls MUST NOT carry hard dark outlines. Depth comes from multi-layered shadows, the subtle convex face gradient, and the 1px inner top specular rim.
-- **Interactive edges:** Interactive controls keep a whisper-soft translucent `1px solid var(--neu-border-control)` edge at rest, a crisp `3px` `:focus-visible` ring, and dual-cue active/pressed states (sunken shadow + `--neu-border-strong` + accent change). High-Contrast mode (`data-theme="high-contrast"` and `@media (prefers-contrast: more)`) automatically draws `2px solid` borders so every boundary is unmistakable.
-- **WCAG AA Text Contrast:** Primary text >= 4.5:1 (our tokens achieve >= 10:1); secondary text >= 4.5:1 (tokens achieve >= 5.2:1).
-- **Dual State Cues:** Pressed/selected states MUST NOT rely on shadow inversion alone; combine inset shadow + border darkening (`--neu-border-strong`) + accent color/icon or label change.
-- **Focus Visibility:** Universal `outline: 3px solid var(--neu-focus-ring); outline-offset: 3px` on `:focus-visible` (and `[data-force-focus-visible="true"]` for visual QA).
-- **High-Contrast Fallback (`@media (prefers-contrast: more)`):** Automatically strips all soft shadows (`none`), flattens face gradients, and upgrades borders to `2px solid #101828` on `#ffffff`.
-- **Reduced Motion & GPU Performance:** Respect `@media (prefers-reduced-motion: reduce)`. Never animate `box-shadow` directly; crossfade pre-painted pseudo-element `opacity` (`::before` for hover, `::after` for pressed). Leave padding inside scroll containers so outer shadows are not clipped.
+`python3 scripts/build.py --check` measures the first three for every theme and hue.
+
+- **Text:** every text colour is >= 4.5:1 on every surface it may sit on (canvas, raised, well, control faces, the pointer tint, status tints, accent badges). Ink on an accent fill is >= 4.5:1.
+- **Focus ring:** >= 3:1 against what it sits on. **3px at 3px offset** where there is room. In dense rows, lists and bars it is **2px on the control's own edge** (`outline-offset: -2px`): an offset ring is clipped by lists and overlaps neighbours a few pixels away. On an accent-filled control with no room for an offset ring, draw it in `--neu-on-accent`.
+- **Resting boundaries are below 3:1 by choice.** Shadows and the soft outline (about 1.8:1) do not meet WCAG 2.2 SC 1.4.11 on their own. A control must therefore be identifiable by its label, icon or value text at >= 4.5:1. **High-contrast mode is what gives >= 3:1 boundaries** (the check measures those too).
+- **Accent fills are also below 3:1** against light surfaces (orange: about 2.3:1 to 2.5:1). State must not rest on the fill's edge alone: a slider or progress bar shows its value as text, a switch moves its knob, a checkbox or radio draws a mark in ink.
+- **Hierarchy:** never lower text opacity to make hierarchy if the result is under 4.5:1; use `--neu-text-secondary`. Disabled text is the one exception.
+- **Dual state cues:** a pressed or selected state is never shadow alone: sunk (or raised, in a strip) **and** accent label, icon or marker.
+- **High contrast:** `@media (prefers-contrast: more)` and `data-theme="high-contrast"` turn depth off and draw 2px borders; a pressed button gains a second ring. **Where the platform has no `prefers-contrast` signal, ship it as a separate theme** with depth off and 2px borders.
+- **Escape:** any menu or popup, right-click menus included, closes on `Escape`.
+- **Reduced Motion & GPU Performance:** respect `@media (prefers-reduced-motion: reduce)`. Never animate `box-shadow` directly; crossfade pre-painted pseudo-element `opacity`. Leave padding inside scroll containers so outer shadows are not clipped.
+
+### Selection (the one rule)
+| What is being shown | Treatment |
+|---|---|
+| **One of several choices** (segmented control) | One sunk strip with the chosen item **raised**, accent text |
+| **On / off** (toggle button, icon button, chip) | The control itself **sunk**, accent text or icon |
+| **Current page or row** (navigation, content tabs, menu, list, table) | **Sunk**, accent label |
+
+- A **taskbar or workspace strip** is one of several: the active item is raised with an accent mark; items are flat at rest and rise on hover.
+- Form marks show their state in the mark itself: switch, checkbox and radio use the accent fill.
+
+### Rows
+- A menu or list has **one current row, and it is sunk**. Never two sunk rows.
+- Where pointer and keyboard share one highlight, that highlight **is** the current row.
+- Where a list has a separate selection, pointing gives only the **6% tint** (`--neu-text-primary` at 6%); pointing at the current row leaves it sunk.
 
 ---
 
@@ -83,43 +118,45 @@ HSL and HSV lightness are not perceptually uniform (and Qt's `Color.lighter()` u
 
 | Component | Class | Rest | Hover (`@media (hover: hover)`) | Active / Pressed / Selected | Focus-Visible | Disabled |
 |---|---|---|---|---|---|---|
-| **Surface / Card** | `.neu-card` | `raised-md`, `1px --neu-border-control`, convex gradient | Static (no hover lift unless interactive) | N/A (use `.neu-card-concave` for recessed wells) | N/A | N/A |
-| **Primary Flat CTA** | `.neu-btn-primary` | Solid `--neu-accent`, `--neu-on-accent` text, `flat` | `brightness(1.08)` | `translateY(1px)`, `brightness(0.95)` | `3px --neu-focus-ring` (`offset: 3px`) | `opacity: 0.55`, `not-allowed` |
-| **Secondary Soft Button** | `.neu-btn-soft` | `raised-md`, `1px --neu-border-control`, convex face | Crossfade `::before` (`raised-lg`) | `::after` (`sunken` + concave face), `--neu-border-strong`, `--neu-accent` text | `3px --neu-focus-ring` | `opacity: 0.55`, `box-shadow: none` |
-| **Inset Text Input** | `.neu-input` | `--neu-surface-sunken`, `sunken`, `1px --neu-border-control` | Border remains >= 3:1 | Typing cursor + high-contrast text | `3px --neu-focus-ring` | `opacity: 0.55`, `box-shadow: none` |
-| **Toggle Switch** | `.neu-toggle` | Sunken pill track, raised thumb at `x=0` | Cursor pointer | Solid `--neu-accent` track, thumb at `x=26px`, white thumb | `3px --neu-focus-ring` | `opacity: 0.55`, `not-allowed` |
-| **Segmented Tabs** | `.neu-segmented` | Sunken container, transparent unselected items | Text darkens | Active item: `--neu-surface`, `raised-sm`, `--neu-border-control`, `--neu-accent` label | `3px --neu-focus-ring` | `opacity: 0.55` |
-| **Slider / Rotary Knob** | `.neu-slider` | Sunken pill track, `--neu-accent` thumb with `2px --neu-surface` ring | Cursor pointer | Live numeric value readout + thumb tracking | `3px --neu-focus-ring` | `opacity: 0.55` |
+| **Surface / Card** | `.neu-card` | Flat `--neu-surface-raised`, `raised-md`, no edge | Static (no hover lift unless interactive) | N/A (use `.neu-card-concave` for recessed wells) | N/A | N/A |
+| **Primary Flat CTA** | `.neu-btn-primary` | Solid `--neu-accent`, `--neu-on-accent` text, `flat` | `brightness(1.08)` | `translateY(1px)`, `brightness(0.95)` | 3px ring, 3px offset | `opacity: 0.55`, `not-allowed` |
+| **Secondary Soft Button** | `.neu-btn-soft` | `raised-md`, convex face, no edge | Crossfade `::before` (`raised-lg`) | `::after` (`sunken` + concave face), `--neu-accent-text` | 3px ring, 3px offset | `opacity: 0.55`, `box-shadow: none` |
+| **Inset Text Input** | `.neu-input` | Well, `sunken`, soft outline | — | Caret + text | 3px ring, 3px offset | `opacity: 0.55`, `box-shadow: none` |
+| **Toggle Switch** | `.neu-toggle` | Sunk groove with soft outline, raised knob in the surface colour at `x=0` | Cursor pointer | `--neu-accent` groove, knob at `x=26px`, still in the surface colour | 3px ring, 3px offset | `opacity: 0.55`, `not-allowed` |
+| **Segmented Control** | `.neu-segmented` | Sunk strip, no edge, transparent unselected items | — | Chosen item: raised (`raised-sm`), `--neu-accent-text` | 2px on the item's edge | `opacity: 0.55` |
+| **Slider** | `.neu-slider` | Sunk groove with soft outline, `--neu-accent` fill up to `--neu-value`, raised knob in the surface colour; **value shown as text** | Cursor pointer | Live value readout + knob tracking | 3px ring, 3px offset | `opacity: 0.55` |
+
+Set `--neu-value` (`0%`–`100%`) on the slider from script; CSS cannot read a range input's value.
 
 ---
 
-## 5b. Basic UI Kit (v1.1.0) — Every Basic Element
+## 5b. Basic UI Kit — Every Basic Element
 
-All kit components are scoped under `.neu-root` and consume only generated `--neu-*` variables. New token groups in `tokens.json`: `theme.*.status` (`success`, `successSoft`, `warning`, `warningSoft`, `danger`, `dangerSoft`, `info`, `infoSoft`), `theme.*.scrollbar` (`size`, `thumbSize`, `track`, `thumb`, `thumbHover`), and `component` (`divider.groove`, `overlay.backdrop`, `overlay.shadow`, `tooltip.background`, `tooltip.text`). `scripts/build.py` emits them as `--neu-success`, `--neu-success-soft`, … `--neu-scrollbar-*`, `--neu-divider-groove`, `--neu-backdrop`, `--neu-shadow-overlay`, `--neu-tooltip-bg`, `--neu-tooltip-text`, and into `qt-quick-tokens.js` (`t.success`, `t.scrollbarThumb`, …, `NeuTokens.COMPONENTS`).
+All kit components are scoped under `.neu-root` and consume only generated `--neu-*` variables. New token groups in `tokens.json`: `theme.*.status` (`success`, `successSoft`, `warning`, `warningSoft`, `danger`, `dangerSoft`, `info`, `infoSoft`), `theme.*.scrollbar` (`size`, `thumbSize`, `track`, `thumb`, `thumbHover`), and `component` (`divider.groove`, `overlay.backdrop`, `overlay.shadow`, `overlay.modalShadow`, `tooltip.background`, `tooltip.text`). `scripts/build.py` emits them as `--neu-success`, `--neu-success-soft`, … `--neu-scrollbar-*`, `--neu-divider-groove`, `--neu-backdrop`, `--neu-shadow-overlay`, `--neu-shadow-modal`, `--neu-tooltip-bg`, `--neu-tooltip-text`, and into `qt-quick-tokens.js` (`t.success`, `t.scrollbarThumb`, …, `NeuTokens.COMPONENTS`).
 
 | Component | Class / Markup | Rest | Hover | Active / Selected / Checked | Focus-Visible | Disabled | High-Contrast |
 |---|---|---|---|---|---|---|---|
-| **Scrollbar** | `.neu-scroll` on any scroll container | Sunken track well (`--neu-scrollbar-track`), moulded pill thumb (`--neu-scrollbar-thumb`) | Thumb turns `--neu-scrollbar-thumb-hover` (orange) | Thumb orange while dragging | Container ring when focusable | N/A | Solid dark thumb on flat track with 1px border |
-| **Icon Button** | `.neu-btn-icon` (+ `aria-label`) | 44px raised circle, `raised-sm`, convex face, soft edge | Icon turns `--neu-accent` | Sunken `::after`, `--neu-border-strong`, accent icon (`aria-pressed="true"`) | `3px --neu-focus-ring` | `opacity: 0.55` | Flat, 2px border |
-| **Textarea** | `.neu-textarea` | Sunken well, soft edge, vertical resize | — | Caret + text | `3px --neu-focus-ring` | `opacity: 0.55` | 2px border |
+| **Scrollbar** | `.neu-scroll` on any scroll container | Sunken track well (`--neu-scrollbar-track`), moulded pill thumb (`--neu-scrollbar-thumb`) | Thumb turns `--neu-scrollbar-thumb-hover` (orange text accent) | Thumb orange while dragging | Container ring when focusable | N/A | Solid dark thumb on flat track with 1px border |
+| **Icon Button** | `.neu-btn-icon` (+ `aria-label`) | 44px raised circle, `raised-sm`, convex face, no edge | Icon turns `--neu-accent-text` | Sunken `::after`, accent-text icon (`aria-pressed="true"`) | 3px ring, 3px offset | `opacity: 0.55` | Flat, 2px border; pressed adds a second ring |
+| **Textarea** | `.neu-textarea` | Sunken well, soft outline, vertical resize | — | Caret + text | 3px ring, 3px offset | `opacity: 0.55` | 2px border |
 | **Select** | `.neu-select` | Sunken well + chevron SVG data URI (theme-aware stroke) | — | Native popup | `3px --neu-focus-ring` | `opacity: 0.55` | 2px border |
 | **Search / Input Group** | `.neu-input-group` > `.neu-input-group-icon` + `.neu-input` | Sunken input with prefix icon inside the well | — | Caret | `3px --neu-focus-ring` | `opacity: 0.55` | 2px border |
 | **Validation** | `.neu-input-error`, `.neu-input-success`, `.neu-error-text`, `.neu-success-text`, `.neu-help` | Helper text in `--neu-text-secondary` | — | Error: `--neu-danger` border + 3px inset left bar + message with glyph; Success: `--neu-success` equivalent. Pair with `aria-invalid` / `aria-describedby`. | `3px --neu-focus-ring` | — | Status colors darkened |
-| **Dropdown Menu** | `.neu-dropdown` > trigger (`aria-haspopup`, `aria-expanded`) + `.neu-menu` > `.neu-menu-item` | Raised floating menu (`--neu-shadow-overlay`), no hard outline | Item tint 6% text color | Selected item: sunken, accent label + check mark | `3px --neu-focus-ring` | `aria-disabled="true"` item `opacity: 0.55` | Flat, 2px border |
-| **Content Tabs** | `.neu-tabs` > `.neu-tab[role=tab]` + `.neu-tabpanel` | Etched baseline seam, secondary labels | Label darkens | Selected: accent label + 3px accent underline | `3px --neu-focus-ring` | `opacity: 0.55` | 2px baseline |
-| **Checkbox** | `input[type=checkbox].neu-checkbox` | Sunken square well (7px radius) | — | Checked: orange fill + `--neu-on-accent` check; indeterminate: orange fill + dash | `3px --neu-focus-ring` | `opacity: 0.55` | 2px border; checked keeps accent fill |
-| **Radio** | `input[type=radio].neu-radio` | Sunken circular well | — | Checked: orange fill + `--neu-on-accent` dot | `3px --neu-focus-ring` | `opacity: 0.55` | 2px border |
-| **Progress Bar** | `.neu-progress` > `.neu-progress-fill` (or `progress.neu-progress`) | Sunken pill trough | — | Orange fill with soft top sheen; set `role="progressbar"` + `aria-valuenow` | — | — | Flat trough, 2px border |
-| **Spinner** | `.neu-spinner`, `.neu-spinner-sm` | Ring in `--neu-lo` with orange leading arcs, 0.8s rotation | — | — | — | — | Grey ring + orange arcs; `prefers-reduced-motion` stops rotation and uses a dashed ring |
-| **Badge / Chip** | `.neu-badge`, `.neu-badge-accent`, `.neu-badge-success`, `.neu-badge-warning`, `.neu-badge-danger`, `.neu-badge-info`, `button.neu-chip` | Neutral: `raised-sm` pill; semantic: sunken tinted pill with status-colored label + dot | Chip hover | Chip `aria-pressed="true"`: sunken + accent | `3px --neu-focus-ring` | `opacity: 0.55` | Flat, 2px border |
-| **Alert / Callout** | `.neu-alert` + `.neu-alert-info/-success/-warning/-danger` | Flat surface, 4px left accent bar in status color, soft status tint fading right, status icon + title | — | — | — | — | White, 2px border, accent bar kept |
+| **Dropdown Menu** | `.neu-dropdown` > trigger (`aria-haspopup`, `aria-expanded`) + `.neu-menu` > `.neu-menu-item` | Flat raised surface (`--neu-shadow-overlay`), no edge | Item 6% tint (not on the current row) | Current item: sunk, accent-text label + check mark | 2px on the item's edge | `aria-disabled="true"` item `opacity: 0.55` | Flat, 2px border |
+| **Content Tabs** | `.neu-tabs` > `.neu-tab[role=tab]` + `.neu-tabpanel` | Etched baseline seam, secondary labels | Label darkens | Selected (current page): sunk, accent-text label + 3px marker | 2px on the tab's edge | `opacity: 0.55` | 2px baseline; selected has a 2px border |
+| **Checkbox** | `input[type=checkbox].neu-checkbox` | Sunken square well (7px radius), soft outline | — | Checked: accent fill + `--neu-on-accent` check; indeterminate: fill + dash | 3px ring, 3px offset | `opacity: 0.55` | 2px border; checked keeps accent fill |
+| **Radio** | `input[type=radio].neu-radio` | Sunken circular well, soft outline | — | Checked: accent fill + `--neu-on-accent` dot | 3px ring, 3px offset | `opacity: 0.55` | 2px border |
+| **Progress Bar** | `.neu-progress` > `.neu-progress-fill` (or `progress.neu-progress`) | Sunken pill trough, soft outline | — | Accent fill with soft top sheen; set `role="progressbar"` + `aria-valuenow`, show the value as text | — | — | Flat trough, 2px border |
+| **Spinner** | `.neu-spinner`, `.neu-spinner-sm` | Ring in `--neu-lo` with accent-text leading arcs, 0.8s rotation | — | — | — | — | Grey ring + accent arcs; `prefers-reduced-motion` stops rotation and uses a dashed ring |
+| **Badge / Chip** | `.neu-badge`, `.neu-badge-accent`, `.neu-badge-success`, `.neu-badge-warning`, `.neu-badge-danger`, `.neu-badge-info`, `button.neu-chip` | Neutral: `raised-sm` pill, no edge; semantic: sunken tinted pill with status-colored label + dot; accent: accent-text on a 10% fill tint | Chip hover | Chip `aria-pressed="true"`: sunk + accent text | 3px ring, 3px offset | `opacity: 0.55` | Flat, 2px border |
+| **Alert / Callout** | `.neu-alert` + `.neu-alert-info/-success/-warning/-danger` | Flat surface, 4px left accent bar in status color, soft status tint fading right, status icon + title, primary-text body | — | — | — | — | White, 2px border, accent bar kept |
 | **Etched Divider** | `hr.neu-divider`, `.neu-divider-vertical` | 2px groove: 1px dark line (`--neu-lo`) + 1px light line (`--neu-hi`) | — | — | — | — | 2px solid line |
-| **Data Table** | `.neu-table-wrap.neu-scroll` > `table.neu-table` | Flat reading surface, never raised per cell; sticky sunken header; etched row seams | Row tint 4% | `tr[aria-selected="true"]` accent tint | Wrapper ring when focusable | — | 2px borders |
-| **Navigation List** | `nav.neu-nav` > `.neu-nav-item` | Flat list, secondary labels | Item tint 5% | `[aria-current="page"]`: sunken item, accent label + 3px accent marker | `3px --neu-focus-ring` | — | 2px border on current |
+| **Data Table** | `.neu-table-wrap.neu-scroll` > `table.neu-table` | Flat reading surface, never raised per cell; sticky sunken header; etched row seams | Row 6% tint | `tr[aria-selected="true"]` (current row): sunk, accent-text first cell | Wrapper ring when focusable | — | 2px borders |
+| **Navigation List** | `nav.neu-nav` > `.neu-nav-item` | Flat list, secondary labels | Item 6% tint | `[aria-current="page"]`: sunk item, accent-text label + 3px marker | 2px on the item's edge | — | 2px border on current |
 | **Breadcrumb** | `nav.neu-breadcrumb` > `ol` > `li` | Secondary links, chevron separators | Link accent + underline | `[aria-current="page"]` primary text, bold | `3px --neu-focus-ring` | — | — |
-| **Accordion** | `details.neu-accordion` > `summary` + `.neu-accordion-body` | Flat panel, downward chevron | — | `[open]`: accent summary, rotated chevron, etched seam below summary | `3px --neu-focus-ring` on summary | — | 2px border |
-| **Tooltip** | `.neu-tooltip-wrap` > trigger + `.neu-tooltip[role=tooltip]`; `.neu-tooltip-right`; `[data-open="true"]` pins it open | Hidden | Shown on hover / `:focus-within` | — | Appears on keyboard focus | — | 2px white outline |
-| **Modal / Dialog** | `.neu-modal-backdrop` > `.neu-modal[role=dialog][aria-modal=true]` (or `dialog.neu-modal`) | Hidden (`hidden`) | — | Open: scrim `--neu-backdrop`, moulded panel with `--neu-shadow-overlay`; Esc / backdrop / buttons close; focus moves in and returns | `3px --neu-focus-ring` | — | Flat, 2px border |
+| **Accordion** | `details.neu-accordion` > `summary` + `.neu-accordion-body` | Flat panel, downward chevron | — | `[open]`: accent-text summary, rotated chevron, etched seam below summary | 2px on the summary's edge | — | 2px border |
+| **Tooltip** | `.neu-tooltip-wrap` > trigger + `.neu-tooltip[role=tooltip]`; `.neu-tooltip-right`; `[data-open="true"]` pins it open | Hidden | Shown on hover / `:focus-within`: a raised card in the surface colour with primary text, no edge | — | Appears on keyboard focus | — | 2px border |
+| **Modal / Dialog** | `.neu-modal-backdrop` > `.neu-modal[role=dialog][aria-modal=true]` (or `dialog.neu-modal`) | Hidden (`hidden`) | — | Open: scrim `--neu-backdrop`, flat raised panel with `--neu-shadow-modal`; Esc / backdrop / buttons close; focus moves in and returns | 3px ring, 3px offset | — | Flat, 2px border |
 
 **Scrollbar implementation note:** Chromium ignores `::-webkit-scrollbar` styling when the standard `scrollbar-width` / `scrollbar-color` properties are set, so `.neu-scroll` applies the standard properties by default and, inside `@supports selector(::-webkit-scrollbar)`, resets them to `auto` so the moulded `::-webkit-scrollbar-track` / `-thumb` rules render. Firefox uses the standard properties.
 
@@ -129,7 +166,7 @@ All kit components are scoped under `.neu-root` and consume only generated `--ne
 
 - **Web (`neumorphism.css` + `tokens.css`):** Scope your UI inside `<div class="neu-root" data-theme="light|dark|high-contrast" data-accent="orange|indigo|emerald|amber" (default `orange`)>`. Nothing leaks to `:root` or host app styles.
 - **Qt Quick (`qt-quick-reference.qml` + `qt-quick-tokens.js`):**
-  - Import generated `qt-quick-tokens.js` (`import "qt-quick-tokens.js" as NeuTokens`).
+  - Import generated `qt-quick-tokens.js` (`import "qt-quick-tokens.js" as NeuTokens`). `t.accent` is the fill, `t.onAccent` its ink, `t.accentText` the text accent, `t.surfaceRaised` the card surface; translucent colours are `#AARRGGBB`. The tokens carry the orange hue only.
   - Use `RectangularShadow` (`QtQuick.Effects`, Qt 6.9+) for outer dual shadows; set `cached: true` on static panels.
   - Never use `Qt.lighter()` / `Color.lighter()` (HSV distorts hue and lightness); call `NeuTokens.shiftOklab(hex, deltaL, chromaScale)` for dynamic tinted surfaces.
   - Scrollbars: attach a `ScrollBar` with a sunken track (`t.scrollbarTrack`) and pill thumb (`t.scrollbarThumb`, `t.scrollbarThumbHover` on hover/press) — see the Basic UI Kit section of `qt-quick-reference.qml`.
@@ -139,8 +176,20 @@ All kit components are scoped under `.neu-root` and consume only generated `--ne
 
 ## 7. Verification & QA Checklist
 
-1. **Token Drift Check:** `python3 scripts/build.py --check` exits `0`.
+1. **Token drift and contrast:** `python3 scripts/build.py --check` exits `0`.
 2. **JSON Schema Validity:** `python3 -m json.tool tokens.json > /dev/null` exits `0`.
 3. **Deterministic Visual State Pinning:** Toggle `data-force-hover="true"`, `data-force-focus-visible="true"`, and `data-force-active="true"` in automated screenshots to verify every state without mouse emulation.
-4. **Contrast Audit:** Verify control borders >= 3:1 and text >= 4.5:1 across Light, Dark, and High-Contrast modes.
-5. **Keyboard & Reduced-Motion Audit:** Tab through every control, confirm visible `3px` focus ring, and test `prefers-contrast: more` and `prefers-reduced-motion: reduce`.
+4. **Identification audit:** in light and dark, every control can be identified by its label, icon or value text; in high contrast, every boundary is visible.
+5. **Edge audit:** no raised card or button shows an edge line at rest.
+6. **Keyboard & Reduced-Motion Audit:** Tab through every control, confirm a visible focus ring (not clipped in rows and lists), close every menu and popup with `Escape`, and test `prefers-contrast: more` and `prefers-reduced-motion: reduce`.
+
+---
+
+## 8. How this standard evolves
+
+The standard is tested by real products and changes with what they learn.
+
+1. **Change the standard first.** A product that needs to differ opens a pull request here before it implements the difference.
+2. **Bring evidence:** a measurement, a user's observation, or a platform limit.
+3. **Never leave a divergence.** Anything found diverging is settled by adopting the standard or amending it.
+4. **Record it.** Every change gets a row in [DECISIONS.md](DECISIONS.md): date, decision, evidence, where it came from.
