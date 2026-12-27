@@ -5,7 +5,7 @@ window.NEU_TOKENS = {
   "$description": "Neumorphism UI Standard \u2014 W3C Design Tokens single source of truth. Run `python3 scripts/build.py` to regenerate tokens.css, qt-quick-tokens.js, and tokens-data.js.",
   "meta": {
     "version": {
-      "$value": "1.0.0",
+      "$value": "1.1.0",
       "$type": "string",
       "$description": "Specification and token schema version"
     },
@@ -191,6 +191,108 @@ window.NEU_TOKENS = {
             "com.neumorphism.srgb": "#d9480f"
           }
         }
+      },
+      "status": {
+        "success": {
+          "$value": "#146034",
+          "$type": "color",
+          "$description": "Success / valid state foreground (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#146034"
+          }
+        },
+        "successSoft": {
+          "$value": "rgba(20, 96, 52, 0.14)",
+          "$type": "color",
+          "$description": "Success tinted background for badges & alerts (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(20, 96, 52, 0.14)"
+          }
+        },
+        "warning": {
+          "$value": "#744b00",
+          "$type": "color",
+          "$description": "Warning state foreground (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#744b00"
+          }
+        },
+        "warningSoft": {
+          "$value": "rgba(116, 75, 0, 0.16)",
+          "$type": "color",
+          "$description": "Warning tinted background for badges & alerts (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(116, 75, 0, 0.16)"
+          }
+        },
+        "danger": {
+          "$value": "#a81f17",
+          "$type": "color",
+          "$description": "Danger / error / destructive state foreground (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#a81f17"
+          }
+        },
+        "dangerSoft": {
+          "$value": "rgba(168, 31, 23, 0.13)",
+          "$type": "color",
+          "$description": "Danger tinted background for badges & alerts (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(168, 31, 23, 0.13)"
+          }
+        },
+        "info": {
+          "$value": "#1b5496",
+          "$type": "color",
+          "$description": "Informational state foreground (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#1b5496"
+          }
+        },
+        "infoSoft": {
+          "$value": "rgba(27, 84, 150, 0.13)",
+          "$type": "color",
+          "$description": "Info tinted background for badges & alerts (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(27, 84, 150, 0.13)"
+          }
+        }
+      },
+      "scrollbar": {
+        "size": {
+          "$value": "12px",
+          "$type": "dimension",
+          "$description": "Scrollbar gutter width/height (thin)"
+        },
+        "thumbSize": {
+          "$value": "8px",
+          "$type": "dimension",
+          "$description": "Visible moulded thumb thickness (2px transparent inset border)"
+        },
+        "track": {
+          "$value": "oklch(0.895 0.015 260)",
+          "$type": "color",
+          "$description": "Sunken scrollbar track well (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#d6dce5"
+          }
+        },
+        "thumb": {
+          "$value": "oklch(0.74 0.015 260)",
+          "$type": "color",
+          "$description": "Moulded pill thumb at rest (light) -- darker than the track so the thumb reads clearly",
+          "$extensions": {
+            "com.neumorphism.srgb": "#a3acba"
+          }
+        },
+        "thumbHover": {
+          "$value": "{accent.orange.light}",
+          "$type": "color",
+          "$description": "Thumb on hover / active drag -- hardware orange accent",
+          "$extensions": {
+            "com.neumorphism.srgb": "#d9480f"
+          }
+        }
       }
     },
     "dark": {
@@ -358,6 +460,108 @@ window.NEU_TOKENS = {
             "com.neumorphism.srgb": "#ff944d"
           }
         }
+      },
+      "status": {
+        "success": {
+          "$value": "oklch(0.78 0.14 152)",
+          "$type": "color",
+          "$description": "Success / valid state foreground (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#5fd08a"
+          }
+        },
+        "successSoft": {
+          "$value": "oklch(0.78 0.14 152 / 0.16)",
+          "$type": "color",
+          "$description": "Success tinted background (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(95, 208, 138, 0.16)"
+          }
+        },
+        "warning": {
+          "$value": "oklch(0.84 0.14 85)",
+          "$type": "color",
+          "$description": "Warning state foreground (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#f0c14b"
+          }
+        },
+        "warningSoft": {
+          "$value": "oklch(0.84 0.14 85 / 0.16)",
+          "$type": "color",
+          "$description": "Warning tinted background (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(240, 193, 75, 0.16)"
+          }
+        },
+        "danger": {
+          "$value": "oklch(0.74 0.16 25)",
+          "$type": "color",
+          "$description": "Danger / error / destructive state foreground (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ff8a7a"
+          }
+        },
+        "dangerSoft": {
+          "$value": "oklch(0.74 0.16 25 / 0.16)",
+          "$type": "color",
+          "$description": "Danger tinted background (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(255, 138, 122, 0.16)"
+          }
+        },
+        "info": {
+          "$value": "oklch(0.78 0.10 245)",
+          "$type": "color",
+          "$description": "Informational state foreground (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#7fb6f5"
+          }
+        },
+        "infoSoft": {
+          "$value": "oklch(0.78 0.10 245 / 0.16)",
+          "$type": "color",
+          "$description": "Info tinted background (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "rgba(127, 182, 245, 0.16)"
+          }
+        }
+      },
+      "scrollbar": {
+        "size": {
+          "$value": "12px",
+          "$type": "dimension",
+          "$description": "Scrollbar gutter width/height (thin)"
+        },
+        "thumbSize": {
+          "$value": "8px",
+          "$type": "dimension",
+          "$description": "Visible moulded thumb thickness (2px transparent inset border)"
+        },
+        "track": {
+          "$value": "oklch(0.23 0.015 260)",
+          "$type": "color",
+          "$description": "Sunken scrollbar track well (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#1b1f25"
+          }
+        },
+        "thumb": {
+          "$value": "oklch(0.48 0.015 260)",
+          "$type": "color",
+          "$description": "Moulded pill thumb at rest (dark) -- lighter than the track so the thumb reads clearly",
+          "$extensions": {
+            "com.neumorphism.srgb": "#59626f"
+          }
+        },
+        "thumbHover": {
+          "$value": "{accent.orange.dark}",
+          "$type": "color",
+          "$description": "Thumb on hover / active drag -- hardware orange accent",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ff8533"
+          }
+        }
       }
     },
     "highContrast": {
@@ -426,6 +630,108 @@ window.NEU_TOKENS = {
           "$value": "#0038ff",
           "$type": "color",
           "$description": "High-contrast 3px focus ring"
+        }
+      },
+      "status": {
+        "success": {
+          "$value": "#0b5d2e",
+          "$type": "color",
+          "$description": "High-contrast success foreground",
+          "$extensions": {
+            "com.neumorphism.srgb": "#0b5d2e"
+          }
+        },
+        "successSoft": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "High-contrast success background (flat white, 2px border)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ffffff"
+          }
+        },
+        "warning": {
+          "$value": "#6b4400",
+          "$type": "color",
+          "$description": "High-contrast warning foreground",
+          "$extensions": {
+            "com.neumorphism.srgb": "#6b4400"
+          }
+        },
+        "warningSoft": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "High-contrast warning background",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ffffff"
+          }
+        },
+        "danger": {
+          "$value": "#9b1c14",
+          "$type": "color",
+          "$description": "High-contrast danger foreground",
+          "$extensions": {
+            "com.neumorphism.srgb": "#9b1c14"
+          }
+        },
+        "dangerSoft": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "High-contrast danger background",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ffffff"
+          }
+        },
+        "info": {
+          "$value": "#003a8c",
+          "$type": "color",
+          "$description": "High-contrast info foreground",
+          "$extensions": {
+            "com.neumorphism.srgb": "#003a8c"
+          }
+        },
+        "infoSoft": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "High-contrast info background",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ffffff"
+          }
+        }
+      },
+      "scrollbar": {
+        "size": {
+          "$value": "14px",
+          "$type": "dimension",
+          "$description": "High-contrast scrollbar gutter"
+        },
+        "thumbSize": {
+          "$value": "14px",
+          "$type": "dimension",
+          "$description": "High-contrast thumb fills gutter"
+        },
+        "track": {
+          "$value": "#f2f4f7",
+          "$type": "color",
+          "$description": "High-contrast track",
+          "$extensions": {
+            "com.neumorphism.srgb": "#f2f4f7"
+          }
+        },
+        "thumb": {
+          "$value": "#101828",
+          "$type": "color",
+          "$description": "High-contrast thumb",
+          "$extensions": {
+            "com.neumorphism.srgb": "#101828"
+          }
+        },
+        "thumbHover": {
+          "$value": "#000000",
+          "$type": "color",
+          "$description": "High-contrast thumb hover",
+          "$extensions": {
+            "com.neumorphism.srgb": "#000000"
+          }
         }
       }
     }
@@ -638,6 +944,39 @@ window.NEU_TOKENS = {
       "$value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
       "$type": "cubicBezier",
       "$description": "Tactile spring-damped curve"
+    }
+  },
+  "component": {
+    "divider": {
+      "groove": {
+        "$value": "inset 0 1px 0 var(--neu-lo), inset 0 -1px 0 var(--neu-hi)",
+        "$type": "shadow",
+        "$description": "2px etched seam: 1px dark shadow line on top + 1px light highlight line below"
+      }
+    },
+    "overlay": {
+      "backdrop": {
+        "$value": "rgba(20, 24, 31, 0.45)",
+        "$type": "color",
+        "$description": "Modal backdrop scrim"
+      },
+      "shadow": {
+        "$value": "0 24px 48px -12px rgba(10, 14, 20, 0.35), var(--neu-shadow-raised-lg)",
+        "$type": "shadow",
+        "$description": "Floating modal elevation (ambient drop + moulded raised-lg)"
+      }
+    },
+    "tooltip": {
+      "background": {
+        "$value": "#1f242b",
+        "$type": "color",
+        "$description": "Tooltip bubble background (inverse, same in light & dark)"
+      },
+      "text": {
+        "$value": "#f5f8fc",
+        "$type": "color",
+        "$description": "Tooltip bubble text"
+      }
     }
   }
 };

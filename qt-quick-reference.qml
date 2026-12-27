@@ -4,9 +4,26 @@
 // Key principles:
 // 1. NEVER use HSV Qt.lighter() / Color.lighter() to derive shadows; use NeuTokens.shiftOklab().
 // 2. Use RectangularShadow (Qt 6.9+) for outer dual shadows on rounded rectangles (analytic SDF).
-// 3. Always pair soft extrusion with a >= 3:1 1px border (t.borderControl) and a 3px focus ring.
+// 3. Interactive soft controls keep a whisper-soft translucent edge (t.borderControl) at rest and a 3px focus ring;
+//    High-Contrast mode (t.borderWidth == 2) draws crisp 2px solid borders. Never draw hard outlines on moulded surfaces.
 // 4. For true directional inset shadows in a single GPU pass, compile an SDF fragment shader
 //    (sdRoundBox) via qt_add_shaders (.qsb) and drive a ShaderEffect.
+
+/*
+ * Basic UI Kit (v1.1.0) -- ScrollBar reference.
+ * Sunken track well + moulded pill thumb; thumb turns accent orange (t.scrollbarThumbHover)
+ * on hover / press. High-Contrast theme uses a solid dark thumb on a flat track.
+ * Usage: attach to a Flickable / ListView:
+ *   ScrollBar.vertical: NeuScrollBar {}
+ * Semantic status colors are available as t.success, t.warning, t.danger, t.info (+ *Soft tints).
+ */
+// ---- NeuScrollBar (inline component) ----
+// ScrollBar {
+//     id: neuScroll
+//     readonly property var st: NeuTokens.theme(canvas.themeName)
+//     policy: ScrollBar.AsNeeded
+//     contentItem: Rectangle { ... }   // see the concrete instance below
+// }
 
 import QtQuick
 import QtQuick.Controls.Basic
@@ -18,13 +35,13 @@ Rectangle {
     property string themeName: "light" // "light" | "dark" | "highContrast"
     readonly property var t: NeuTokens.theme(themeName)
 
-    width: 480
+    width: 640
     height: 320
     color: t.surface
 
     Item {
         id: raisedPanel
-        anchors.centerIn: parent
+        anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.leftMargin: 24
         width: 340
         height: 200
         property bool pressed: false
@@ -153,6 +170,39 @@ Rectangle {
                         onClicked: canvas.themeName = canvas.themeName === "light" ? "dark" : (canvas.themeName === "dark" ? "highContrast" : "light")
                     }
                 }
+            }
+        }
+    }
+
+    // ---- Basic UI Kit: moulded ScrollBar (sunken track + pill thumb, orange hover/active) ----
+    ListView {
+        id: presetList
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.margins: 16
+        width: 110
+        clip: true
+        spacing: 6
+        model: ["Tape", "Tube", "Plate", "Spring", "Chorus", "Echo", "Room", "Vinyl", "Phaser"]
+        delegate: Text { text: modelData; color: canvas.t.textSecondary; font.pixelSize: 12 }
+
+        ScrollBar.vertical: ScrollBar {
+            id: neuScrollBar
+            policy: ScrollBar.AlwaysOn
+            width: canvas.t.scrollbarSize
+            background: Rectangle {
+                radius: width / 2
+                color: canvas.t.scrollbarTrack
+                border.width: canvas.t.shadowsEnabled ? 0 : 1
+                border.color: canvas.t.borderSubtle
+            }
+            contentItem: Rectangle {
+                implicitWidth: Math.max(4, canvas.t.scrollbarSize - 4)
+                radius: width / 2
+                color: (neuScrollBar.pressed || neuScrollBar.hovered) ? canvas.t.scrollbarThumbHover : canvas.t.scrollbarThumb
+                opacity: neuScrollBar.active ? 1.0 : 0.85
+                Behavior on color { ColorAnimation { duration: NeuTokens.MOTION.fast } }
             }
         }
     }

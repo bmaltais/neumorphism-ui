@@ -1,5 +1,5 @@
 /* AUTO-GENERATED FROM tokens.json BY scripts/build.py -- DO NOT EDIT DIRECTLY */
-/* Neumorphism UI Standard v1.0.0 | Light source: top-left (145deg) */
+/* Neumorphism UI Standard v1.1.0 | Light source: top-left (145deg) */
 
 .neu-root {
   color-scheme: light;
@@ -26,6 +26,22 @@
   --neu-accent: #d9480f;
   --neu-on-accent: #ffffff;
   --neu-border-width: 1px;
+
+  /* Semantic status colors */
+  --neu-success: #146034;
+  --neu-success-soft: rgba(20, 96, 52, 0.14);
+  --neu-warning: #744b00;
+  --neu-warning-soft: rgba(116, 75, 0, 0.16);
+  --neu-danger: #a81f17;
+  --neu-danger-soft: rgba(168, 31, 23, 0.13);
+  --neu-info: #1b5496;
+  --neu-info-soft: rgba(27, 84, 150, 0.13);
+  /* Scrollbar */
+  --neu-scrollbar-size: 12px;
+  --neu-scrollbar-thumb-size: 8px;
+  --neu-scrollbar-track: #d6dce5;
+  --neu-scrollbar-thumb: #a3acba;
+  --neu-scrollbar-thumb-hover: #d9480f;
 
   /* Radii, spacing, motion */
   --neu-radius-sm: 8px;
@@ -55,6 +71,13 @@
   --neu-shadow-raised-sm: inset 0 1px 0 0 var(--neu-rim), 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 3px 3px 6px var(--neu-lo-soft), -3px -3px 6px var(--neu-hi-soft);
   --neu-shadow-raised-md: inset 0 1px 0 0 var(--neu-rim), 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 4px 4px 8px var(--neu-lo-soft), -4px -4px 8px var(--neu-hi-soft), 10px 12px 22px -4px var(--neu-lo-wide), -8px -8px 18px -4px var(--neu-hi-wide);
   --neu-shadow-raised-lg: inset 0 1px 0 0 var(--neu-rim), 2px 2px 3px -0.5px var(--neu-lo-soft), 6px 6px 12px var(--neu-lo-soft), -5px -5px 10px var(--neu-hi-soft), 14px 16px 28px -4px var(--neu-lo-wide), -10px -10px 22px -4px var(--neu-hi-wide);
+
+  /* Component tokens (divider, overlay, tooltip) */
+  --neu-divider-groove: inset 0 1px 0 var(--neu-lo), inset 0 -1px 0 var(--neu-hi);
+  --neu-backdrop: rgba(20, 24, 31, 0.45);
+  --neu-shadow-overlay: 0 24px 48px -12px rgba(10, 14, 20, 0.35), var(--neu-shadow-raised-lg);
+  --neu-tooltip-bg: #1f242b;
+  --neu-tooltip-text: #f5f8fc;
 }
 
 /* Dark Theme (never pure black -- preserves downward shadow headroom) */
@@ -82,6 +105,22 @@
   --neu-focus-ring: #ff944d;
   --neu-accent: #ff8533;
   --neu-on-accent: #18120c;
+
+  /* Semantic status colors */
+  --neu-success: #5fd08a;
+  --neu-success-soft: rgba(95, 208, 138, 0.16);
+  --neu-warning: #f0c14b;
+  --neu-warning-soft: rgba(240, 193, 75, 0.16);
+  --neu-danger: #ff8a7a;
+  --neu-danger-soft: rgba(255, 138, 122, 0.16);
+  --neu-info: #7fb6f5;
+  --neu-info-soft: rgba(127, 182, 245, 0.16);
+  /* Scrollbar */
+  --neu-scrollbar-size: 12px;
+  --neu-scrollbar-thumb-size: 8px;
+  --neu-scrollbar-track: #1b1f25;
+  --neu-scrollbar-thumb: #59626f;
+  --neu-scrollbar-thumb-hover: #ff8533;
   --neu-hi-soft: rgba(74, 84, 98, 0.72);
   --neu-lo-soft: rgba(12, 14, 18, 0.85);
   --neu-hi-wide: rgba(74, 84, 98, 0.42);
@@ -165,6 +204,24 @@
   --neu-shadow-raised-sm: none;
   --neu-shadow-raised-md: none;
   --neu-shadow-raised-lg: none;
+
+  /* Semantic status colors */
+  --neu-success: #0b5d2e;
+  --neu-success-soft: #ffffff;
+  --neu-warning: #6b4400;
+  --neu-warning-soft: #ffffff;
+  --neu-danger: #9b1c14;
+  --neu-danger-soft: #ffffff;
+  --neu-info: #003a8c;
+  --neu-info-soft: #ffffff;
+  /* Scrollbar */
+  --neu-scrollbar-size: 14px;
+  --neu-scrollbar-thumb-size: 14px;
+  --neu-scrollbar-track: #f2f4f7;
+  --neu-scrollbar-thumb: #101828;
+  --neu-scrollbar-thumb-hover: #000000;
+  --neu-shadow-overlay: none;
+  --neu-divider-groove: none;
 }
 @media (prefers-contrast: more) {
   .neu-root {
@@ -186,5 +243,23 @@
     --neu-shadow-raised-sm: none;
     --neu-shadow-raised-md: none;
     --neu-shadow-raised-lg: none;
+  
+    /* Semantic status colors */
+    --neu-success: #0b5d2e;
+    --neu-success-soft: #ffffff;
+    --neu-warning: #6b4400;
+    --neu-warning-soft: #ffffff;
+    --neu-danger: #9b1c14;
+    --neu-danger-soft: #ffffff;
+    --neu-info: #003a8c;
+    --neu-info-soft: #ffffff;
+    /* Scrollbar */
+    --neu-scrollbar-size: 14px;
+    --neu-scrollbar-thumb-size: 14px;
+    --neu-scrollbar-track: #f2f4f7;
+    --neu-scrollbar-thumb: #101828;
+    --neu-scrollbar-thumb-hover: #000000;
+    --neu-shadow-overlay: none;
+    --neu-divider-groove: none;
   }
 }

@@ -2,7 +2,7 @@
 // Qt Quick (.pragma library) token table & perceptual Oklab shadow helper.
 .pragma library
 
-var VERSION = "1.0.0";
+var VERSION = "1.1.0";
 
 var THEMES = {
   "light": {
@@ -22,7 +22,19 @@ var THEMES = {
     "accent": "#d9480f",
     "onAccent": "#ffffff",
     "borderWidth": 1,
-    "shadowsEnabled": true
+    "shadowsEnabled": true,
+    "success": "#146034",
+    "successSoft": "rgba(20, 96, 52, 0.14)",
+    "warning": "#744b00",
+    "warningSoft": "rgba(116, 75, 0, 0.16)",
+    "danger": "#a81f17",
+    "dangerSoft": "rgba(168, 31, 23, 0.13)",
+    "info": "#1b5496",
+    "infoSoft": "rgba(27, 84, 150, 0.13)",
+    "scrollbarSize": 12,
+    "scrollbarTrack": "#d6dce5",
+    "scrollbarThumb": "#a3acba",
+    "scrollbarThumbHover": "#d9480f"
   },
   "dark": {
     "surface": "#242930",
@@ -41,7 +53,19 @@ var THEMES = {
     "accent": "#ff8533",
     "onAccent": "#18120c",
     "borderWidth": 1,
-    "shadowsEnabled": true
+    "shadowsEnabled": true,
+    "success": "#5fd08a",
+    "successSoft": "rgba(95, 208, 138, 0.16)",
+    "warning": "#f0c14b",
+    "warningSoft": "rgba(240, 193, 75, 0.16)",
+    "danger": "#ff8a7a",
+    "dangerSoft": "rgba(255, 138, 122, 0.16)",
+    "info": "#7fb6f5",
+    "infoSoft": "rgba(127, 182, 245, 0.16)",
+    "scrollbarSize": 12,
+    "scrollbarTrack": "#1b1f25",
+    "scrollbarThumb": "#59626f",
+    "scrollbarThumbHover": "#ff8533"
   },
   "highContrast": {
     "surface": "#ffffff",
@@ -60,12 +84,26 @@ var THEMES = {
     "accent": "#d9480f",
     "onAccent": "#ffffff",
     "borderWidth": 2,
-    "shadowsEnabled": false
+    "shadowsEnabled": false,
+    "success": "#0b5d2e",
+    "successSoft": "#ffffff",
+    "warning": "#6b4400",
+    "warningSoft": "#ffffff",
+    "danger": "#9b1c14",
+    "dangerSoft": "#ffffff",
+    "info": "#003a8c",
+    "infoSoft": "#ffffff",
+    "scrollbarSize": 14,
+    "scrollbarTrack": "#f2f4f7",
+    "scrollbarThumb": "#101828",
+    "scrollbarThumbHover": "#000000"
   }
 };
 
 var RADIUS = { sm: 8, md: 12, lg: 16, pill: 9999 };
 var MOTION = { fast: 120, normal: 160 };
+
+var COMPONENTS = { backdrop: "rgba(20, 24, 31, 0.45)", tooltipBackground: "#1f242b", tooltipText: "#f5f8fc" };
 
 function _srgbToLinear(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
 function _linearToSrgb(c) { var x = Math.max(0, Math.min(1, c)); return x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; }

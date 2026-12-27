@@ -27,6 +27,53 @@ def srgb(node):
     return node.get("$extensions", {}).get("com.neumorphism.srgb", node["$value"])
 
 
+STATUS_KEYS = ["success", "successSoft", "warning", "warningSoft", "danger", "dangerSoft", "info", "infoSoft"]
+
+
+def kebab(name):
+    out = ""
+    for ch in name:
+        out += ("-" + ch.lower()) if ch.isupper() else ch
+    return out
+
+
+def resolve_color(node, data):
+    """Resolve a simple {group.key} alias to its sRGB value; otherwise return the sRGB fallback."""
+    v = node["$value"]
+    if isinstance(v, str) and v.startswith("{") and v.endswith("}"):
+        cur = data
+        for part in v[1:-1].split("."):
+            cur = cur[part]
+        return srgb(cur)
+    return srgb(node)
+
+
+def theme_extra_css(theme: dict, data: dict, indent: str = "  ") -> list:
+    lines = ["", f"{indent}/* Semantic status colors */"]
+    for k in STATUS_KEYS:
+        lines.append(f"{indent}--neu-{kebab(k)}: {srgb(theme['status'][k])};")
+    sb = theme["scrollbar"]
+    lines.append(f"{indent}/* Scrollbar */")
+    lines.append(f"{indent}--neu-scrollbar-size: {val(sb['size'])};")
+    lines.append(f"{indent}--neu-scrollbar-thumb-size: {val(sb['thumbSize'])};")
+    lines.append(f"{indent}--neu-scrollbar-track: {srgb(sb['track'])};")
+    lines.append(f"{indent}--neu-scrollbar-thumb: {srgb(sb['thumb'])};")
+    lines.append(f"{indent}--neu-scrollbar-thumb-hover: {resolve_color(sb['thumbHover'], data)};")
+    return lines
+
+
+def theme_extra_qt(theme: dict, data: dict) -> dict:
+    out = {k: srgb(theme["status"][k]) for k in STATUS_KEYS}
+    sb = theme["scrollbar"]
+    out.update({
+        "scrollbarSize": int(str(val(sb["size"])).replace("px", "")),
+        "scrollbarTrack": srgb(sb["track"]),
+        "scrollbarThumb": srgb(sb["thumb"]),
+        "scrollbarThumbHover": resolve_color(sb["thumbHover"], data),
+    })
+    return out
+
+
 def generate_tokens_css(data: dict) -> str:
     L = data["theme"]["light"]
     D = data["theme"]["dark"]
@@ -36,6 +83,7 @@ def generate_tokens_css(data: dict) -> str:
     S = data["spacing"]
     M = data["motion"]
     A = data["accent"]
+    C = data["component"]
 
     lines = [
         "/* AUTO-GENERATED FROM tokens.json BY scripts/build.py -- DO NOT EDIT DIRECTLY */",
@@ -66,6 +114,7 @@ def generate_tokens_css(data: dict) -> str:
         f"  --neu-accent: {srgb(A['orange']['light'])};",
         f"  --neu-on-accent: {val(A['orange']['onLight'])};",
         "  --neu-border-width: 1px;",
+        *theme_extra_css(L, data),
         "",
         "  /* Radii, spacing, motion */",
         f"  --neu-radius-sm: {val(R['sm'])};",
@@ -95,6 +144,13 @@ def generate_tokens_css(data: dict) -> str:
         f"  --neu-shadow-raised-sm: {val(E['raisedSm'])};",
         f"  --neu-shadow-raised-md: {val(E['raisedMd'])};",
         f"  --neu-shadow-raised-lg: {val(E['raisedLg'])};",
+        "",
+        "  /* Component tokens (divider, overlay, tooltip) */",
+        f"  --neu-divider-groove: {val(C['divider']['groove'])};",
+        f"  --neu-backdrop: {val(C['overlay']['backdrop'])};",
+        f"  --neu-shadow-overlay: {val(C['overlay']['shadow'])};",
+        f"  --neu-tooltip-bg: {val(C['tooltip']['background'])};",
+        f"  --neu-tooltip-text: {val(C['tooltip']['text'])};",
         "}",
         "",
         "/* Dark Theme (never pure black -- preserves downward shadow headroom) */",
@@ -122,6 +178,7 @@ def generate_tokens_css(data: dict) -> str:
         f"  --neu-focus-ring: {srgb(D['focus']['ring'])};",
         f"  --neu-accent: {srgb(A['orange']['dark'])};",
         f"  --neu-on-accent: {val(A['orange']['onDark'])};",
+        *theme_extra_css(D, data),
         "  --neu-hi-soft: rgba(74, 84, 98, 0.72);",
         "  --neu-lo-soft: rgba(12, 14, 18, 0.85);",
         "  --neu-hi-wide: rgba(74, 84, 98, 0.42);",
@@ -198,6 +255,9 @@ def generate_tokens_css(data: dict) -> str:
         "  --neu-shadow-raised-sm: none;",
         "  --neu-shadow-raised-md: none;",
         "  --neu-shadow-raised-lg: none;",
+        *theme_extra_css(H, data),
+        "  --neu-shadow-overlay: none;",
+        "  --neu-divider-groove: none;",
     ]
     lines.append("/* High-Contrast Mode (flat surfaces, 2px solid borders, zero soft shadows) */")
     lines.append('.neu-root[data-theme="high-contrast"] {')
@@ -217,6 +277,7 @@ def generate_qt_quick_tokens(data: dict) -> str:
     D = data["theme"]["dark"]
     H = data["theme"]["highContrast"]
     A = data["accent"]
+    C = data["component"]
 
     themes = {
         "light": {
@@ -237,6 +298,7 @@ def generate_qt_quick_tokens(data: dict) -> str:
             "onAccent": val(A["orange"]["onLight"]),
             "borderWidth": 1,
             "shadowsEnabled": True,
+            **theme_extra_qt(L, data),
         },
         "dark": {
             "surface": srgb(D["surface"]["base"]),
@@ -256,6 +318,7 @@ def generate_qt_quick_tokens(data: dict) -> str:
             "onAccent": val(A["orange"]["onDark"]),
             "borderWidth": 1,
             "shadowsEnabled": True,
+            **theme_extra_qt(D, data),
         },
         "highContrast": {
             "surface": val(H["surface"]["base"]),
@@ -275,6 +338,7 @@ def generate_qt_quick_tokens(data: dict) -> str:
             "onAccent": val(A["orange"]["onLight"]),
             "borderWidth": 2,
             "shadowsEnabled": False,
+            **theme_extra_qt(H, data),
         },
     }
 
@@ -285,7 +349,7 @@ def generate_qt_quick_tokens(data: dict) -> str:
         f"var VERSION = {json.dumps(val(data['meta']['version']))};\n\n"
         f"var THEMES = {json.dumps(themes, indent=2)};\n\n"
         "var RADIUS = { sm: 8, md: 12, lg: 16, pill: 9999 };\n"
-        "var MOTION = { fast: 120, normal: 160 };\n\n"
+        "var MOTION = { fast: 120, normal: 160 };\n\n"        f"var COMPONENTS = {{ backdrop: {json.dumps(val(C['overlay']['backdrop']))}, tooltipBackground: {json.dumps(val(C['tooltip']['background']))}, tooltipText: {json.dumps(val(C['tooltip']['text']))} }};\n\n"
         "function _srgbToLinear(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }\n"
         "function _linearToSrgb(c) { var x = Math.max(0, Math.min(1, c)); return x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; }\n\n"
         "// Perceptual Oklab lightness shift helper (replaces HSV Qt.lighter()/Color.lighter())\n"

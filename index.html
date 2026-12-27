@@ -30,6 +30,16 @@
     .rotary-wrap { display: flex; align-items: center; gap: 16px; }
     .neu-root .rotary-knob { width: 64px; height: 64px; border-radius: 9999px; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .rotary-indicator { position: absolute; top: 8px; width: 4px; height: 14px; border-radius: 2px; background: var(--neu-accent); transform-origin: 2px 24px; }
+    .kit-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 18px; }
+    .kit-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .kit-fieldset legend { padding: 0; }
+    .kit-scroll-list { list-style: none; margin: 0; padding: 2px 6px 2px 2px; display: flex; flex-direction: column; gap: 4px; }
+    .kit-scroll-item { display: flex; justify-content: space-between; padding: 9px 12px; border-radius: var(--neu-radius-sm); color: var(--neu-text-primary); font-size: 0.9rem; }
+    .kit-scroll-item.is-active { color: var(--neu-accent); font-weight: 600; }
+    .neu-root .kit-menu-inline { position: static; margin-top: 10px; box-shadow: var(--neu-shadow-raised-md); }
+    .neu-root code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; }
+    body.view-kit .page-wrap > section:not(#kit) { display: none; }
+    #kit .neu-card, #kit .neu-surface-flat { overflow: visible; }
   </style>
 </head>
 <body class="neu-root" id="root" data-theme="light" data-accent="orange">
@@ -169,6 +179,257 @@
         </table>
       </div>
     </section>
+    <!-- 6. Basic UI Kit -->
+    <section id="kit" style="margin-bottom: 32px;">
+      <div class="label-sm">6. Basic UI Kit &mdash; Every Element, Spec-Driven from tokens.json</div>
+
+      <div class="grid-3">
+        <div class="neu-card pad">
+          <div class="label-sm">Buttons &amp; Icon Buttons</div>
+          <div class="row-gap" style="margin-bottom:14px;">
+            <button class="neu-btn-primary">Save</button>
+            <button class="neu-btn-soft"><span>Cancel</span></button>
+          </div>
+          <div class="row-gap">
+            <button class="neu-btn-icon" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+            <button class="neu-btn-icon" aria-label="Mute" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 4 6m0-6-4 6"/></svg></button>
+            <span class="neu-tooltip-wrap">
+              <button class="neu-btn-icon" aria-label="Settings" aria-describedby="tip-settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+              <span class="neu-tooltip neu-tooltip-right" role="tooltip" id="tip-settings" data-open="true">Settings</span>
+            </span>
+            <button class="neu-btn-icon" aria-label="Delete" disabled><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>
+          <p class="muted" style="margin-top:14px;">Icon buttons (<code>.neu-btn-icon</code>) are raised circles at rest and sink when pressed or toggled (<code>aria-pressed</code>). The tooltip (<code>.neu-tooltip</code>) is pinned open here; elsewhere it appears on hover or keyboard focus.</p>
+        </div>
+
+        <div class="neu-card pad">
+          <div class="label-sm">Select &amp; Dropdown Menu</div>
+          <label class="neu-label" for="kit-select">Native Select (<code>.neu-select</code>)</label>
+          <select id="kit-select" class="neu-select">
+            <option>Analog Tape</option>
+            <option>Tube Preamp</option>
+            <option>Plate Reverb</option>
+          </select>
+          <div class="label-sm" style="margin-top:16px;">Custom Dropdown (<code>.neu-dropdown</code>)</div>
+          <div class="neu-dropdown" id="kit-dropdown" style="display:block;">
+            <button class="neu-btn-soft neu-dropdown-trigger" id="kit-dropdown-btn" aria-haspopup="listbox" aria-expanded="true" aria-controls="kit-menu" style="width:100%;">
+              <span id="kit-dropdown-label">Plate Reverb</span>
+              <svg class="neu-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="neu-menu kit-menu-inline" id="kit-menu" role="listbox" aria-label="Effect">
+              <li><button class="neu-menu-item" role="option" aria-selected="false">Analog Tape</button></li>
+              <li><button class="neu-menu-item" role="option" aria-selected="false" data-force-hover="true">Tube Preamp</button></li>
+              <li><button class="neu-menu-item" role="option" aria-selected="true">Plate Reverb</button></li>
+              <li class="neu-menu-separator" role="separator"></li>
+              <li><button class="neu-menu-item" role="option" aria-selected="false" aria-disabled="true">Spring (unavailable)</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="neu-card pad">
+          <div class="label-sm">Scrollbar (<code>.neu-scroll</code>)</div>
+          <div class="neu-surface-sunken neu-scroll" tabindex="0" role="region" aria-label="Preset list" style="height:250px; padding:8px 4px 8px 10px; scrollbar-gutter: stable;" border-radius: var(--neu-radius-md);">
+            <ul class="kit-scroll-list" id="kit-scroll-list"></ul>
+          </div>
+          <p class="muted" style="margin-top:12px;">Sunken track well with a moulded pill thumb; the thumb turns accent orange on hover and while dragging.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="neu-card pad">
+          <div class="label-sm">Input Fields &amp; Validation</div>
+          <div class="kit-form-grid">
+            <div>
+              <label class="neu-label" for="kit-text">Text Input (<code>.neu-input</code>)</label>
+              <input id="kit-text" class="neu-input" type="text" placeholder="Preset name" value="Midnight Drive" />
+              <span class="neu-help">Shown in the preset browser.</span>
+            </div>
+            <div>
+              <label class="neu-label" for="kit-search">Search (<code>.neu-input-group</code>)</label>
+              <div class="neu-input-group">
+                <svg class="neu-input-group-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="kit-search" class="neu-input" type="search" placeholder="Search presets..." />
+              </div>
+              <span class="neu-help">Prefix icon sits inside the sunken well.</span>
+            </div>
+            <div>
+              <label class="neu-label" for="kit-error">Email (<code>.neu-input-error</code>)</label>
+              <input id="kit-error" class="neu-input neu-input-error" type="email" value="astro@@example" aria-invalid="true" aria-describedby="kit-error-msg" />
+              <span class="neu-error-text" id="kit-error-msg">&#9888; Enter a valid email address.</span>
+            </div>
+            <div>
+              <label class="neu-label" for="kit-ok">Username (<code>.neu-input-success</code>)</label>
+              <input id="kit-ok" class="neu-input neu-input-success" type="text" value="astropepe" aria-describedby="kit-ok-msg" />
+              <span class="neu-success-text" id="kit-ok-msg">&#10003; Username is available.</span>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <label class="neu-label" for="kit-textarea">Notes (<code>.neu-textarea</code>)</label>
+            <textarea id="kit-textarea" class="neu-textarea" rows="3" placeholder="Describe the preset...">Warm low end, gentle tape compression, short plate tail.</textarea>
+          </div>
+        </div>
+
+        <div class="neu-card pad">
+          <div class="label-sm">Checkboxes, Radios, Progress &amp; Spinner</div>
+          <div class="kit-form-grid">
+            <fieldset class="kit-fieldset">
+              <legend class="neu-label">Checkbox (<code>.neu-checkbox</code>)</legend>
+              <label class="neu-check-row"><input class="neu-checkbox" type="checkbox" checked /> Normalize on export</label>
+              <label class="neu-check-row"><input class="neu-checkbox" type="checkbox" /> Embed metadata</label>
+              <label class="neu-check-row"><input class="neu-checkbox" type="checkbox" id="kit-indeterminate" /> Select all tracks</label>
+              <label class="neu-check-row"><input class="neu-checkbox" type="checkbox" checked disabled /> Locked option</label>
+            </fieldset>
+            <fieldset class="kit-fieldset">
+              <legend class="neu-label">Radio (<code>.neu-radio</code>)</legend>
+              <label class="neu-check-row"><input class="neu-radio" type="radio" name="kit-format" checked /> WAV 24-bit</label>
+              <label class="neu-check-row"><input class="neu-radio" type="radio" name="kit-format" /> FLAC</label>
+              <label class="neu-check-row"><input class="neu-radio" type="radio" name="kit-format" /> MP3 320 kbps</label>
+              <label class="neu-check-row"><input class="neu-radio" type="radio" name="kit-format" disabled /> DSD (unavailable)</label>
+            </fieldset>
+          </div>
+          <hr class="neu-divider" />
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <label class="neu-label" for="kit-progress" style="margin:0;">Export Progress (<code>.neu-progress</code>)</label>
+            <span class="mono" id="kit-progress-label">68%</span>
+          </div>
+          <div class="neu-progress" id="kit-progress" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+            <div class="neu-progress-fill" style="width:68%;"></div>
+          </div>
+          <div class="row-gap" style="margin-top:16px;">
+            <span class="neu-spinner" role="status" aria-label="Loading"></span>
+            <span class="neu-spinner neu-spinner-sm" aria-hidden="true"></span>
+            <span class="muted" style="margin:0;">Rendering waveform&hellip; (<code>.neu-spinner</code>, respects reduced motion)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="neu-card pad">
+          <div class="label-sm">Content Tabs (<code>.neu-tabs</code> / <code>.neu-tab</code> / <code>.neu-tabpanel</code>)</div>
+          <div class="neu-tabs" role="tablist" aria-label="Preset details" id="kit-tabs">
+            <button class="neu-tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+            <button class="neu-tab" role="tab" id="tab-routing" aria-controls="panel-routing" aria-selected="false" tabindex="-1">Routing</button>
+            <button class="neu-tab" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" tabindex="-1">History</button>
+          </div>
+          <div class="neu-tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+            <strong>Midnight Drive</strong>
+            <p class="muted">A warm overdrive preset with tape saturation and a short plate reverb. Use arrow keys to move between tabs.</p>
+          </div>
+          <div class="neu-tabpanel" role="tabpanel" id="panel-routing" aria-labelledby="tab-routing" tabindex="0" hidden>
+            <strong>Routing</strong>
+            <p class="muted">Input &rarr; Drive &rarr; Tape &rarr; Plate Reverb &rarr; Output. Parallel mix at 35%.</p>
+          </div>
+          <div class="neu-tabpanel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0" hidden>
+            <strong>History</strong>
+            <p class="muted">v3 saved today &middot; v2 tuned the low end &middot; v1 initial capture.</p>
+          </div>
+          <hr class="neu-divider" />
+          <div class="label-sm">Segmented Control (<code>.neu-segmented</code>) for comparison</div>
+          <div class="neu-segmented" role="group" aria-label="View density">
+            <button class="neu-segmented-btn" aria-pressed="true" aria-selected="true">Comfortable</button>
+            <button class="neu-segmented-btn" aria-pressed="false">Compact</button>
+          </div>
+        </div>
+
+        <div class="neu-card pad">
+          <div class="label-sm">Badges, Alerts &amp; Modal</div>
+          <div class="row-gap" style="margin-bottom:16px;">
+            <span class="neu-badge">Draft</span>
+            <span class="neu-badge neu-badge-accent">New</span>
+            <span class="neu-badge neu-badge-success">Synced</span>
+            <span class="neu-badge neu-badge-warning">Clipping</span>
+            <span class="neu-badge neu-badge-danger">Failed</span>
+            <span class="neu-badge neu-badge-info">Beta</span>
+          </div>
+          <div style="display:grid; gap:10px;">
+            <div class="neu-alert neu-alert-success" role="status">
+              <svg class="neu-alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+              <div><p class="neu-alert-title">Export complete</p><p>Midnight Drive.wav was written to your library.</p></div>
+            </div>
+            <div class="neu-alert neu-alert-warning" role="status">
+              <svg class="neu-alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5m0 3h.01"/></svg>
+              <div><p class="neu-alert-title">Output is clipping</p><p>Lower Drive Gain by 2 dB to stay below 0 dBFS.</p></div>
+            </div>
+            <div class="neu-alert neu-alert-danger" role="alert">
+              <svg class="neu-alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg>
+              <div><p class="neu-alert-title">Audio device lost</p><p>Reconnect the interface to resume playback.</p></div>
+            </div>
+            <div class="neu-alert neu-alert-info">
+              <svg class="neu-alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+              <div><p class="neu-alert-title">Update available</p><p>Version 1.1 adds the Basic UI Kit.</p></div>
+            </div>
+          </div>
+          <div class="row-gap" style="margin-top:16px;">
+            <button class="neu-btn-soft" id="kit-modal-open"><span>Open Modal Dialog&hellip;</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="neu-surface-flat pad">
+          <div class="label-sm">Navigation &amp; Breadcrumb</div>
+          <nav class="neu-breadcrumb" aria-label="Breadcrumb" style="margin-bottom:14px;">
+            <ol>
+              <li><a href="#kit">Library</a></li>
+              <li><a href="#kit">Presets</a></li>
+              <li><span aria-current="page">Midnight Drive</span></li>
+            </ol>
+          </nav>
+          <nav class="neu-nav neu-surface-flat" aria-label="Library sections" style="padding:6px;">
+            <a class="neu-nav-item" href="#kit" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 10h16"/></svg>Presets</a>
+            <a class="neu-nav-item" href="#kit"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Samples</a>
+            <a class="neu-nav-item" href="#kit"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>Downloads</a>
+            <a class="neu-nav-item" href="#kit"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Settings</a>
+          </nav>
+          <hr class="neu-divider" />
+          <div class="label-sm">Accordion (<code>.neu-accordion</code>)</div>
+          <details class="neu-accordion" open>
+            <summary>What makes a surface moulded?</summary>
+            <div class="neu-accordion-body"><p>Layered contact, medium and wide shadows, a subtle convex face gradient, and a 1px top specular rim &mdash; never a hard outline.</p></div>
+          </details>
+          <details class="neu-accordion">
+            <summary>When should I use High-Contrast mode?</summary>
+            <div class="neu-accordion-body"><p>High-Contrast mode flattens shadows and draws 2px solid borders automatically.</p></div>
+          </details>
+          <details class="neu-accordion">
+            <summary>How do I keep tokens in sync?</summary>
+            <div class="neu-accordion-body"><p>Edit <code>tokens.json</code>, then run <code>python3 scripts/build.py</code>.</p></div>
+          </details>
+        </div>
+
+        <div class="neu-surface-flat pad">
+          <div class="label-sm">Data Table (<code>.neu-table</code>)</div>
+          <div class="neu-table-wrap neu-scroll" tabindex="0" role="region" aria-label="Preset table">
+            <table class="neu-table">
+              <thead><tr><th>Preset</th><th>Type</th><th>Status</th><th class="neu-num">CPU</th></tr></thead>
+              <tbody>
+                <tr><td>Midnight Drive</td><td>Overdrive</td><td><span class="neu-badge neu-badge-success">Synced</span></td><td class="neu-num">4.2%</td></tr>
+                <tr aria-selected="true"><td>Plate Reverb</td><td>Reverb</td><td><span class="neu-badge neu-badge-accent">Active</span></td><td class="neu-num">7.8%</td></tr>
+                <tr><td>Tube Preamp</td><td>Saturation</td><td><span class="neu-badge neu-badge-warning">Clipping</span></td><td class="neu-num">3.1%</td></tr>
+                <tr><td>Analog Tape</td><td>Saturation</td><td><span class="neu-badge">Draft</span></td><td class="neu-num">2.6%</td></tr>
+                <tr><td>Spring Tank</td><td>Reverb</td><td><span class="neu-badge neu-badge-danger">Failed</span></td><td class="neu-num">5.0%</td></tr>
+                <tr><td>Chorus Ensemble</td><td>Modulation</td><td><span class="neu-badge neu-badge-info">Beta</span></td><td class="neu-num">6.4%</td></tr>
+                <tr><td>Tape Echo</td><td>Delay</td><td><span class="neu-badge neu-badge-success">Synced</span></td><td class="neu-num">3.9%</td></tr>
+                <tr><td>Room Ambience</td><td>Reverb</td><td><span class="neu-badge">Draft</span></td><td class="neu-num">5.5%</td></tr>
+                <tr><td>Bit Crusher</td><td>Distortion</td><td><span class="neu-badge neu-badge-warning">Clipping</span></td><td class="neu-num">1.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin-top:12px;">Flat reading surface, sticky header, subtle row hover, etched row seams, and the moulded scrollbar. Scroll to see the sticky header.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="neu-modal-backdrop" id="kit-modal-backdrop" hidden>
+      <div class="neu-modal" role="dialog" aria-modal="true" aria-labelledby="kit-modal-title" aria-describedby="kit-modal-desc">
+        <h2 class="neu-modal-title" id="kit-modal-title">Delete preset?</h2>
+        <p class="neu-modal-body" id="kit-modal-desc">This removes &ldquo;Midnight Drive&rdquo; from your library. This action cannot be undone.</p>
+        <div class="neu-modal-actions">
+          <button class="neu-btn-soft" id="kit-modal-cancel"><span>Cancel</span></button>
+          <button class="neu-btn-primary" id="kit-modal-confirm">Delete</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -265,6 +526,72 @@
     document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.setTheme === initTheme)));
     document.querySelectorAll("[data-set-accent]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.setAccent === initAccent)));
     renderSwatches(initTheme);
+    // ---- Basic UI Kit interactions ----
+    (function () {
+      const list = document.getElementById("kit-scroll-list");
+      const names = ["Midnight Drive","Plate Reverb","Tube Preamp","Analog Tape","Spring Tank","Chorus Ensemble","Tape Echo","Room Ambience","Bit Crusher","Phaser Sweep","Rotary Speaker","Shimmer Verb","Lo-Fi Vinyl","Stereo Widener","Transient Shaper","Bus Glue"];
+      if (list) list.innerHTML = names.map((n, i) => '<li class="kit-scroll-item' + (i === 1 ? " is-active" : "") + '"><span>' + n + '</span><span class="mono">' + String(i + 1).padStart(2, "0") + '</span></li>').join("");
+
+      const ind = document.getElementById("kit-indeterminate");
+      if (ind) ind.indeterminate = true;
+
+      const ddBtn = document.getElementById("kit-dropdown-btn");
+      const menu = document.getElementById("kit-menu");
+      const ddLabel = document.getElementById("kit-dropdown-label");
+      const backdrop = document.getElementById("kit-modal-backdrop");
+      function setMenu(open) { ddBtn.setAttribute("aria-expanded", String(open)); menu.hidden = !open; }
+      ddBtn.addEventListener("click", () => setMenu(ddBtn.getAttribute("aria-expanded") !== "true"));
+      menu.querySelectorAll(".neu-menu-item").forEach(item => {
+        item.addEventListener("click", () => {
+          if (item.getAttribute("aria-disabled") === "true") return;
+          menu.querySelectorAll(".neu-menu-item").forEach(i => i.setAttribute("aria-selected", String(i === item)));
+          ddLabel.textContent = item.textContent;
+          setMenu(false);
+          ddBtn.focus();
+        });
+      });
+      document.addEventListener("click", (e) => { if (!document.getElementById("kit-dropdown").contains(e.target)) setMenu(false); });
+
+      const tabs = Array.from(document.querySelectorAll("#kit-tabs .neu-tab"));
+      function selectTab(tab) {
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (e) => {
+          let next = null;
+          if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+          if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          if (e.key === "Home") next = tabs[0];
+          if (e.key === "End") next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); selectTab(next); next.focus(); }
+        });
+      });
+
+      const openBtn = document.getElementById("kit-modal-open");
+      let lastFocus = null;
+      function openModal() { lastFocus = document.activeElement; backdrop.hidden = false; document.getElementById("kit-modal-cancel").focus(); }
+      function closeModal() { backdrop.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+      openBtn.addEventListener("click", openModal);
+      document.getElementById("kit-modal-cancel").addEventListener("click", closeModal);
+      document.getElementById("kit-modal-confirm").addEventListener("click", closeModal);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (!backdrop.hidden) { closeModal(); return; }
+        if (ddBtn.getAttribute("aria-expanded") === "true") { setMenu(false); ddBtn.focus(); }
+      });
+
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("view") === "kit") document.body.classList.add("view-kit");
+      if (p.get("menu") === "closed") setMenu(false);
+      if (p.get("modal") === "open") openModal();
+    })();
   </script>
 </body>
 </html>

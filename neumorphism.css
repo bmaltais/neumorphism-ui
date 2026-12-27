@@ -159,3 +159,432 @@
   .neu-root .neu-btn-soft { background: var(--neu-surface); border-color: var(--neu-border-control); }
 }
 @media (prefers-reduced-motion: reduce) { .neu-root *, .neu-root *::before, .neu-root *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+
+/* ==========================================================================
+   Basic UI Kit (v1.1.0) -- every value comes from tokens.css (--neu-*)
+   Moulded rules: no hard outlines on raised/sunken surfaces; interactive
+   controls keep a whisper-soft translucent edge at rest; High-Contrast mode
+   upgrades every component to flat surfaces + 2px solid borders.
+   ========================================================================== */
+
+/* ---- Scrollbars (.neu-scroll) ------------------------------------------- */
+/* Standard properties (Firefox, and Chromium when ::-webkit-scrollbar is unsupported) */
+.neu-root .neu-scroll, .neu-root.neu-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neu-scrollbar-thumb) var(--neu-scrollbar-track);
+}
+@supports selector(::-webkit-scrollbar) {
+  .neu-root .neu-scroll, .neu-root.neu-scroll { scrollbar-width: auto; scrollbar-color: auto; }
+  .neu-root .neu-scroll::-webkit-scrollbar, .neu-root.neu-scroll::-webkit-scrollbar {
+    width: var(--neu-scrollbar-size); height: var(--neu-scrollbar-size); background: transparent;
+  }
+  .neu-root .neu-scroll::-webkit-scrollbar-track, .neu-root.neu-scroll::-webkit-scrollbar-track {
+    background: var(--neu-scrollbar-track); border-radius: var(--neu-radius-pill);
+    box-shadow: var(--neu-shadow-sunken), inset 0 0 0 1px var(--neu-border-subtle); margin: 4px;
+  }
+  .neu-root .neu-scroll::-webkit-scrollbar-thumb, .neu-root.neu-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, color-mix(in srgb, var(--neu-scrollbar-thumb) 80%, var(--neu-face-hi)), var(--neu-scrollbar-thumb));
+    border-radius: var(--neu-radius-pill);
+    border: calc((var(--neu-scrollbar-size) - var(--neu-scrollbar-thumb-size)) / 2) solid transparent;
+    background-clip: padding-box;
+    box-shadow: inset 0 1px 0 0 var(--neu-rim);
+    min-height: 36px;
+  }
+  .neu-root .neu-scroll::-webkit-scrollbar-thumb:hover, .neu-root.neu-scroll::-webkit-scrollbar-thumb:hover,
+  .neu-root .neu-scroll::-webkit-scrollbar-thumb:active, .neu-root.neu-scroll::-webkit-scrollbar-thumb:active {
+    background: var(--neu-scrollbar-thumb-hover); background-clip: padding-box;
+  }
+  .neu-root .neu-scroll::-webkit-scrollbar-corner, .neu-root.neu-scroll::-webkit-scrollbar-corner { background: transparent; }
+}
+.neu-root .neu-scroll { overflow: auto; }
+
+/* ---- Icon Button (.neu-btn-icon) ---------------------------------------- */
+.neu-root .neu-btn-icon {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; flex-shrink: 0;
+  color: var(--neu-text-primary);
+  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
+  border: var(--neu-border-width) solid var(--neu-border-control); border-radius: var(--neu-radius-pill);
+  box-shadow: var(--neu-shadow-raised-sm); cursor: pointer;
+  transition: color var(--neu-motion-fast) var(--neu-motion-ease);
+}
+.neu-root .neu-btn-icon svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.neu-root .neu-btn-icon::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(145deg, var(--neu-face-lo), var(--neu-face-hi));
+  box-shadow: var(--neu-shadow-sunken); opacity: 0; pointer-events: none;
+  transition: opacity var(--neu-motion-fast) var(--neu-motion-ease);
+}
+@media (hover: hover) { .neu-root .neu-btn-icon:hover:not(:disabled) { color: var(--neu-accent); } }
+.neu-root .neu-btn-icon[data-force-hover="true"] { color: var(--neu-accent); }
+.neu-root .neu-btn-icon:active:not(:disabled),
+.neu-root .neu-btn-icon[aria-pressed="true"],
+.neu-root .neu-btn-icon[data-force-active="true"] {
+  color: var(--neu-accent); border-color: var(--neu-border-strong); box-shadow: none;
+}
+.neu-root .neu-btn-icon:active:not(:disabled)::after,
+.neu-root .neu-btn-icon[aria-pressed="true"]::after,
+.neu-root .neu-btn-icon[data-force-active="true"]::after { opacity: 1; }
+
+/* ---- Textarea (.neu-textarea) & Select (.neu-select) --------------------- */
+.neu-root .neu-textarea {
+  display: block; width: 100%; min-height: 96px; padding: 10px 14px; resize: vertical;
+  font: inherit; font-size: 0.9375rem; line-height: 1.5;
+  color: var(--neu-text-primary); background: var(--neu-surface-sunken);
+  border: var(--neu-border-width) solid var(--neu-border-control); border-radius: var(--neu-radius-md);
+  box-shadow: var(--neu-shadow-sunken);
+}
+.neu-root .neu-textarea::placeholder { color: var(--neu-text-secondary); }
+.neu-root .neu-select {
+  appearance: none; -webkit-appearance: none;
+  display: block; width: 100%; padding: 10px 42px 10px 14px; font: inherit; font-size: 0.9375rem;
+  color: var(--neu-text-primary); background-color: var(--neu-surface-sunken);
+  border: var(--neu-border-width) solid var(--neu-border-control); border-radius: var(--neu-radius-md);
+  box-shadow: var(--neu-shadow-sunken); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23525a66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 16px 16px;
+}
+.neu-root[data-theme="dark"] .neu-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23aeb6c2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.neu-root[data-theme="high-contrast"] .neu-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.neu-root .neu-select option { color: var(--neu-text-primary); background: var(--neu-surface); }
+
+/* ---- Search / Input Group (.neu-input-group) ---------------------------- */
+.neu-root .neu-input-group { position: relative; display: flex; align-items: center; width: 100%; }
+.neu-root .neu-input-group > .neu-input { padding-left: 40px; }
+.neu-root .neu-input-group > .neu-input-group-icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; color: var(--neu-text-secondary); pointer-events: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.neu-root .neu-input-group > .neu-input-group-suffix {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+}
+.neu-root .neu-input-group:has(> .neu-input-group-suffix) > .neu-input { padding-right: 44px; }
+.neu-root input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* ---- Field labels, helper & validation text ----------------------------- */
+.neu-root .neu-label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--neu-text-primary); margin-bottom: 6px; }
+.neu-root .neu-help { display: block; font-size: 0.8125rem; color: var(--neu-text-secondary); margin-top: 6px; }
+.neu-root .neu-error-text { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--neu-danger); margin-top: 6px; }
+.neu-root .neu-success-text { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--neu-success); margin-top: 6px; }
+.neu-root .neu-input-error, .neu-root .neu-input.neu-input-error, .neu-root .neu-textarea.neu-input-error, .neu-root .neu-select.neu-input-error {
+  border-color: var(--neu-danger); box-shadow: var(--neu-shadow-sunken), inset 3px 0 0 0 var(--neu-danger);
+}
+.neu-root .neu-input-success, .neu-root .neu-input.neu-input-success, .neu-root .neu-textarea.neu-input-success, .neu-root .neu-select.neu-input-success {
+  border-color: var(--neu-success); box-shadow: var(--neu-shadow-sunken), inset 3px 0 0 0 var(--neu-success);
+}
+
+/* ---- Checkbox (.neu-checkbox) & Radio (.neu-radio) ---------------------- */
+.neu-root .neu-check-row { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--neu-text-primary); font-size: 0.9375rem; }
+.neu-root .neu-check-row:has(> :disabled) { cursor: not-allowed; color: var(--neu-text-disabled); }
+.neu-root .neu-checkbox, .neu-root .neu-radio {
+  appearance: none; -webkit-appearance: none; margin: 0; flex-shrink: 0;
+  display: inline-grid; place-content: center;
+  width: 22px; height: 22px; cursor: pointer;
+  background: var(--neu-surface-sunken);
+  border: var(--neu-border-width) solid var(--neu-border-control);
+  box-shadow: var(--neu-shadow-sunken);
+  transition: background-color var(--neu-motion-fast) var(--neu-motion-ease), border-color var(--neu-motion-fast) var(--neu-motion-ease);
+}
+.neu-root .neu-checkbox { border-radius: 7px; }
+.neu-root .neu-radio { border-radius: var(--neu-radius-pill); }
+.neu-root .neu-checkbox::before {
+  content: ""; width: 11px; height: 6px; margin-top: -2px;
+  border-left: 2.5px solid var(--neu-on-accent); border-bottom: 2.5px solid var(--neu-on-accent);
+  transform: rotate(-45deg) scale(0); transition: transform var(--neu-motion-fast) var(--neu-motion-ease);
+}
+.neu-root .neu-radio::before {
+  content: ""; width: 10px; height: 10px; border-radius: var(--neu-radius-pill);
+  background: var(--neu-on-accent); transform: scale(0); transition: transform var(--neu-motion-fast) var(--neu-motion-ease);
+}
+.neu-root .neu-checkbox:checked, .neu-root .neu-radio:checked,
+.neu-root .neu-checkbox:indeterminate {
+  background: var(--neu-accent); border-color: var(--neu-accent); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+.neu-root .neu-checkbox:checked::before, .neu-root .neu-radio:checked::before { transform: rotate(-45deg) scale(1); }
+.neu-root .neu-radio:checked::before { transform: scale(1); }
+.neu-root .neu-checkbox:indeterminate::before { width: 10px; height: 0; margin-top: 0; border-left: 0; transform: scale(1); border-bottom-width: 2.5px; }
+.neu-root .neu-checkbox:disabled, .neu-root .neu-radio:disabled { cursor: not-allowed; }
+
+/* ---- Progress Bar (.neu-progress) & Spinner (.neu-spinner) -------------- */
+.neu-root .neu-progress {
+  position: relative; display: block; width: 100%; height: 12px; overflow: hidden;
+  background: var(--neu-surface-sunken); border: var(--neu-border-width) solid var(--neu-border-control);
+  border-radius: var(--neu-radius-pill); box-shadow: var(--neu-shadow-sunken);
+}
+.neu-root .neu-progress-fill {
+  display: block; height: 100%; width: 0; border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--neu-accent) 82%, white), var(--neu-accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: width var(--neu-motion-normal) var(--neu-motion-ease);
+}
+.neu-root progress.neu-progress { appearance: none; -webkit-appearance: none; border: var(--neu-border-width) solid var(--neu-border-control); }
+.neu-root progress.neu-progress::-webkit-progress-bar { background: var(--neu-surface-sunken); border-radius: inherit; }
+.neu-root progress.neu-progress::-webkit-progress-value { background: var(--neu-accent); border-radius: inherit; }
+.neu-root progress.neu-progress::-moz-progress-bar { background: var(--neu-accent); border-radius: inherit; }
+.neu-root .neu-spinner {
+  display: inline-block; width: 28px; height: 28px; flex-shrink: 0;
+  border-radius: var(--neu-radius-pill);
+  border: 3px solid var(--neu-lo); border-top-color: var(--neu-accent); border-right-color: var(--neu-accent);
+  box-shadow: inset 1px 1px 2px var(--neu-lo-soft), 0 0 0 1px var(--neu-hi-soft);
+  animation: neu-spin 0.8s linear infinite;
+}
+.neu-root .neu-spinner-sm { width: 18px; height: 18px; border-width: 2.5px; }
+@keyframes neu-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .neu-root .neu-spinner { animation: none !important; border-style: dashed; border-top-color: var(--neu-accent); }
+}
+
+/* ---- Badges / Chips (.neu-badge) ---------------------------------------- */
+.neu-root .neu-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; font-size: 0.75rem; font-weight: 600; line-height: 1.4; white-space: nowrap;
+  color: var(--neu-text-primary);
+  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
+  border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-pill);
+  box-shadow: var(--neu-shadow-raised-sm);
+}
+.neu-root .neu-badge::before { content: ""; width: 6px; height: 6px; border-radius: var(--neu-radius-pill); background: currentColor; opacity: 0.9; }
+.neu-root .neu-badge-accent { color: var(--neu-accent); background: color-mix(in srgb, var(--neu-accent) 14%, var(--neu-surface)); box-shadow: var(--neu-shadow-sunken); }
+.neu-root .neu-badge-success { color: var(--neu-success); background: var(--neu-success-soft); box-shadow: var(--neu-shadow-sunken); }
+.neu-root .neu-badge-warning { color: var(--neu-warning); background: var(--neu-warning-soft); box-shadow: var(--neu-shadow-sunken); }
+.neu-root .neu-badge-danger { color: var(--neu-danger); background: var(--neu-danger-soft); box-shadow: var(--neu-shadow-sunken); }
+.neu-root .neu-badge-info { color: var(--neu-info); background: var(--neu-info-soft); box-shadow: var(--neu-shadow-sunken); }
+.neu-root button.neu-badge, .neu-root .neu-chip { cursor: pointer; font-family: inherit; }
+.neu-root .neu-chip[aria-pressed="true"] { color: var(--neu-accent); border-color: var(--neu-border-strong); box-shadow: var(--neu-shadow-sunken); }
+
+/* ---- Alerts / Callouts (.neu-alert) ------------------------------------- */
+.neu-root .neu-alert {
+  --neu-alert-color: var(--neu-info);
+  --neu-alert-bg: var(--neu-info-soft);
+  position: relative; display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px 14px 20px; overflow: hidden;
+  color: var(--neu-text-primary); background: var(--neu-surface);
+  border: var(--neu-border-width) solid var(--neu-border-subtle); border-radius: var(--neu-radius-md);
+  box-shadow: var(--neu-shadow-flat);
+}
+.neu-root .neu-alert::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--neu-alert-color);
+}
+.neu-root .neu-alert-icon { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; color: var(--neu-alert-color); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.neu-root .neu-alert-title { font-weight: 700; color: var(--neu-alert-color); margin: 0 0 2px; }
+.neu-root .neu-alert p { margin: 0; color: var(--neu-text-secondary); font-size: 0.875rem; }
+.neu-root .neu-alert-info { background: linear-gradient(90deg, var(--neu-info-soft), var(--neu-surface) 60%); }
+.neu-root .neu-alert-success { --neu-alert-color: var(--neu-success); background: linear-gradient(90deg, var(--neu-success-soft), var(--neu-surface) 60%); }
+.neu-root .neu-alert-warning { --neu-alert-color: var(--neu-warning); background: linear-gradient(90deg, var(--neu-warning-soft), var(--neu-surface) 60%); }
+.neu-root .neu-alert-danger { --neu-alert-color: var(--neu-danger); background: linear-gradient(90deg, var(--neu-danger-soft), var(--neu-surface) 60%); }
+
+/* ---- Etched Divider (.neu-divider) -------------------------------------- */
+.neu-root .neu-divider {
+  border: 0; height: 2px; margin: var(--neu-space-4) 0;
+  background: transparent; box-shadow: var(--neu-divider-groove);
+  border-radius: 1px;
+}
+.neu-root .neu-divider-vertical { display: inline-block; width: 2px; height: 1.5em; margin: 0 var(--neu-space-3); vertical-align: middle;
+  box-shadow: inset 1px 0 0 var(--neu-lo), inset -1px 0 0 var(--neu-hi); }
+
+/* ---- Data Table (.neu-table) ------------------------------------------- */
+.neu-root .neu-table-wrap {
+  background: var(--neu-surface); border: var(--neu-border-width) solid var(--neu-border-subtle);
+  border-radius: var(--neu-radius-md); overflow: auto; max-height: 250px;
+}
+.neu-root .neu-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.875rem; background: var(--neu-surface); box-shadow: none; }
+.neu-root .neu-table th, .neu-root .neu-table td {
+  text-align: left; padding: 11px 14px; vertical-align: middle; box-shadow: none; background: transparent;
+  border-bottom: 1px solid var(--neu-lo);
+}
+.neu-root .neu-table tbody tr td { border-top: 1px solid var(--neu-hi-soft); }
+.neu-root .neu-table thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--neu-surface-sunken); color: var(--neu-text-secondary);
+  font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--neu-lo); box-shadow: inset 0 -1px 0 var(--neu-hi-soft);
+}
+.neu-root .neu-table tbody tr { transition: background-color var(--neu-motion-fast) var(--neu-motion-ease); }
+@media (hover: hover) { .neu-root .neu-table tbody tr:hover td { background: color-mix(in srgb, var(--neu-text-primary) 4%, transparent); } }
+.neu-root .neu-table tbody tr[aria-selected="true"] td { background: color-mix(in srgb, var(--neu-accent) 10%, transparent); }
+.neu-root .neu-table tbody tr:last-child td { border-bottom: 0; }
+.neu-root .neu-table .neu-num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* ---- Navigation List (.neu-nav) & Breadcrumb (.neu-breadcrumb) ---------- */
+.neu-root .neu-nav { display: flex; flex-direction: column; gap: 2px; padding: 6px; }
+.neu-root .neu-nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  color: var(--neu-text-secondary); text-decoration: none; font-size: 0.9375rem; font-weight: 500;
+  border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-sm);
+  background: transparent; cursor: pointer; font-family: inherit; text-align: left; width: 100%;
+  transition: background-color var(--neu-motion-fast) var(--neu-motion-ease), color var(--neu-motion-fast) var(--neu-motion-ease);
+}
+.neu-root .neu-nav-item svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .neu-root .neu-nav-item:hover { color: var(--neu-text-primary); background: color-mix(in srgb, var(--neu-text-primary) 5%, transparent); } }
+.neu-root .neu-nav-item[aria-current="page"], .neu-root .neu-nav-item[aria-current="true"] {
+  color: var(--neu-accent); font-weight: 600;
+  background: var(--neu-surface-sunken); box-shadow: var(--neu-shadow-sunken);
+}
+.neu-root .neu-nav-item[aria-current="page"]::before { content: ""; width: 3px; height: 16px; margin-left: -4px; border-radius: 2px; background: var(--neu-accent); }
+.neu-root .neu-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+.neu-root .neu-breadcrumb li { display: inline-flex; align-items: center; gap: 6px; color: var(--neu-text-secondary); }
+.neu-root .neu-breadcrumb li + li::before { content: ""; width: 6px; height: 6px; border-top: 1.5px solid var(--neu-text-secondary); border-right: 1.5px solid var(--neu-text-secondary); transform: rotate(45deg); opacity: 0.7; margin-right: 2px; }
+.neu-root .neu-breadcrumb a { color: var(--neu-text-secondary); text-decoration: none; border-radius: 4px; }
+@media (hover: hover) { .neu-root .neu-breadcrumb a:hover { color: var(--neu-accent); text-decoration: underline; } }
+.neu-root .neu-breadcrumb [aria-current="page"] { color: var(--neu-text-primary); font-weight: 600; }
+
+/* ---- Content Tabs (.neu-tabs / .neu-tab / .neu-tabpanel) ---------------- */
+.neu-root .neu-tabs {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px;
+  border-bottom: 2px solid transparent; box-shadow: var(--neu-divider-groove);
+}
+.neu-root .neu-tab {
+  position: relative; padding: 10px 16px; margin-bottom: 0;
+  font: inherit; font-size: 0.9375rem; font-weight: 500; color: var(--neu-text-secondary);
+  background: transparent; border: 0; border-radius: var(--neu-radius-sm) var(--neu-radius-sm) 0 0; cursor: pointer;
+}
+@media (hover: hover) { .neu-root .neu-tab:hover { color: var(--neu-text-primary); } }
+.neu-root .neu-tab[aria-selected="true"] { color: var(--neu-accent); font-weight: 600; }
+.neu-root .neu-tab[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: -2px; height: 3px;
+  border-radius: 3px 3px 0 0; background: var(--neu-accent);
+}
+.neu-root .neu-tabpanel { padding: var(--neu-space-4) 4px 0; }
+.neu-root .neu-tabpanel[hidden] { display: none; }
+
+/* ---- Dropdown Menu (.neu-dropdown / .neu-menu / .neu-menu-item) --------- */
+.neu-root .neu-dropdown { position: relative; display: inline-block; }
+.neu-root .neu-dropdown-trigger { min-width: 180px; justify-content: space-between; }
+.neu-root .neu-dropdown-trigger .neu-chevron { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--neu-motion-fast) var(--neu-motion-ease); }
+.neu-root .neu-dropdown-trigger[aria-expanded="true"] .neu-chevron { transform: rotate(180deg); }
+.neu-root .neu-menu {
+  position: absolute; z-index: 20; top: calc(100% + 10px); left: 0; min-width: 100%;
+  display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 6px; list-style: none;
+  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
+  border: var(--neu-border-width) solid var(--neu-border-subtle); border-radius: var(--neu-radius-md);
+  box-shadow: var(--neu-shadow-overlay);
+}
+.neu-root .neu-menu[hidden] { display: none; }
+.neu-root .neu-menu-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  padding: 8px 12px; font: inherit; font-size: 0.9375rem; color: var(--neu-text-primary); text-align: left;
+  background: transparent; border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-sm); cursor: pointer; white-space: nowrap;
+}
+@media (hover: hover) { .neu-root .neu-menu-item:hover:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--neu-text-primary) 6%, transparent); } }
+.neu-root .neu-menu-item[data-force-hover="true"] { background: color-mix(in srgb, var(--neu-text-primary) 6%, transparent); }
+.neu-root .neu-menu-item[aria-selected="true"], .neu-root .neu-menu-item[aria-checked="true"] {
+  color: var(--neu-accent); font-weight: 600; background: var(--neu-surface-sunken); box-shadow: var(--neu-shadow-sunken);
+}
+.neu-root .neu-menu-item[aria-selected="true"]::after, .neu-root .neu-menu-item[aria-checked="true"]::after {
+  content: ""; width: 10px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translateY(-1px);
+}
+.neu-root .neu-menu-separator { height: 2px; margin: 4px 6px; box-shadow: var(--neu-divider-groove); list-style: none; }
+
+/* ---- Accordion / Disclosure (details.neu-accordion) --------------------- */
+.neu-root .neu-accordion {
+  background: var(--neu-surface); border: var(--neu-border-width) solid var(--neu-border-subtle);
+  border-radius: var(--neu-radius-md); overflow: hidden;
+}
+.neu-root .neu-accordion + .neu-accordion { margin-top: 10px; }
+.neu-root .neu-accordion > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 16px; cursor: pointer; font-weight: 600; color: var(--neu-text-primary);
+  list-style: none; border-radius: inherit;
+}
+.neu-root .neu-accordion > summary::-webkit-details-marker { display: none; }
+.neu-root .neu-accordion > summary::after {
+  content: ""; flex-shrink: 0; width: 8px; height: 8px; margin-right: 4px;
+  border-right: 2px solid var(--neu-text-secondary); border-bottom: 2px solid var(--neu-text-secondary);
+  transform: rotate(45deg); transition: transform var(--neu-motion-normal) var(--neu-motion-ease);
+}
+.neu-root .neu-accordion[open] > summary::after { transform: rotate(-135deg); }
+.neu-root .neu-accordion[open] > summary { color: var(--neu-accent); box-shadow: var(--neu-divider-groove); }
+.neu-root .neu-accordion-body { padding: 14px 16px 16px; color: var(--neu-text-secondary); font-size: 0.9375rem; }
+.neu-root .neu-accordion-body > :first-child { margin-top: 0; }
+.neu-root .neu-accordion-body > :last-child { margin-bottom: 0; }
+
+/* ---- Tooltip (.neu-tooltip) --------------------------------------------- */
+.neu-root .neu-tooltip-wrap { position: relative; display: inline-flex; }
+.neu-root .neu-tooltip {
+  position: absolute; z-index: 30; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(2px);
+  padding: 6px 10px; white-space: nowrap; font-size: 0.8125rem; font-weight: 500;
+  color: var(--neu-tooltip-text); background: var(--neu-tooltip-bg);
+  border-radius: var(--neu-radius-sm); box-shadow: 0 6px 16px -4px rgba(10, 14, 20, 0.35);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--neu-motion-fast) var(--neu-motion-ease), transform var(--neu-motion-fast) var(--neu-motion-ease), visibility 0s linear var(--neu-motion-fast);
+}
+.neu-root .neu-tooltip::after {
+  content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px;
+  border: 5px solid transparent; border-top-color: var(--neu-tooltip-bg);
+}
+.neu-root .neu-tooltip-wrap:hover > .neu-tooltip,
+.neu-root .neu-tooltip-wrap:focus-within > .neu-tooltip,
+.neu-root .neu-tooltip[data-open="true"] {
+  opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); transition-delay: 0s;
+}
+
+/* Pinned / side tooltip placed to the right of its trigger */
+.neu-root .neu-tooltip.neu-tooltip-right {
+  bottom: auto; left: calc(100% + 10px); top: 50%; transform: translateY(-50%) translateX(-2px);
+}
+.neu-root .neu-tooltip.neu-tooltip-right::after {
+  top: 50%; left: auto; right: 100%; margin: -5px 0 0 0; border-color: transparent; border-right-color: var(--neu-tooltip-bg);
+}
+.neu-root .neu-tooltip-wrap:hover > .neu-tooltip.neu-tooltip-right,
+.neu-root .neu-tooltip-wrap:focus-within > .neu-tooltip.neu-tooltip-right,
+.neu-root .neu-tooltip.neu-tooltip-right[data-open="true"] { transform: translateY(-50%) translateX(0); }
+
+/* ---- Modal / Dialog (.neu-modal-backdrop / .neu-modal) ------------------ */
+.neu-root .neu-modal-backdrop, .neu-modal-backdrop.neu-root {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: var(--neu-backdrop);
+}
+.neu-root .neu-modal-backdrop[hidden], .neu-modal-backdrop[hidden] { display: none; }
+.neu-root .neu-modal {
+  width: min(460px, 100%); padding: 24px;
+  color: var(--neu-text-primary);
+  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
+  border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-lg);
+  box-shadow: var(--neu-shadow-overlay);
+}
+.neu-root .neu-modal-title { margin: 0 0 8px; font-size: 1.125rem; }
+.neu-root .neu-modal-body { color: var(--neu-text-secondary); margin: 0 0 20px; }
+.neu-root .neu-modal-actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+dialog.neu-modal::backdrop { background: var(--neu-backdrop); }
+
+/* ---- High-Contrast fallbacks for the Basic UI Kit ----------------------- */
+.neu-root[data-theme="high-contrast"] :is(.neu-btn-icon, .neu-textarea, .neu-select, .neu-checkbox, .neu-radio, .neu-progress, .neu-badge, .neu-alert, .neu-table-wrap, .neu-accordion, .neu-menu, .neu-modal, .neu-nav-item[aria-current="page"], .neu-menu-item[aria-selected="true"]) {
+  background: var(--neu-surface); border-color: var(--neu-border-control); box-shadow: none;
+}
+.neu-root[data-theme="high-contrast"] :is(.neu-checkbox, .neu-radio):checked,
+.neu-root[data-theme="high-contrast"] .neu-checkbox:indeterminate { background: var(--neu-accent); border-color: var(--neu-border-strong); }
+.neu-root[data-theme="high-contrast"] .neu-spinner { border-color: var(--neu-border-subtle); border-top-color: var(--neu-accent); border-right-color: var(--neu-accent); }
+.neu-root[data-theme="high-contrast"] .neu-progress-fill { background: var(--neu-accent); box-shadow: none; }
+.neu-root[data-theme="high-contrast"] .neu-divider { height: 0; border-top: 2px solid var(--neu-border-subtle); box-shadow: none; }
+.neu-root[data-theme="high-contrast"] .neu-tabs { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
+.neu-root[data-theme="high-contrast"] .neu-accordion[open] > summary { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
+.neu-root[data-theme="high-contrast"] .neu-tooltip { border: 2px solid #ffffff; }
+.neu-root[data-theme="high-contrast"] .neu-spinner { box-shadow: none; }
+@media (prefers-contrast: more) {
+  .neu-root :is(.neu-btn-icon, .neu-textarea, .neu-select, .neu-checkbox, .neu-radio, .neu-progress, .neu-badge, .neu-alert, .neu-table-wrap, .neu-accordion, .neu-menu, .neu-modal, .neu-nav-item[aria-current="page"], .neu-menu-item[aria-selected="true"]) {
+    background: var(--neu-surface); border-color: var(--neu-border-control); box-shadow: none;
+  }
+  .neu-root :is(.neu-checkbox, .neu-radio):checked,
+  .neu-root .neu-checkbox:indeterminate { background: var(--neu-accent); border-color: var(--neu-border-strong); }
+  .neu-root .neu-spinner { border-color: var(--neu-border-subtle); border-top-color: var(--neu-accent); border-right-color: var(--neu-accent); }
+  .neu-root .neu-progress-fill { background: var(--neu-accent); box-shadow: none; }
+  .neu-root .neu-divider { height: 0; border-top: 2px solid var(--neu-border-subtle); box-shadow: none; }
+  .neu-root .neu-tabs { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
+  .neu-root .neu-accordion[open] > summary { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
+  .neu-root .neu-spinner { box-shadow: none; }
+}
+@media (prefers-contrast: more) and (selector(::-webkit-scrollbar)) {
+  .neu-root .neu-scroll::-webkit-scrollbar-thumb, .neu-root.neu-scroll::-webkit-scrollbar-thumb { background: #101828; border-color: transparent; box-shadow: none; }
+  .neu-root .neu-scroll::-webkit-scrollbar-track, .neu-root.neu-scroll::-webkit-scrollbar-track { box-shadow: none; border: 1px solid #475467; }
+}
+@supports selector(::-webkit-scrollbar) {
+  .neu-root[data-theme="high-contrast"] .neu-scroll::-webkit-scrollbar-thumb, .neu-root[data-theme="high-contrast"].neu-scroll::-webkit-scrollbar-thumb { background: var(--neu-scrollbar-thumb); border-color: transparent; box-shadow: none; }
+  .neu-root[data-theme="high-contrast"] .neu-scroll::-webkit-scrollbar-thumb:hover { background: var(--neu-scrollbar-thumb-hover); }
+  .neu-root[data-theme="high-contrast"] .neu-scroll::-webkit-scrollbar-track, .neu-root[data-theme="high-contrast"].neu-scroll::-webkit-scrollbar-track { box-shadow: none; border: 1px solid var(--neu-border-subtle); }
+}
