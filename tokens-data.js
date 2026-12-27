@@ -184,11 +184,11 @@ window.NEU_TOKENS = {
       },
       "focus": {
         "ring": {
-          "$value": "oklch(0.45 0.18 260)",
+          "$value": "oklch(0.55 0.19 42)",
           "$type": "color",
           "$description": "3px :focus-visible outline color (>= 4.5:1 against light surface)",
           "$extensions": {
-            "com.neumorphism.srgb": "#3b5bdb"
+            "com.neumorphism.srgb": "#d9480f"
           }
         }
       }
@@ -351,11 +351,11 @@ window.NEU_TOKENS = {
       },
       "focus": {
         "ring": {
-          "$value": "oklch(0.82 0.10 260)",
+          "$value": "oklch(0.76 0.16 50)",
           "$type": "color",
           "$description": "3px :focus-visible outline color in dark mode",
           "$extensions": {
-            "com.neumorphism.srgb": "#99b8ff"
+            "com.neumorphism.srgb": "#ff944d"
           }
         }
       }
@@ -431,6 +431,34 @@ window.NEU_TOKENS = {
     }
   },
   "accent": {
+    "orange": {
+      "light": {
+        "$value": "oklch(0.55 0.19 42)",
+        "$type": "color",
+        "$description": "Primary CTA & active indicator \u2014 hardware orange (light)",
+        "$extensions": {
+          "com.neumorphism.srgb": "#d9480f"
+        }
+      },
+      "dark": {
+        "$value": "oklch(0.73 0.17 48)",
+        "$type": "color",
+        "$description": "Primary CTA & active indicator \u2014 hardware orange (dark)",
+        "$extensions": {
+          "com.neumorphism.srgb": "#ff8533"
+        }
+      },
+      "onLight": {
+        "$value": "#ffffff",
+        "$type": "color",
+        "$description": "Text on light orange CTA (>= 4.6:1)"
+      },
+      "onDark": {
+        "$value": "#18120c",
+        "$type": "color",
+        "$description": "Text on dark orange CTA (>= 8.4:1)"
+      }
+    },
     "indigo": {
       "light": {
         "$value": "oklch(0.45 0.18 265)",

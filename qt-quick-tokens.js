@@ -18,8 +18,8 @@ var THEMES = {
     "borderStrong": "#1f242b",
     "textPrimary": "#1f242b",
     "textSecondary": "#525a66",
-    "focusRing": "#3b5bdb",
-    "accent": "#3b5bdb",
+    "focusRing": "#d9480f",
+    "accent": "#d9480f",
     "onAccent": "#ffffff",
     "borderWidth": 1,
     "shadowsEnabled": true
@@ -37,9 +37,9 @@ var THEMES = {
     "borderStrong": "#edf0f5",
     "textPrimary": "#edf0f5",
     "textSecondary": "#aeb6c2",
-    "focusRing": "#99b8ff",
-    "accent": "#748ffc",
-    "onAccent": "#0f1420",
+    "focusRing": "#ff944d",
+    "accent": "#ff8533",
+    "onAccent": "#18120c",
     "borderWidth": 1,
     "shadowsEnabled": true
   },
@@ -57,7 +57,7 @@ var THEMES = {
     "textPrimary": "#000000",
     "textSecondary": "#1d2939",
     "focusRing": "#0038ff",
-    "accent": "#3b5bdb",
+    "accent": "#d9480f",
     "onAccent": "#ffffff",
     "borderWidth": 2,
     "shadowsEnabled": false

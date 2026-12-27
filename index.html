@@ -32,7 +32,7 @@
     .rotary-indicator { position: absolute; top: 8px; width: 4px; height: 14px; border-radius: 2px; background: var(--neu-accent); transform-origin: 2px 24px; }
   </style>
 </head>
-<body class="neu-root" id="root" data-theme="light" data-accent="indigo">
+<body class="neu-root" id="root" data-theme="light" data-accent="orange">
   <div class="page-wrap">
     <header class="topbar">
       <div>
@@ -46,7 +46,8 @@
           <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-theme="high-contrast">High Contrast</button>
         </div>
         <div class="neu-segmented" role="tablist" aria-label="Accent hue">
-          <button class="neu-segmented-btn" role="tab" aria-selected="true" data-set-accent="indigo">Indigo</button>
+          <button class="neu-segmented-btn" role="tab" aria-selected="true" data-set-accent="orange">Orange</button>
+          <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-accent="indigo">Indigo</button>
           <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-accent="emerald">Emerald</button>
           <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-accent="amber">Amber</button>
         </div>
@@ -258,7 +259,7 @@
     updateGain();
     const params = new URLSearchParams(window.location.search);
     const initTheme = ["light", "dark", "high-contrast"].includes(params.get("theme")) ? params.get("theme") : "light";
-    const initAccent = ["indigo", "emerald", "amber"].includes(params.get("accent")) ? params.get("accent") : "indigo";
+    const initAccent = ["orange", "indigo", "emerald", "amber"].includes(params.get("accent")) ? params.get("accent") : "orange";
     root.dataset.theme = initTheme;
     root.dataset.accent = initAccent;
     document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.setTheme === initTheme)));
