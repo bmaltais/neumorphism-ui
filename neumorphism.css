@@ -24,19 +24,19 @@
 }
 .neu-root .neu-surface-sunken {
   background: var(--neu-surface-sunken);
-  border: var(--neu-border-width) solid var(--neu-border-control);
+  border: var(--neu-border-width) solid transparent;
   border-radius: var(--neu-radius-lg);
   box-shadow: var(--neu-shadow-sunken);
 }
 .neu-root .neu-card {
   background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
-  border: var(--neu-border-width) solid var(--neu-border-control);
+  border: var(--neu-border-width) solid transparent;
   border-radius: var(--neu-radius-lg);
   box-shadow: var(--neu-shadow-raised-md);
 }
 .neu-root .neu-card-concave {
   background: linear-gradient(145deg, var(--neu-face-lo), var(--neu-surface) 45%, var(--neu-face-hi));
-  border: var(--neu-border-width) solid var(--neu-border-control);
+  border: var(--neu-border-width) solid transparent;
   border-radius: var(--neu-radius-lg);
   box-shadow: var(--neu-shadow-sunken);
 }
@@ -148,6 +148,14 @@
 .neu-root :disabled, .neu-root [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; box-shadow: none; color: var(--neu-text-disabled); }
 
 /* High-Contrast & Reduced-Motion Guardrails */
-.neu-root[data-theme="high-contrast"] .neu-card, .neu-root[data-theme="high-contrast"] .neu-btn-soft { background: var(--neu-surface); }
-@media (prefers-contrast: more) { .neu-root .neu-card, .neu-root .neu-btn-soft { background: var(--neu-surface); } }
+.neu-root[data-theme="high-contrast"] .neu-card,
+.neu-root[data-theme="high-contrast"] .neu-card-concave,
+.neu-root[data-theme="high-contrast"] .neu-surface-sunken,
+.neu-root[data-theme="high-contrast"] .neu-btn-soft { background: var(--neu-surface); border-color: var(--neu-border-control); }
+@media (prefers-contrast: more) {
+  .neu-root .neu-card,
+  .neu-root .neu-card-concave,
+  .neu-root .neu-surface-sunken,
+  .neu-root .neu-btn-soft { background: var(--neu-surface); border-color: var(--neu-border-control); }
+}
 @media (prefers-reduced-motion: reduce) { .neu-root *, .neu-root *::before, .neu-root *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }

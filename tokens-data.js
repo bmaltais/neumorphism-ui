@@ -132,19 +132,19 @@ window.NEU_TOKENS = {
       },
       "border": {
         "subtle": {
-          "$value": "oklch(0.62 0.015 260)",
+          "$value": "oklch(0.83 0.015 260 / 0.55)",
           "$type": "color",
-          "$description": "Non-interactive container divider",
+          "$description": "Whisper-soft hairline divider for flat reading surfaces (preserves moulded aesthetic)",
           "$extensions": {
-            "com.neumorphism.srgb": "#838b96"
+            "com.neumorphism.srgb": "rgba(186, 196, 210, 0.55)"
           }
         },
         "control": {
-          "$value": "oklch(0.55 0.015 260)",
+          "$value": "oklch(0.76 0.015 260 / 0.45)",
           "$type": "color",
-          "$description": "Mandatory 1px control boundary achieving >= 3:1 against #e0e5ec",
+          "$description": "Soft translucent edge on interactive controls at rest (never a harsh black outline; High-Contrast mode upgrades to 2px solid)",
           "$extensions": {
-            "com.neumorphism.srgb": "#6c737f"
+            "com.neumorphism.srgb": "rgba(164, 175, 192, 0.45)"
           }
         },
         "strong": {
@@ -299,19 +299,19 @@ window.NEU_TOKENS = {
       },
       "border": {
         "subtle": {
-          "$value": "oklch(0.45 0.015 260)",
+          "$value": "oklch(0.36 0.015 260 / 0.55)",
           "$type": "color",
-          "$description": "Non-interactive dark container divider",
+          "$description": "Whisper-soft dark hairline divider for flat surfaces",
           "$extensions": {
-            "com.neumorphism.srgb": "#525a66"
+            "com.neumorphism.srgb": "rgba(68, 76, 88, 0.55)"
           }
         },
         "control": {
-          "$value": "oklch(0.68 0.015 260)",
+          "$value": "oklch(0.46 0.015 260 / 0.45)",
           "$type": "color",
-          "$description": "Mandatory 1px control boundary achieving >= 3.8:1 against #242930",
+          "$description": "Soft translucent rim on dark interactive controls at rest (High-Contrast mode upgrades to 2px solid)",
           "$extensions": {
-            "com.neumorphism.srgb": "#939ba7"
+            "com.neumorphism.srgb": "rgba(96, 106, 120, 0.45)"
           }
         },
         "strong": {

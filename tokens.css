@@ -16,8 +16,8 @@
   --neu-dl-rim: 0.07;
   --neu-a-light: 0.85;
   --neu-a-dark: 0.65;
-  --neu-border-subtle: #838b96;
-  --neu-border-control: #6c737f;
+  --neu-border-subtle: rgba(186, 196, 210, 0.55);
+  --neu-border-control: rgba(164, 175, 192, 0.45);
   --neu-border-strong: #1f242b;
   --neu-text-primary: #1f242b;
   --neu-text-secondary: #525a66;
@@ -73,8 +73,8 @@
   --neu-dl-rim: 0.22;
   --neu-a-light: 0.8;
   --neu-a-dark: 0.85;
-  --neu-border-subtle: #525a66;
-  --neu-border-control: #939ba7;
+  --neu-border-subtle: rgba(68, 76, 88, 0.55);
+  --neu-border-control: rgba(96, 106, 120, 0.45);
   --neu-border-strong: #edf0f5;
   --neu-text-primary: #edf0f5;
   --neu-text-secondary: #aeb6c2;
@@ -93,8 +93,8 @@
   .neu-root {
     --neu-surface: oklch(0.92 0.015 260);
     --neu-surface-sunken: oklch(0.895 0.015 260);
-    --neu-border-subtle: oklch(0.62 0.015 260);
-    --neu-border-control: oklch(0.55 0.015 260);
+    --neu-border-subtle: oklch(0.83 0.015 260 / 0.55);
+    --neu-border-control: oklch(0.76 0.015 260 / 0.45);
     --neu-border-strong: oklch(0.25 0.015 260);
     --neu-text-primary: oklch(0.25 0.015 260);
     --neu-text-secondary: oklch(0.45 0.015 260);
@@ -104,8 +104,8 @@
   .neu-root[data-theme="dark"] {
     --neu-surface: oklch(0.28 0.015 260);
     --neu-surface-sunken: oklch(0.23 0.015 260);
-    --neu-border-subtle: oklch(0.45 0.015 260);
-    --neu-border-control: oklch(0.68 0.015 260);
+    --neu-border-subtle: oklch(0.36 0.015 260 / 0.55);
+    --neu-border-control: oklch(0.46 0.015 260 / 0.45);
     --neu-border-strong: oklch(0.95 0.01 260);
     --neu-text-primary: oklch(0.95 0.01 260);
     --neu-text-secondary: oklch(0.76 0.012 260);

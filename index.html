@@ -28,7 +28,7 @@
     .bad-neu-card { background: var(--neu-surface); border: none; border-radius: 16px; padding: 18px; box-shadow: 6px 6px 14px var(--neu-lo-soft), -6px -6px 14px var(--neu-hi-soft); }
     .bad-neu-btn { background: var(--neu-surface); color: var(--neu-text-secondary); border: none; border-radius: 12px; padding: 10px 16px; font-weight: 600; cursor: pointer; box-shadow: 4px 4px 8px var(--neu-lo-soft), -4px -4px 8px var(--neu-hi-soft); }
     .rotary-wrap { display: flex; align-items: center; gap: 16px; }
-    .rotary-knob { width: 64px; height: 64px; border-radius: 9999px; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .neu-root .rotary-knob { width: 64px; height: 64px; border-radius: 9999px; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .rotary-indicator { position: absolute; top: 8px; width: 4px; height: 14px; border-radius: 2px; background: var(--neu-accent); transform-origin: 2px 24px; }
   </style>
 </head>
@@ -59,7 +59,7 @@
       <div class="grid-3">
         <div class="neu-card pad">
           <strong>Raised Card (.neu-card)</strong>
-          <p class="muted">Multi-layered contact + medium + wide shadows, subtle convex face gradient, 1px top rim, mandatory 3:1 control border.</p>
+          <p class="muted">Multi-layered contact + medium + wide shadows, subtle convex face gradient, and 1px top specular rim — genuinely moulded with no hard outline.</p>
         </div>
         <div class="neu-surface-flat pad">
           <strong>Flat Surface (.neu-surface-flat)</strong>
@@ -127,7 +127,7 @@
       <div class="grid-2">
         <div class="neu-card pad">
           <div style="font-weight:700; margin-bottom:8px;">DO: Accessible Hybrid (WCAG 1.4.11 Pass)</div>
-          <p class="muted" style="margin-bottom:14px;">1px &ge;3:1 border, flat high-contrast Primary CTA, dual-cue secondary button, crisp 3px focus ring.</p>
+          <p class="muted" style="margin-bottom:14px;">Moulded card with flat high-contrast Primary CTA, dual-cue active state, crisp 3px focus ring, and automatic High-Contrast border fallback.</p>
           <div class="row-gap">
             <button class="neu-btn-primary">Confirm Export</button>
             <button class="neu-btn-soft" aria-pressed="true"><span>Mono Check: ON</span></button>
