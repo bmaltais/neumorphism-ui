@@ -5,7 +5,7 @@ window.NEU_TOKENS = {
   "$description": "Neumorphism UI Standard \u2014 W3C Design Tokens single source of truth. Run `python3 scripts/build.py` to regenerate tokens.css, qt-quick-tokens.js, and tokens-data.js.",
   "meta": {
     "version": {
-      "$value": "1.1.0",
+      "$value": "1.2.0",
       "$type": "string",
       "$description": "Specification and token schema version"
     },
@@ -29,74 +29,66 @@ window.NEU_TOKENS = {
     "light": {
       "surface": {
         "base": {
-          "$value": "oklch(0.92 0.015 260)",
+          "$value": "oklch(0.9266 0.0092 258.3)",
           "$type": "color",
-          "$description": "Primary neutral mid-light canvas surface (sRGB fallback #e0e5ec)",
+          "$description": "Canvas: the desktop or page behind every container (light)",
           "$extensions": {
-            "com.neumorphism.srgb": "#e0e5ec",
+            "com.neumorphism.srgb": "#e3e7ed",
             "com.neumorphism.oklch": {
-              "l": 0.92,
-              "c": 0.015,
-              "h": 260
+              "l": 0.9266,
+              "c": 0.0092,
+              "h": 258.3
             }
           }
         },
-        "sunken": {
-          "$value": "oklch(0.895 0.015 260)",
+        "raised": {
+          "$value": "oklch(0.9510 0.0063 255.5)",
           "$type": "color",
-          "$description": "Recessed well / input background (sRGB fallback #d6dce5)",
+          "$description": "Raised cards and floating surfaces: menus, modals, tooltips (light); stands apart from the canvas by tone as well as shadow",
           "$extensions": {
-            "com.neumorphism.srgb": "#d6dce5"
+            "com.neumorphism.srgb": "#eceff3"
           }
         },
-        "raised": {
-          "$value": "oklch(0.92 0.015 260)",
+        "sunken": {
+          "$value": "oklch(0.9266 0.0092 258.3)",
           "$type": "color",
-          "$description": "Extruded control base \u2014 must match parent canvas surface",
+          "$description": "Wells: fields, tracks, strips and the current row (light)",
           "$extensions": {
-            "com.neumorphism.srgb": "#e0e5ec"
+            "com.neumorphism.srgb": "#e3e7ed"
           }
         },
         "faceHi": {
-          "$value": "oklch(0.945 0.012 260)",
+          "$value": "oklch(0.9516 0.0074 258.3)",
           "$type": "color",
-          "$description": "Convex top-left face gradient stop (+0.025 L, 80% chroma)",
+          "$description": "Convex top-left face stop of a control on the canvas (+dlFace L, 80% chroma)",
           "$extensions": {
-            "com.neumorphism.srgb": "#eaf0f7"
+            "com.neumorphism.srgb": "#eceff4"
           }
         },
         "faceLo": {
-          "$value": "oklch(0.895 0.015 260)",
+          "$value": "oklch(0.9016 0.0092 258.3)",
           "$type": "color",
-          "$description": "Convex bottom-right face gradient stop (-0.025 L)",
+          "$description": "Convex bottom-right face stop of a control on the canvas (-dlFace L)",
           "$extensions": {
-            "com.neumorphism.srgb": "#d6dce5"
+            "com.neumorphism.srgb": "#dbdfe5"
           }
         }
       },
       "shadow": {
         "hi": {
-          "$value": "oklch(0.97 0.008 260)",
+          "$value": "oklch(0.9966 0.0051 258.3)",
           "$type": "color",
-          "$description": "Top-left highlight shadow (+0.05 L, 55% chroma taper)",
+          "$description": "Top-left highlight shadow (canvas +dlLight L, 55% chroma)",
           "$extensions": {
-            "com.neumorphism.srgb": "#f5f8fc"
+            "com.neumorphism.srgb": "#fcfeff"
           }
         },
         "lo": {
-          "$value": "oklch(0.84 0.0135 260)",
+          "$value": "oklch(0.8466 0.0083 258.3)",
           "$type": "color",
-          "$description": "Bottom-right dark shadow (-0.08 L, 90% chroma)",
+          "$description": "Bottom-right dark shadow (canvas -dlDark L, 90% chroma)",
           "$extensions": {
-            "com.neumorphism.srgb": "#c2cad6"
-          }
-        },
-        "rim": {
-          "$value": "oklch(0.99 0.006 260)",
-          "$type": "color",
-          "$description": "1px top inner specular bevel (+0.07 L, 40% chroma)",
-          "$extensions": {
-            "com.neumorphism.srgb": "#fcfdff"
+            "com.neumorphism.srgb": "#c9cdd2"
           }
         },
         "alphaLight": {
@@ -110,7 +102,7 @@ window.NEU_TOKENS = {
           "$description": "Primary dark shadow opacity"
         },
         "dlLight": {
-          "$value": 0.05,
+          "$value": 0.07,
           "$type": "number",
           "$description": "OKLCH lightness delta for outer highlight"
         },
@@ -123,16 +115,11 @@ window.NEU_TOKENS = {
           "$value": 0.025,
           "$type": "number",
           "$description": "OKLCH lightness delta for convex/concave face gradient"
-        },
-        "dlRim": {
-          "$value": 0.07,
-          "$type": "number",
-          "$description": "OKLCH lightness delta for top inner rim"
         }
       },
       "border": {
         "subtle": {
-          "$value": "oklch(0.83 0.015 260 / 0.55)",
+          "$value": "oklch(0.8169 0.0226 256.7 / 0.55)",
           "$type": "color",
           "$description": "Whisper-soft hairline divider for flat reading surfaces (preserves moulded aesthetic)",
           "$extensions": {
@@ -140,17 +127,17 @@ window.NEU_TOKENS = {
           }
         },
         "control": {
-          "$value": "oklch(0.76 0.015 260 / 0.45)",
+          "$value": "oklch(0.7664 0.0260 257.7)",
           "$type": "color",
-          "$description": "Soft translucent edge on interactive controls at rest (never a harsh black outline; High-Contrast mode upgrades to 2px solid)",
+          "$description": "Soft outline (about 1.8:1), only on wells whose shape is their one cue: fields, sliders, switches, checkboxes, radios, meters. Never on raised cards or buttons",
           "$extensions": {
-            "com.neumorphism.srgb": "rgba(164, 175, 192, 0.45)"
+            "com.neumorphism.srgb": "#a9b4c4"
           }
         },
         "strong": {
-          "$value": "oklch(0.25 0.015 260)",
+          "$value": "oklch(0.2584 0.0151 256.8)",
           "$type": "color",
-          "$description": "Pressed / active / high-emphasis control border",
+          "$description": "High-emphasis edge; not drawn at rest or on raised surfaces in this theme",
           "$extensions": {
             "com.neumorphism.srgb": "#1f242b"
           }
@@ -158,37 +145,27 @@ window.NEU_TOKENS = {
       },
       "text": {
         "primary": {
-          "$value": "oklch(0.25 0.015 260)",
+          "$value": "oklch(0.2584 0.0151 256.8)",
           "$type": "color",
-          "$description": "Primary body and label text (>= 10:1 on light surface)",
+          "$description": "Primary body and label text",
           "$extensions": {
             "com.neumorphism.srgb": "#1f242b"
           }
         },
         "secondary": {
-          "$value": "oklch(0.45 0.015 260)",
+          "$value": "oklch(0.4864 0.0286 259.8)",
           "$type": "color",
-          "$description": "Secondary metadata and helper text (>= 5.2:1 on light surface)",
+          "$description": "Secondary metadata and helper text; use this token for hierarchy, never text opacity",
           "$extensions": {
-            "com.neumorphism.srgb": "#525a66"
+            "com.neumorphism.srgb": "#566070"
           }
         },
         "disabled": {
-          "$value": "oklch(0.60 0.012 260)",
+          "$value": "oklch(0.6137 0.0191 256.3)",
           "$type": "color",
-          "$description": "Disabled control text (paired with 0.55 opacity and not-allowed cursor)",
+          "$description": "Disabled control text (exempt from the contrast minimum; paired with 0.55 opacity)",
           "$extensions": {
             "com.neumorphism.srgb": "#7d8590"
-          }
-        }
-      },
-      "focus": {
-        "ring": {
-          "$value": "oklch(0.55 0.19 42)",
-          "$type": "color",
-          "$description": "3px :focus-visible outline color (>= 4.5:1 against light surface)",
-          "$extensions": {
-            "com.neumorphism.srgb": "#d9480f"
           }
         }
       },
@@ -270,15 +247,15 @@ window.NEU_TOKENS = {
           "$description": "Visible moulded thumb thickness (2px transparent inset border)"
         },
         "track": {
-          "$value": "oklch(0.895 0.015 260)",
+          "$value": "oklch(0.9266 0.0092 258.3)",
           "$type": "color",
           "$description": "Sunken scrollbar track well (light)",
           "$extensions": {
-            "com.neumorphism.srgb": "#d6dce5"
+            "com.neumorphism.srgb": "#e3e7ed"
           }
         },
         "thumb": {
-          "$value": "oklch(0.74 0.015 260)",
+          "$value": "oklch(0.7417 0.0226 259.2)",
           "$type": "color",
           "$description": "Moulded pill thumb at rest (light) -- darker than the track so the thumb reads clearly",
           "$extensions": {
@@ -286,11 +263,11 @@ window.NEU_TOKENS = {
           }
         },
         "thumbHover": {
-          "$value": "{accent.orange.light}",
+          "$value": "{accent.orange.light.text}",
           "$type": "color",
-          "$description": "Thumb on hover / active drag -- hardware orange accent",
+          "$description": "Thumb on hover / active drag: orange accent as a thin marker",
           "$extensions": {
-            "com.neumorphism.srgb": "#d9480f"
+            "com.neumorphism.srgb": "#a93a0a"
           }
         }
       }
@@ -298,74 +275,66 @@ window.NEU_TOKENS = {
     "dark": {
       "surface": {
         "base": {
-          "$value": "oklch(0.28 0.015 260)",
+          "$value": "oklch(0.2547 0.0128 258.4)",
           "$type": "color",
-          "$description": "Primary dark mid-tone canvas surface (sRGB fallback #242930 \u2014 never pure black)",
+          "$description": "Canvas: the desktop or page behind every container (dark)",
           "$extensions": {
-            "com.neumorphism.srgb": "#242930",
+            "com.neumorphism.srgb": "#1f2329",
             "com.neumorphism.oklch": {
-              "l": 0.28,
-              "c": 0.015,
-              "h": 260
+              "l": 0.2547,
+              "c": 0.0128,
+              "h": 258.4
             }
           }
         },
-        "sunken": {
-          "$value": "oklch(0.23 0.015 260)",
+        "raised": {
+          "$value": "oklch(0.2925 0.0157 264.3)",
           "$type": "color",
-          "$description": "Recessed well / input background (sRGB fallback #1b1f25)",
+          "$description": "Raised cards and floating surfaces: menus, modals, tooltips (dark); stands apart from the canvas by tone as well as shadow",
           "$extensions": {
-            "com.neumorphism.srgb": "#1b1f25"
+            "com.neumorphism.srgb": "#282c34"
           }
         },
-        "raised": {
-          "$value": "oklch(0.28 0.015 260)",
+        "sunken": {
+          "$value": "oklch(0.2547 0.0128 258.4)",
           "$type": "color",
-          "$description": "Extruded control base matching dark canvas",
+          "$description": "Wells: fields, tracks, strips and the current row (dark)",
           "$extensions": {
-            "com.neumorphism.srgb": "#242930"
+            "com.neumorphism.srgb": "#1f2329"
           }
         },
         "faceHi": {
-          "$value": "oklch(0.30 0.012 260)",
+          "$value": "oklch(0.2747 0.0102 258.4)",
           "$type": "color",
-          "$description": "Convex top-left face gradient stop (+0.02 L, 80% chroma)",
+          "$description": "Convex top-left face stop of a control on the canvas (+dlFace L, 80% chroma)",
           "$extensions": {
-            "com.neumorphism.srgb": "#2a3038"
+            "com.neumorphism.srgb": "#25282d"
           }
         },
         "faceLo": {
-          "$value": "oklch(0.26 0.015 260)",
+          "$value": "oklch(0.2347 0.0128 258.4)",
           "$type": "color",
-          "$description": "Convex bottom-right face gradient stop (-0.02 L)",
+          "$description": "Convex bottom-right face stop of a control on the canvas (-dlFace L)",
           "$extensions": {
-            "com.neumorphism.srgb": "#1e2329"
+            "com.neumorphism.srgb": "#1a1e24"
           }
         }
       },
       "shadow": {
         "hi": {
-          "$value": "oklch(0.38 0.008 260)",
+          "$value": "oklch(0.3547 0.0070 258.4)",
           "$type": "color",
-          "$description": "Top-left highlight (+0.10 L, 55% chroma taper)",
+          "$description": "Top-left highlight shadow (canvas +dlLight L, 55% chroma)",
           "$extensions": {
-            "com.neumorphism.srgb": "#3d444f"
+            "com.neumorphism.srgb": "#393c3f"
           }
         },
         "lo": {
-          "$value": "oklch(0.20 0.0135 260)",
+          "$value": "oklch(0.1747 0.0115 258.4)",
           "$type": "color",
-          "$description": "Bottom-right dark shadow (-0.08 L, clamped above black)",
+          "$description": "Bottom-right dark shadow (canvas -dlDark L, 90% chroma)",
           "$extensions": {
-            "com.neumorphism.srgb": "#13161b"
-          }
-        },
-        "rim": {
-          "$value": "oklch(0.50 0.006 260)",
-          "$type": "color",
-          "$description": "Primary dark-mode top specular rim (+0.22 L, 40% chroma)",
-          "$extensions": {
-            "com.neumorphism.srgb": "#616873"
+            "com.neumorphism.srgb": "#0d1116"
           }
         },
         "alphaLight": {
@@ -392,16 +361,11 @@ window.NEU_TOKENS = {
           "$value": 0.02,
           "$type": "number",
           "$description": "OKLCH lightness delta for dark face gradient"
-        },
-        "dlRim": {
-          "$value": 0.22,
-          "$type": "number",
-          "$description": "OKLCH lightness delta for dark top specular rim"
         }
       },
       "border": {
         "subtle": {
-          "$value": "oklch(0.36 0.015 260 / 0.55)",
+          "$value": "oklch(0.4140 0.0226 258.4 / 0.55)",
           "$type": "color",
           "$description": "Whisper-soft dark hairline divider for flat surfaces",
           "$extensions": {
@@ -409,17 +373,17 @@ window.NEU_TOKENS = {
           }
         },
         "control": {
-          "$value": "oklch(0.46 0.015 260 / 0.45)",
+          "$value": "oklch(0.4336 0.0233 262.9)",
           "$type": "color",
-          "$description": "Soft translucent rim on dark interactive controls at rest (High-Contrast mode upgrades to 2px solid)",
+          "$description": "Soft outline (about 1.8:1), only on wells whose shape is their one cue: fields, sliders, switches, checkboxes, radios, meters. Never on raised cards or buttons",
           "$extensions": {
-            "com.neumorphism.srgb": "rgba(96, 106, 120, 0.45)"
+            "com.neumorphism.srgb": "#4a515e"
           }
         },
         "strong": {
-          "$value": "oklch(0.95 0.01 260)",
+          "$value": "oklch(0.9543 0.0074 260.7)",
           "$type": "color",
-          "$description": "Pressed / active dark control border",
+          "$description": "High-emphasis edge; not drawn at rest or on raised surfaces in this theme",
           "$extensions": {
             "com.neumorphism.srgb": "#edf0f5"
           }
@@ -427,43 +391,33 @@ window.NEU_TOKENS = {
       },
       "text": {
         "primary": {
-          "$value": "oklch(0.95 0.01 260)",
+          "$value": "oklch(0.9513 0.0074 260.7)",
           "$type": "color",
-          "$description": "Primary dark-mode text (>= 12:1 on #242930)",
+          "$description": "Primary body and label text",
           "$extensions": {
-            "com.neumorphism.srgb": "#edf0f5"
+            "com.neumorphism.srgb": "#eceff4"
           }
         },
         "secondary": {
-          "$value": "oklch(0.76 0.012 260)",
+          "$value": "oklch(0.7131 0.0241 260.7)",
           "$type": "color",
-          "$description": "Secondary dark-mode text (>= 5.6:1 on #242930)",
+          "$description": "Secondary metadata and helper text; use this token for hierarchy, never text opacity",
           "$extensions": {
-            "com.neumorphism.srgb": "#aeb6c2"
+            "com.neumorphism.srgb": "#9aa3b2"
           }
         },
         "disabled": {
-          "$value": "oklch(0.55 0.01 260)",
+          "$value": "oklch(0.5632 0.0209 258.4)",
           "$type": "color",
-          "$description": "Disabled dark-mode text",
+          "$description": "Disabled control text (exempt from the contrast minimum; paired with 0.55 opacity)",
           "$extensions": {
             "com.neumorphism.srgb": "#6e7682"
           }
         }
       },
-      "focus": {
-        "ring": {
-          "$value": "oklch(0.76 0.16 50)",
-          "$type": "color",
-          "$description": "3px :focus-visible outline color in dark mode",
-          "$extensions": {
-            "com.neumorphism.srgb": "#ff944d"
-          }
-        }
-      },
       "status": {
         "success": {
-          "$value": "oklch(0.78 0.14 152)",
+          "$value": "oklch(0.7738 0.1449 154.0)",
           "$type": "color",
           "$description": "Success / valid state foreground (dark)",
           "$extensions": {
@@ -471,7 +425,7 @@ window.NEU_TOKENS = {
           }
         },
         "successSoft": {
-          "$value": "oklch(0.78 0.14 152 / 0.16)",
+          "$value": "oklch(0.7738 0.1449 154.0 / 0.16)",
           "$type": "color",
           "$description": "Success tinted background (dark)",
           "$extensions": {
@@ -479,7 +433,7 @@ window.NEU_TOKENS = {
           }
         },
         "warning": {
-          "$value": "oklch(0.84 0.14 85)",
+          "$value": "oklch(0.8318 0.1424 86.7)",
           "$type": "color",
           "$description": "Warning state foreground (dark)",
           "$extensions": {
@@ -487,7 +441,7 @@ window.NEU_TOKENS = {
           }
         },
         "warningSoft": {
-          "$value": "oklch(0.84 0.14 85 / 0.16)",
+          "$value": "oklch(0.8318 0.1424 86.7 / 0.16)",
           "$type": "color",
           "$description": "Warning tinted background (dark)",
           "$extensions": {
@@ -495,7 +449,7 @@ window.NEU_TOKENS = {
           }
         },
         "danger": {
-          "$value": "oklch(0.74 0.16 25)",
+          "$value": "oklch(0.7582 0.1448 29.0)",
           "$type": "color",
           "$description": "Danger / error / destructive state foreground (dark)",
           "$extensions": {
@@ -503,7 +457,7 @@ window.NEU_TOKENS = {
           }
         },
         "dangerSoft": {
-          "$value": "oklch(0.74 0.16 25 / 0.16)",
+          "$value": "oklch(0.7582 0.1448 29.0 / 0.16)",
           "$type": "color",
           "$description": "Danger tinted background (dark)",
           "$extensions": {
@@ -511,7 +465,7 @@ window.NEU_TOKENS = {
           }
         },
         "info": {
-          "$value": "oklch(0.78 0.10 245)",
+          "$value": "oklch(0.7628 0.1080 252.5)",
           "$type": "color",
           "$description": "Informational state foreground (dark)",
           "$extensions": {
@@ -519,7 +473,7 @@ window.NEU_TOKENS = {
           }
         },
         "infoSoft": {
-          "$value": "oklch(0.78 0.10 245 / 0.16)",
+          "$value": "oklch(0.7628 0.1080 252.5 / 0.16)",
           "$type": "color",
           "$description": "Info tinted background (dark)",
           "$extensions": {
@@ -539,15 +493,15 @@ window.NEU_TOKENS = {
           "$description": "Visible moulded thumb thickness (2px transparent inset border)"
         },
         "track": {
-          "$value": "oklch(0.23 0.015 260)",
+          "$value": "oklch(0.2547 0.0128 258.4)",
           "$type": "color",
           "$description": "Sunken scrollbar track well (dark)",
           "$extensions": {
-            "com.neumorphism.srgb": "#1b1f25"
+            "com.neumorphism.srgb": "#1f2329"
           }
         },
         "thumb": {
-          "$value": "oklch(0.48 0.015 260)",
+          "$value": "oklch(0.4931 0.0236 257.5)",
           "$type": "color",
           "$description": "Moulded pill thumb at rest (dark) -- lighter than the track so the thumb reads clearly",
           "$extensions": {
@@ -555,11 +509,11 @@ window.NEU_TOKENS = {
           }
         },
         "thumbHover": {
-          "$value": "{accent.orange.dark}",
+          "$value": "{accent.orange.dark.text}",
           "$type": "color",
-          "$description": "Thumb on hover / active drag -- hardware orange accent",
+          "$description": "Thumb on hover / active drag: orange accent as a thin marker",
           "$extensions": {
-            "com.neumorphism.srgb": "#ff8533"
+            "com.neumorphism.srgb": "#ff9a66"
           }
         }
       }
@@ -629,7 +583,7 @@ window.NEU_TOKENS = {
         "ring": {
           "$value": "#0038ff",
           "$type": "color",
-          "$description": "High-contrast 3px focus ring"
+          "$description": "High-contrast focus ring"
         }
       },
       "status": {
@@ -739,114 +693,194 @@ window.NEU_TOKENS = {
   "accent": {
     "orange": {
       "light": {
-        "$value": "oklch(0.55 0.19 42)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator \u2014 hardware orange (light)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#d9480f"
+        "text": {
+          "$value": "oklch(0.5026 0.1547 39.2)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#a93a0a"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.7025 0.1956 40.7)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ff6a2b"
+          }
+        },
+        "onFill": {
+          "$value": "#1f242b",
+          "$type": "color",
+          "$description": "Ink on the accent fill (light)"
         }
       },
       "dark": {
-        "$value": "oklch(0.73 0.17 48)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator \u2014 hardware orange (dark)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#ff8533"
+        "text": {
+          "$value": "oklch(0.7806 0.1387 47.2)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ff9a66"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.7258 0.1782 43.2)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#ff7a3d"
+          }
+        },
+        "onFill": {
+          "$value": "#1f2329",
+          "$type": "color",
+          "$description": "Ink on the accent fill (dark)"
         }
-      },
-      "onLight": {
-        "$value": "#ffffff",
-        "$type": "color",
-        "$description": "Text on light orange CTA (>= 4.6:1)"
-      },
-      "onDark": {
-        "$value": "#18120c",
-        "$type": "color",
-        "$description": "Text on dark orange CTA (>= 8.4:1)"
       }
     },
     "indigo": {
       "light": {
-        "$value": "oklch(0.45 0.18 265)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator (light)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#3b5bdb"
+        "text": {
+          "$value": "oklch(0.4973 0.1983 268.0)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#3452d1"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.5256 0.1988 268.0)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#3b5bdb"
+          }
+        },
+        "onFill": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "Ink on the accent fill (light)"
         }
       },
       "dark": {
-        "$value": "oklch(0.68 0.16 265)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator (dark)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#748ffc"
+        "text": {
+          "$value": "oklch(0.7068 0.1525 270.5)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#7d99ff"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.6799 0.1633 271.0)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#748ffc"
+          }
+        },
+        "onFill": {
+          "$value": "#0f1420",
+          "$type": "color",
+          "$description": "Ink on the accent fill (dark)"
         }
-      },
-      "onLight": {
-        "$value": "#ffffff",
-        "$type": "color",
-        "$description": "Text on light indigo CTA (>= 6.2:1)"
-      },
-      "onDark": {
-        "$value": "#0f1420",
-        "$type": "color",
-        "$description": "Text on dark indigo CTA (>= 6.5:1)"
       }
     },
     "emerald": {
       "light": {
-        "$value": "oklch(0.46 0.14 160)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator (light)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#0c7c59"
+        "text": {
+          "$value": "oklch(0.4731 0.1020 163.2)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#006d4b"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.5207 0.1070 164.6)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#0c7c59"
+          }
+        },
+        "onFill": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "Ink on the accent fill (light)"
         }
       },
       "dark": {
-        "$value": "oklch(0.72 0.14 160)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator (dark)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#38d9a9"
+        "text": {
+          "$value": "oklch(0.7926 0.1472 167.9)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#38d9a9"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.7926 0.1472 167.9)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#38d9a9"
+          }
+        },
+        "onFill": {
+          "$value": "#0a1c16",
+          "$type": "color",
+          "$description": "Ink on the accent fill (dark)"
         }
-      },
-      "onLight": {
-        "$value": "#ffffff",
-        "$type": "color",
-        "$description": "Text on light emerald CTA (>= 5.2:1)"
-      },
-      "onDark": {
-        "$value": "#0a1c16",
-        "$type": "color",
-        "$description": "Text on dark emerald CTA (>= 9.5:1)"
       }
     },
     "amber": {
       "light": {
-        "$value": "oklch(0.50 0.15 65)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator (light)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#a35800"
+        "text": {
+          "$value": "oklch(0.4970 0.1219 55.8)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#954c00"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.5382 0.1278 58.8)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (light)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#a35800"
+          }
+        },
+        "onFill": {
+          "$value": "#ffffff",
+          "$type": "color",
+          "$description": "Ink on the accent fill (light)"
         }
       },
       "dark": {
-        "$value": "oklch(0.76 0.15 70)",
-        "$type": "color",
-        "$description": "Primary CTA & active indicator (dark)",
-        "$extensions": {
-          "com.neumorphism.srgb": "#f59f00"
+        "text": {
+          "$value": "oklch(0.7702 0.1658 71.0)",
+          "$type": "color",
+          "$description": "Accent as text, icon, focus ring and thin marker (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#f59f00"
+          }
+        },
+        "fill": {
+          "$value": "oklch(0.7702 0.1658 71.0)",
+          "$type": "color",
+          "$description": "Accent as a fill: primary CTA, switch, slider, progress, checked marks (dark)",
+          "$extensions": {
+            "com.neumorphism.srgb": "#f59f00"
+          }
+        },
+        "onFill": {
+          "$value": "#1c1304",
+          "$type": "color",
+          "$description": "Ink on the accent fill (dark)"
         }
-      },
-      "onLight": {
-        "$value": "#ffffff",
-        "$type": "color",
-        "$description": "Text on light amber CTA (>= 5.1:1)"
-      },
-      "onDark": {
-        "$value": "#1c1304",
-        "$type": "color",
-        "$description": "Text on dark amber CTA (>= 9.2:1)"
       }
     }
   },
@@ -862,17 +896,17 @@ window.NEU_TOKENS = {
       "$description": "Flush surface, primary flat CTA, high-contrast fallback"
     },
     "raisedSm": {
-      "$value": "inset 0 1px 0 0 var(--neu-rim), 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 3px 3px 6px var(--neu-lo-soft), -3px -3px 6px var(--neu-hi-soft)",
+      "$value": "1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 3px 3px 6px var(--neu-lo-soft), -3px -3px 6px var(--neu-hi-soft)",
       "$type": "string",
       "$description": "Compact controls, segmented active pill, list items"
     },
     "raisedMd": {
-      "$value": "inset 0 1px 0 0 var(--neu-rim), 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 4px 4px 8px var(--neu-lo-soft), -4px -4px 8px var(--neu-hi-soft), 10px 12px 22px -4px var(--neu-lo-wide), -8px -8px 18px -4px var(--neu-hi-wide)",
+      "$value": "1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 4px 4px 8px var(--neu-lo-soft), -4px -4px 8px var(--neu-hi-soft), 10px 12px 22px -4px var(--neu-lo-wide), -8px -8px 18px -4px var(--neu-hi-wide)",
       "$type": "string",
       "$description": "Standard cards, secondary soft buttons, hardware knobs"
     },
     "raisedLg": {
-      "$value": "inset 0 1px 0 0 var(--neu-rim), 2px 2px 3px -0.5px var(--neu-lo-soft), 6px 6px 12px var(--neu-lo-soft), -5px -5px 10px var(--neu-hi-soft), 14px 16px 28px -4px var(--neu-lo-wide), -10px -10px 22px -4px var(--neu-hi-wide)",
+      "$value": "2px 2px 3px -0.5px var(--neu-lo-soft), 6px 6px 12px var(--neu-lo-soft), -5px -5px 10px var(--neu-hi-soft), 14px 16px 28px -4px var(--neu-lo-wide), -10px -10px 22px -4px var(--neu-hi-wide)",
       "$type": "string",
       "$description": "Hover lift or hero floating panel (use sparingly)"
     }
@@ -963,19 +997,24 @@ window.NEU_TOKENS = {
       "shadow": {
         "$value": "0 24px 48px -12px rgba(10, 14, 20, 0.35), var(--neu-shadow-raised-lg)",
         "$type": "shadow",
-        "$description": "Floating modal elevation (ambient drop + moulded raised-lg)"
+        "$description": "Floating menu elevation (ambient drop + moulded raised-lg)"
+      },
+      "modalShadow": {
+        "$value": "0 24px 48px -12px rgba(10, 14, 20, 0.45)",
+        "$type": "shadow",
+        "$description": "Modal over the scrim: ambient drop only; the light highlight would read as a glowing edge there"
       }
     },
     "tooltip": {
       "background": {
-        "$value": "#1f242b",
+        "$value": "var(--neu-surface-raised)",
         "$type": "color",
-        "$description": "Tooltip bubble background (inverse, same in light & dark)"
+        "$description": "Tooltip: a raised card in the surface colour, like other floating surfaces"
       },
       "text": {
-        "$value": "#f5f8fc",
+        "$value": "var(--neu-text-primary)",
         "$type": "color",
-        "$description": "Tooltip bubble text"
+        "$description": "Tooltip text"
       }
     }
   }

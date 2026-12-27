@@ -1,30 +1,28 @@
 /* AUTO-GENERATED FROM tokens.json BY scripts/build.py -- DO NOT EDIT DIRECTLY */
-/* Neumorphism UI Standard v1.1.0 | Light source: top-left (145deg) */
+/* Neumorphism UI Standard v1.2.0 | Light source: top-left (145deg) */
 
 .neu-root {
   color-scheme: light;
-  --neu-surface: #e0e5ec;
-  --neu-surface-sunken: #d6dce5;
-  --neu-face-hi: #eaf0f7;
-  --neu-face-lo: #d6dce5;
-  --neu-hi: #f5f8fc;
-  --neu-lo: #c2cad6;
-  --neu-rim: #fcfdff;
-  --neu-dl-light: 0.05;
+  --neu-surface: #e3e7ed;
+  --neu-surface-raised: #eceff3;
+  --neu-surface-sunken: #e3e7ed;
+  --neu-face-hi: #eceff4;
+  --neu-face-lo: #dbdfe5;
+  --neu-hi: #fcfeff;
+  --neu-lo: #c9cdd2;
+  --neu-dl-light: 0.07;
   --neu-dl-dark: 0.08;
   --neu-dl-face: 0.025;
-  --neu-dl-rim: 0.07;
   --neu-a-light: 0.85;
   --neu-a-dark: 0.65;
   --neu-border-subtle: rgba(186, 196, 210, 0.55);
-  --neu-border-control: rgba(164, 175, 192, 0.45);
+  --neu-border-control: #a9b4c4;
   --neu-border-strong: #1f242b;
   --neu-text-primary: #1f242b;
-  --neu-text-secondary: #525a66;
+  --neu-text-secondary: #566070;
   --neu-text-disabled: #7d8590;
-  --neu-focus-ring: #d9480f;
-  --neu-accent: #d9480f;
-  --neu-on-accent: #ffffff;
+  --neu-accent: #ff6a2b; --neu-on-accent: #1f242b; --neu-accent-text: #a93a0a;
+  --neu-focus-ring: var(--neu-accent-text);
   --neu-border-width: 1px;
 
   /* Semantic status colors */
@@ -39,9 +37,9 @@
   /* Scrollbar */
   --neu-scrollbar-size: 12px;
   --neu-scrollbar-thumb-size: 8px;
-  --neu-scrollbar-track: #d6dce5;
+  --neu-scrollbar-track: #e3e7ed;
   --neu-scrollbar-thumb: #a3acba;
-  --neu-scrollbar-thumb-hover: #d9480f;
+  --neu-scrollbar-thumb-hover: #a93a0a;
 
   /* Radii, spacing, motion */
   --neu-radius-sm: 8px;
@@ -60,51 +58,51 @@
   --neu-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Soft alpha-mixed shadow stops (sRGB fallback) */
-  --neu-hi-soft: rgba(255, 255, 255, 0.85);
-  --neu-lo-soft: rgba(163, 177, 198, 0.65);
-  --neu-hi-wide: rgba(255, 255, 255, 0.55);
-  --neu-lo-wide: rgba(163, 177, 198, 0.50);
-
-  /* Elevation ladder */
-  --neu-shadow-sunken: inset 3px 3px 6px var(--neu-lo), inset -3px -3px 6px var(--neu-hi-soft), inset 1px 1px 2px var(--neu-lo-soft);
-  --neu-shadow-flat: none;
-  --neu-shadow-raised-sm: inset 0 1px 0 0 var(--neu-rim), 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 3px 3px 6px var(--neu-lo-soft), -3px -3px 6px var(--neu-hi-soft);
-  --neu-shadow-raised-md: inset 0 1px 0 0 var(--neu-rim), 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 4px 4px 8px var(--neu-lo-soft), -4px -4px 8px var(--neu-hi-soft), 10px 12px 22px -4px var(--neu-lo-wide), -8px -8px 18px -4px var(--neu-hi-wide);
-  --neu-shadow-raised-lg: inset 0 1px 0 0 var(--neu-rim), 2px 2px 3px -0.5px var(--neu-lo-soft), 6px 6px 12px var(--neu-lo-soft), -5px -5px 10px var(--neu-hi-soft), 14px 16px 28px -4px var(--neu-lo-wide), -10px -10px 22px -4px var(--neu-hi-wide);
+  --neu-hi-soft: rgba(252, 254, 255, 0.85);
+  --neu-lo-soft: rgba(201, 205, 210, 0.65);
+  --neu-hi-wide: rgba(252, 254, 255, 0.55);
+  --neu-lo-wide: rgba(201, 205, 210, 0.55);
 
   /* Component tokens (divider, overlay, tooltip) */
   --neu-divider-groove: inset 0 1px 0 var(--neu-lo), inset 0 -1px 0 var(--neu-hi);
   --neu-backdrop: rgba(20, 24, 31, 0.45);
   --neu-shadow-overlay: 0 24px 48px -12px rgba(10, 14, 20, 0.35), var(--neu-shadow-raised-lg);
-  --neu-tooltip-bg: #1f242b;
-  --neu-tooltip-text: #f5f8fc;
+  --neu-shadow-modal: 0 24px 48px -12px rgba(10, 14, 20, 0.45);
+  --neu-tooltip-bg: var(--neu-surface-raised);
+  --neu-tooltip-text: var(--neu-text-primary);
+}
+
+/* Elevation ladder (re-resolved on tinted panels so their shadows follow their surface) */
+.neu-root, .neu-root [data-neu-surface] {
+  --neu-shadow-sunken: inset 3px 3px 6px var(--neu-lo), inset -3px -3px 6px var(--neu-hi-soft), inset 1px 1px 2px var(--neu-lo-soft);
+  --neu-shadow-flat: none;
+  --neu-shadow-raised-sm: 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 3px 3px 6px var(--neu-lo-soft), -3px -3px 6px var(--neu-hi-soft);
+  --neu-shadow-raised-md: 1px 1px 2px -0.5px var(--neu-lo-soft), -1px -1px 2px -0.5px var(--neu-hi-soft), 4px 4px 8px var(--neu-lo-soft), -4px -4px 8px var(--neu-hi-soft), 10px 12px 22px -4px var(--neu-lo-wide), -8px -8px 18px -4px var(--neu-hi-wide);
+  --neu-shadow-raised-lg: 2px 2px 3px -0.5px var(--neu-lo-soft), 6px 6px 12px var(--neu-lo-soft), -5px -5px 10px var(--neu-hi-soft), 14px 16px 28px -4px var(--neu-lo-wide), -10px -10px 22px -4px var(--neu-hi-wide);
 }
 
 /* Dark Theme (never pure black -- preserves downward shadow headroom) */
 .neu-root[data-theme="dark"] {
   color-scheme: dark;
-  --neu-surface: #242930;
-  --neu-surface-sunken: #1b1f25;
-  --neu-face-hi: #2a3038;
-  --neu-face-lo: #1e2329;
-  --neu-hi: #3d444f;
-  --neu-lo: #13161b;
-  --neu-rim: #616873;
+  --neu-surface: #1f2329;
+  --neu-surface-raised: #282c34;
+  --neu-surface-sunken: #1f2329;
+  --neu-face-hi: #25282d;
+  --neu-face-lo: #1a1e24;
+  --neu-hi: #393c3f;
+  --neu-lo: #0d1116;
   --neu-dl-light: 0.1;
   --neu-dl-dark: 0.08;
   --neu-dl-face: 0.02;
-  --neu-dl-rim: 0.22;
   --neu-a-light: 0.8;
   --neu-a-dark: 0.85;
   --neu-border-subtle: rgba(68, 76, 88, 0.55);
-  --neu-border-control: rgba(96, 106, 120, 0.45);
+  --neu-border-control: #4a515e;
   --neu-border-strong: #edf0f5;
-  --neu-text-primary: #edf0f5;
-  --neu-text-secondary: #aeb6c2;
+  --neu-text-primary: #eceff4;
+  --neu-text-secondary: #9aa3b2;
   --neu-text-disabled: #6e7682;
-  --neu-focus-ring: #ff944d;
-  --neu-accent: #ff8533;
-  --neu-on-accent: #18120c;
+  --neu-accent: #ff7a3d; --neu-on-accent: #1f2329; --neu-accent-text: #ff9a66;
 
   /* Semantic status colors */
   --neu-success: #5fd08a;
@@ -118,79 +116,95 @@
   /* Scrollbar */
   --neu-scrollbar-size: 12px;
   --neu-scrollbar-thumb-size: 8px;
-  --neu-scrollbar-track: #1b1f25;
+  --neu-scrollbar-track: #1f2329;
   --neu-scrollbar-thumb: #59626f;
-  --neu-scrollbar-thumb-hover: #ff8533;
-  --neu-hi-soft: rgba(74, 84, 98, 0.72);
-  --neu-lo-soft: rgba(12, 14, 18, 0.85);
-  --neu-hi-wide: rgba(74, 84, 98, 0.42);
-  --neu-lo-wide: rgba(10, 12, 16, 0.65);
+  --neu-scrollbar-thumb-hover: #ff9a66;
+  --neu-hi-soft: rgba(57, 60, 63, 0.8);
+  --neu-lo-soft: rgba(13, 17, 22, 0.85);
+  --neu-hi-wide: rgba(57, 60, 63, 0.55);
+  --neu-lo-wide: rgba(13, 17, 22, 0.55);
+}
+
+/* Matching-surface law: a control has the surface of the container it sits on */
+.neu-root :is(.neu-card, .neu-menu, .neu-modal, .neu-tooltip) {
+  --neu-surface: var(--neu-surface-raised);
+  --neu-face-hi: var(--neu-surface-raised);
+  --neu-face-lo: var(--neu-surface-raised);
+}
+.neu-root :is(.neu-card-concave, .neu-surface-sunken) {
+  --neu-surface: var(--neu-surface-sunken);
+  --neu-face-hi: var(--neu-surface-sunken);
+  --neu-face-lo: var(--neu-surface-sunken);
 }
 
 /* OKLCH Relative Color Upgrade (CSS Color 4/5) */
 @supports (color: oklch(from white l c h)) {
   .neu-root {
-    --neu-surface: oklch(0.92 0.015 260);
-    --neu-surface-sunken: oklch(0.895 0.015 260);
-    --neu-border-subtle: oklch(0.83 0.015 260 / 0.55);
-    --neu-border-control: oklch(0.76 0.015 260 / 0.45);
-    --neu-border-strong: oklch(0.25 0.015 260);
-    --neu-text-primary: oklch(0.25 0.015 260);
-    --neu-text-secondary: oklch(0.45 0.015 260);
-    --neu-text-disabled: oklch(0.60 0.012 260);
-    --neu-focus-ring: oklch(0.55 0.19 42);
+    --neu-surface: oklch(0.9266 0.0092 258.3);
+    --neu-surface-raised: oklch(0.9510 0.0063 255.5);
+    --neu-surface-sunken: oklch(0.9266 0.0092 258.3);
+    --neu-border-subtle: oklch(0.8169 0.0226 256.7 / 0.55);
+    --neu-border-control: oklch(0.7664 0.0260 257.7);
+    --neu-border-strong: oklch(0.2584 0.0151 256.8);
+    --neu-text-primary: oklch(0.2584 0.0151 256.8);
+    --neu-text-secondary: oklch(0.4864 0.0286 259.8);
+    --neu-text-disabled: oklch(0.6137 0.0191 256.3);
   }
   .neu-root[data-theme="dark"] {
-    --neu-surface: oklch(0.28 0.015 260);
-    --neu-surface-sunken: oklch(0.23 0.015 260);
-    --neu-border-subtle: oklch(0.36 0.015 260 / 0.55);
-    --neu-border-control: oklch(0.46 0.015 260 / 0.45);
-    --neu-border-strong: oklch(0.95 0.01 260);
-    --neu-text-primary: oklch(0.95 0.01 260);
-    --neu-text-secondary: oklch(0.76 0.012 260);
-    --neu-text-disabled: oklch(0.55 0.01 260);
-    --neu-focus-ring: oklch(0.76 0.16 50);
+    --neu-surface: oklch(0.2547 0.0128 258.4);
+    --neu-surface-raised: oklch(0.2925 0.0157 264.3);
+    --neu-surface-sunken: oklch(0.2547 0.0128 258.4);
+    --neu-border-subtle: oklch(0.4140 0.0226 258.4 / 0.55);
+    --neu-border-control: oklch(0.4336 0.0233 262.9);
+    --neu-border-strong: oklch(0.9543 0.0074 260.7);
+    --neu-text-primary: oklch(0.9513 0.0074 260.7);
+    --neu-text-secondary: oklch(0.7131 0.0241 260.7);
+    --neu-text-disabled: oklch(0.5632 0.0209 258.4);
   }
   .neu-root, .neu-root [data-neu-surface] {
     --neu-hi: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-light), 1) calc(c * 0.55) h);
     --neu-lo: oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-dark), 1) calc(c * 0.90) h);
-    --neu-face-hi: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-face), 1) calc(c * 0.80) h);
-    --neu-face-lo: oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-face), 1) c h);
-    --neu-rim: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-rim), 1) calc(c * 0.40) h);
     --neu-hi-soft: color-mix(in oklab, var(--neu-hi) calc(var(--neu-a-light) * 100%), transparent);
     --neu-lo-soft: color-mix(in oklab, var(--neu-lo) calc(var(--neu-a-dark) * 100%), transparent);
     --neu-hi-wide: color-mix(in oklab, var(--neu-hi) 55%, transparent);
     --neu-lo-wide: color-mix(in oklab, var(--neu-lo) 55%, transparent);
   }
+  .neu-root, .neu-root :is([data-neu-surface], .neu-card, .neu-menu, .neu-modal, .neu-tooltip, .neu-card-concave, .neu-surface-sunken) {
+    --neu-face-hi: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-face), 1) calc(c * 0.80) h);
+    --neu-face-lo: oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-face), 1) c h);
+  }
 }
 
 /* Accent Hues */
-.neu-root[data-accent="orange"] { --neu-accent: #d9480f; --neu-on-accent: #ffffff; }
-.neu-root[data-theme="dark"][data-accent="orange"] { --neu-accent: #ff8533; --neu-on-accent: #18120c; }
-.neu-root[data-accent="indigo"] { --neu-accent: #3b5bdb; --neu-on-accent: #ffffff; }
-.neu-root[data-theme="dark"][data-accent="indigo"] { --neu-accent: #748ffc; --neu-on-accent: #0f1420; }
-.neu-root[data-accent="emerald"] { --neu-accent: #0c7c59; --neu-on-accent: #ffffff; }
-.neu-root[data-theme="dark"][data-accent="emerald"] { --neu-accent: #38d9a9; --neu-on-accent: #0a1c16; }
-.neu-root[data-accent="amber"] { --neu-accent: #a35800; --neu-on-accent: #ffffff; }
-.neu-root[data-theme="dark"][data-accent="amber"] { --neu-accent: #f59f00; --neu-on-accent: #1c1304; }
+.neu-root[data-accent="orange"] { --neu-accent: #ff6a2b; --neu-on-accent: #1f242b; --neu-accent-text: #a93a0a; }
+.neu-root[data-theme="dark"][data-accent="orange"] { --neu-accent: #ff7a3d; --neu-on-accent: #1f2329; --neu-accent-text: #ff9a66; }
+.neu-root[data-accent="indigo"] { --neu-accent: #3b5bdb; --neu-on-accent: #ffffff; --neu-accent-text: #3452d1; }
+.neu-root[data-theme="dark"][data-accent="indigo"] { --neu-accent: #748ffc; --neu-on-accent: #0f1420; --neu-accent-text: #7d99ff; }
+.neu-root[data-accent="emerald"] { --neu-accent: #0c7c59; --neu-on-accent: #ffffff; --neu-accent-text: #006d4b; }
+.neu-root[data-theme="dark"][data-accent="emerald"] { --neu-accent: #38d9a9; --neu-on-accent: #0a1c16; --neu-accent-text: #38d9a9; }
+.neu-root[data-accent="amber"] { --neu-accent: #a35800; --neu-on-accent: #ffffff; --neu-accent-text: #954c00; }
+.neu-root[data-theme="dark"][data-accent="amber"] { --neu-accent: #f59f00; --neu-on-accent: #1c1304; --neu-accent-text: #f59f00; }
 @supports (color: oklch(0.5 0.1 260)) {
-  .neu-root[data-accent="orange"] { --neu-accent: oklch(0.55 0.19 42); }
-  .neu-root[data-theme="dark"][data-accent="orange"] { --neu-accent: oklch(0.73 0.17 48); }
-  .neu-root[data-accent="indigo"] { --neu-accent: oklch(0.45 0.18 265); }
-  .neu-root[data-theme="dark"][data-accent="indigo"] { --neu-accent: oklch(0.68 0.16 265); }
-  .neu-root[data-accent="emerald"] { --neu-accent: oklch(0.46 0.14 160); }
-  .neu-root[data-theme="dark"][data-accent="emerald"] { --neu-accent: oklch(0.72 0.14 160); }
-  .neu-root[data-accent="amber"] { --neu-accent: oklch(0.50 0.15 65); }
-  .neu-root[data-theme="dark"][data-accent="amber"] { --neu-accent: oklch(0.76 0.15 70); }
+  .neu-root[data-accent="orange"] { --neu-accent: oklch(0.7025 0.1956 40.7); --neu-on-accent: #1f242b; --neu-accent-text: oklch(0.5026 0.1547 39.2); }
+  .neu-root[data-theme="dark"][data-accent="orange"] { --neu-accent: oklch(0.7258 0.1782 43.2); --neu-on-accent: #1f2329; --neu-accent-text: oklch(0.7806 0.1387 47.2); }
+  .neu-root[data-accent="indigo"] { --neu-accent: oklch(0.5256 0.1988 268.0); --neu-on-accent: #ffffff; --neu-accent-text: oklch(0.4973 0.1983 268.0); }
+  .neu-root[data-theme="dark"][data-accent="indigo"] { --neu-accent: oklch(0.6799 0.1633 271.0); --neu-on-accent: #0f1420; --neu-accent-text: oklch(0.7068 0.1525 270.5); }
+  .neu-root[data-accent="emerald"] { --neu-accent: oklch(0.5207 0.1070 164.6); --neu-on-accent: #ffffff; --neu-accent-text: oklch(0.4731 0.1020 163.2); }
+  .neu-root[data-theme="dark"][data-accent="emerald"] { --neu-accent: oklch(0.7926 0.1472 167.9); --neu-on-accent: #0a1c16; --neu-accent-text: oklch(0.7926 0.1472 167.9); }
+  .neu-root[data-accent="amber"] { --neu-accent: oklch(0.5382 0.1278 58.8); --neu-on-accent: #ffffff; --neu-accent-text: oklch(0.4970 0.1219 55.8); }
+  .neu-root[data-theme="dark"][data-accent="amber"] { --neu-accent: oklch(0.7702 0.1658 71.0); --neu-on-accent: #1c1304; --neu-accent-text: oklch(0.7702 0.1658 71.0); }
 }
 
-/* High-Contrast Mode (flat surfaces, 2px solid borders, zero soft shadows) */
-.neu-root[data-theme="high-contrast"] {
+/* High-Contrast Mode (flat surfaces, 2px solid borders, zero soft shadows). */
+/* Where the platform has no prefers-contrast signal, offer it as a theme of its own. */
+.neu-root[data-theme="high-contrast"], .neu-root[data-theme="high-contrast"] [data-neu-surface] {
   color-scheme: light;
   --neu-surface: #ffffff;
+  --neu-surface-raised: #ffffff;
   --neu-surface-sunken: #f2f4f7;
   --neu-face-hi: #ffffff;
   --neu-face-lo: #ffffff;
+  --neu-dl-face: 0;
   --neu-border-subtle: #475467;
   --neu-border-control: #101828;
   --neu-border-strong: #000000;
@@ -221,15 +235,23 @@
   --neu-scrollbar-thumb: #101828;
   --neu-scrollbar-thumb-hover: #000000;
   --neu-shadow-overlay: none;
+  --neu-shadow-modal: none;
   --neu-divider-groove: none;
 }
+.neu-root[data-theme="high-contrast"] { --neu-accent: #a93a0a; --neu-on-accent: #ffffff; --neu-accent-text: #a93a0a; }
+.neu-root[data-theme="high-contrast"][data-accent="orange"] { --neu-accent: #a93a0a; --neu-on-accent: #ffffff; --neu-accent-text: #a93a0a; }
+.neu-root[data-theme="high-contrast"][data-accent="indigo"] { --neu-accent: #3452d1; --neu-on-accent: #ffffff; --neu-accent-text: #3452d1; }
+.neu-root[data-theme="high-contrast"][data-accent="emerald"] { --neu-accent: #006d4b; --neu-on-accent: #ffffff; --neu-accent-text: #006d4b; }
+.neu-root[data-theme="high-contrast"][data-accent="amber"] { --neu-accent: #954c00; --neu-on-accent: #ffffff; --neu-accent-text: #954c00; }
 @media (prefers-contrast: more) {
-  .neu-root {
+  .neu-root, .neu-root[data-theme], .neu-root[data-theme] [data-neu-surface] {
     color-scheme: light;
     --neu-surface: #ffffff;
+    --neu-surface-raised: #ffffff;
     --neu-surface-sunken: #f2f4f7;
     --neu-face-hi: #ffffff;
     --neu-face-lo: #ffffff;
+    --neu-dl-face: 0;
     --neu-border-subtle: #475467;
     --neu-border-control: #101828;
     --neu-border-strong: #000000;
@@ -260,6 +282,12 @@
     --neu-scrollbar-thumb: #101828;
     --neu-scrollbar-thumb-hover: #000000;
     --neu-shadow-overlay: none;
+    --neu-shadow-modal: none;
     --neu-divider-groove: none;
+    --neu-accent: #a93a0a; --neu-on-accent: #ffffff; --neu-accent-text: #a93a0a;
   }
+  .neu-root[data-accent="orange"], .neu-root[data-theme][data-accent="orange"] { --neu-accent: #a93a0a; --neu-on-accent: #ffffff; --neu-accent-text: #a93a0a; }
+  .neu-root[data-accent="indigo"], .neu-root[data-theme][data-accent="indigo"] { --neu-accent: #3452d1; --neu-on-accent: #ffffff; --neu-accent-text: #3452d1; }
+  .neu-root[data-accent="emerald"], .neu-root[data-theme][data-accent="emerald"] { --neu-accent: #006d4b; --neu-on-accent: #ffffff; --neu-accent-text: #006d4b; }
+  .neu-root[data-accent="amber"], .neu-root[data-theme][data-accent="amber"] { --neu-accent: #954c00; --neu-on-accent: #ffffff; --neu-accent-text: #954c00; }
 }

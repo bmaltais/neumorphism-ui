@@ -28,21 +28,18 @@
   border-radius: var(--neu-radius-lg);
   box-shadow: var(--neu-shadow-sunken);
 }
+/* A card is a flat raised surface with no edge line: tone and shadow separate it from the canvas. */
 .neu-root .neu-card {
-  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
+  background: var(--neu-surface);
   border: var(--neu-border-width) solid transparent;
   border-radius: var(--neu-radius-lg);
   box-shadow: var(--neu-shadow-raised-md);
 }
 .neu-root .neu-card-concave {
-  background: linear-gradient(145deg, var(--neu-face-lo), var(--neu-surface) 45%, var(--neu-face-hi));
+  background: var(--neu-surface);
   border: var(--neu-border-width) solid transparent;
   border-radius: var(--neu-radius-lg);
   box-shadow: var(--neu-shadow-sunken);
-}
-@supports (background: linear-gradient(145deg in oklab, white, black)) {
-  .neu-root .neu-card { background: linear-gradient(145deg in oklab, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo)); }
-  .neu-root .neu-card-concave { background: linear-gradient(145deg in oklab, var(--neu-face-lo), var(--neu-surface) 45%, var(--neu-face-hi)); }
 }
 
 /* Primary Flat CTA (REQUIRED for primary actions) */
@@ -65,7 +62,7 @@
   padding: 10px 18px; font-size: 0.9375rem; font-weight: 600;
   color: var(--neu-text-primary);
   background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
-  border: var(--neu-border-width) solid var(--neu-border-control); border-radius: var(--neu-radius-md);
+  border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-md);
   box-shadow: var(--neu-shadow-raised-md); cursor: pointer;
 }
 .neu-root .neu-btn-soft::before {
@@ -83,7 +80,7 @@
 @media (hover: hover) { .neu-root .neu-btn-soft:hover:not(:disabled)::before { opacity: 1; } }
 .neu-root .neu-btn-soft[data-force-hover="true"]::before { opacity: 1; }
 .neu-root .neu-btn-soft:active:not(:disabled), .neu-root .neu-btn-soft[aria-pressed="true"], .neu-root .neu-btn-soft[data-force-active="true"] {
-  box-shadow: none; border-color: var(--neu-border-strong); color: var(--neu-accent);
+  box-shadow: none; color: var(--neu-accent-text);
 }
 .neu-root .neu-btn-soft:active:not(:disabled)::before, .neu-root .neu-btn-soft[aria-pressed="true"]::before, .neu-root .neu-btn-soft[data-force-active="true"]::before { opacity: 0; }
 .neu-root .neu-btn-soft:active:not(:disabled)::after, .neu-root .neu-btn-soft[aria-pressed="true"]::after, .neu-root .neu-btn-soft[data-force-active="true"]::after { opacity: 1; }
@@ -107,16 +104,17 @@
 .neu-root .neu-toggle[aria-checked="true"] { background: var(--neu-accent); border-color: var(--neu-accent); box-shadow: inset 0 1px 2px rgba(0,0,0,0.25); }
 .neu-root .neu-toggle-thumb {
   width: 22px; height: 22px; border-radius: var(--neu-radius-pill);
-  background: var(--neu-surface); border: var(--neu-border-width) solid var(--neu-border-control);
+  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo)); border: var(--neu-border-width) solid transparent;
   box-shadow: var(--neu-shadow-raised-sm); transform: translateX(0);
   transition: transform var(--neu-motion-normal) var(--neu-motion-ease);
 }
-.neu-root .neu-toggle[aria-checked="true"] .neu-toggle-thumb { transform: translateX(26px); background: #ffffff; border-color: transparent; }
+/* On the accent fill the knob keeps its contact shadow only: the light halo would wash the fill out. */
+.neu-root .neu-toggle[aria-checked="true"] .neu-toggle-thumb { transform: translateX(26px); box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.35); }
 
 /* Segmented Tabs */
 .neu-root .neu-segmented {
   display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-  background: var(--neu-surface-sunken); border: var(--neu-border-width) solid var(--neu-border-control);
+  background: var(--neu-surface-sunken); border: var(--neu-border-width) solid transparent;
   border-radius: var(--neu-radius-md); box-shadow: var(--neu-shadow-sunken);
 }
 .neu-root .neu-segmented-btn {
@@ -124,27 +122,32 @@
   background: transparent; border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-sm); cursor: pointer;
 }
 .neu-root .neu-segmented-btn[aria-selected="true"] {
-  color: var(--neu-accent); font-weight: 600; background: var(--neu-surface);
-  border-color: var(--neu-border-control); box-shadow: var(--neu-shadow-raised-sm);
+  color: var(--neu-accent-text); font-weight: 600; background: var(--neu-surface);
+  box-shadow: var(--neu-shadow-raised-sm);
 }
 
-/* Slider */
+/* Slider: set --neu-value (0%..100%) from script for the accent fill, and always show the value as text. */
 .neu-root .neu-slider {
+  --neu-value: 0%;
   -webkit-appearance: none; appearance: none; width: 100%; height: 12px;
-  border-radius: var(--neu-radius-pill); background: var(--neu-surface-sunken);
-  border: var(--neu-border-width) solid var(--neu-border-control); box-shadow: var(--neu-shadow-sunken); cursor: pointer;
+  border-radius: var(--neu-radius-pill);
+  background: linear-gradient(to right, var(--neu-accent) var(--neu-value), var(--neu-surface-sunken) var(--neu-value));
+  border: var(--neu-border-width) solid var(--neu-border-control); box-shadow: inset 1px 1px 2px var(--neu-lo-soft); cursor: pointer;
 }
 .neu-root .neu-slider::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: var(--neu-radius-pill);
-  background: var(--neu-accent); border: 2px solid var(--neu-surface); box-shadow: var(--neu-shadow-raised-sm); cursor: pointer;
+  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo)); border: var(--neu-border-width) solid transparent; box-shadow: var(--neu-shadow-raised-sm); cursor: pointer;
 }
 .neu-root .neu-slider::-moz-range-thumb {
   width: 24px; height: 24px; border-radius: var(--neu-radius-pill);
-  background: var(--neu-accent); border: 2px solid var(--neu-surface); box-shadow: var(--neu-shadow-raised-sm); cursor: pointer;
+  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo)); border: var(--neu-border-width) solid transparent; box-shadow: var(--neu-shadow-raised-sm); cursor: pointer;
 }
 
 /* Universal Focus-Visible & Disabled Rules */
 .neu-root :focus-visible, .neu-root [data-force-focus-visible="true"] { outline: 3px solid var(--neu-focus-ring); outline-offset: 3px; }
+/* Dense rows, lists and bars: an offset ring is clipped or overlaps the neighbour, so it sits on the control's own edge. */
+.neu-root :is(.neu-menu-item, .neu-nav-item, .neu-segmented-btn, .neu-tab, .neu-accordion > summary):focus-visible,
+.neu-root :is(.neu-menu-item, .neu-nav-item, .neu-segmented-btn, .neu-tab, .neu-accordion > summary)[data-force-focus-visible="true"] { outline-width: 2px; outline-offset: -2px; }
 .neu-root :disabled, .neu-root [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; box-shadow: none; color: var(--neu-text-disabled); }
 
 /* High-Contrast & Reduced-Motion Guardrails */
@@ -161,9 +164,10 @@
 @media (prefers-reduced-motion: reduce) { .neu-root *, .neu-root *::before, .neu-root *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 
 /* ==========================================================================
-   Basic UI Kit (v1.1.0) -- every value comes from tokens.css (--neu-*)
-   Moulded rules: no hard outlines on raised/sunken surfaces; interactive
-   controls keep a whisper-soft translucent edge at rest; High-Contrast mode
+   Basic UI Kit -- every value comes from tokens.css (--neu-*)
+   Edge rules: raised cards and buttons have no edge line; the soft outline
+   (--neu-border-control) is only on wells whose shape is their one cue
+   (fields, sliders, switches, checkboxes, radios, meters). High-Contrast mode
    upgrades every component to flat surfaces + 2px solid borders.
    ========================================================================== */
 
@@ -180,14 +184,13 @@
   }
   .neu-root .neu-scroll::-webkit-scrollbar-track, .neu-root.neu-scroll::-webkit-scrollbar-track {
     background: var(--neu-scrollbar-track); border-radius: var(--neu-radius-pill);
-    box-shadow: var(--neu-shadow-sunken), inset 0 0 0 1px var(--neu-border-subtle); margin: 4px;
+    box-shadow: var(--neu-shadow-sunken); margin: 4px;
   }
   .neu-root .neu-scroll::-webkit-scrollbar-thumb, .neu-root.neu-scroll::-webkit-scrollbar-thumb {
     background: linear-gradient(145deg, color-mix(in srgb, var(--neu-scrollbar-thumb) 80%, var(--neu-face-hi)), var(--neu-scrollbar-thumb));
     border-radius: var(--neu-radius-pill);
     border: calc((var(--neu-scrollbar-size) - var(--neu-scrollbar-thumb-size)) / 2) solid transparent;
     background-clip: padding-box;
-    box-shadow: inset 0 1px 0 0 var(--neu-rim);
     min-height: 36px;
   }
   .neu-root .neu-scroll::-webkit-scrollbar-thumb:hover, .neu-root.neu-scroll::-webkit-scrollbar-thumb:hover,
@@ -205,7 +208,7 @@
   width: 44px; height: 44px; padding: 0; flex-shrink: 0;
   color: var(--neu-text-primary);
   background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
-  border: var(--neu-border-width) solid var(--neu-border-control); border-radius: var(--neu-radius-pill);
+  border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-pill);
   box-shadow: var(--neu-shadow-raised-sm); cursor: pointer;
   transition: color var(--neu-motion-fast) var(--neu-motion-ease);
 }
@@ -216,12 +219,12 @@
   box-shadow: var(--neu-shadow-sunken); opacity: 0; pointer-events: none;
   transition: opacity var(--neu-motion-fast) var(--neu-motion-ease);
 }
-@media (hover: hover) { .neu-root .neu-btn-icon:hover:not(:disabled) { color: var(--neu-accent); } }
-.neu-root .neu-btn-icon[data-force-hover="true"] { color: var(--neu-accent); }
+@media (hover: hover) { .neu-root .neu-btn-icon:hover:not(:disabled) { color: var(--neu-accent-text); } }
+.neu-root .neu-btn-icon[data-force-hover="true"] { color: var(--neu-accent-text); }
 .neu-root .neu-btn-icon:active:not(:disabled),
 .neu-root .neu-btn-icon[aria-pressed="true"],
 .neu-root .neu-btn-icon[data-force-active="true"] {
-  color: var(--neu-accent); border-color: var(--neu-border-strong); box-shadow: none;
+  color: var(--neu-accent-text); box-shadow: none;
 }
 .neu-root .neu-btn-icon:active:not(:disabled)::after,
 .neu-root .neu-btn-icon[aria-pressed="true"]::after,
@@ -242,11 +245,11 @@
   color: var(--neu-text-primary); background-color: var(--neu-surface-sunken);
   border: var(--neu-border-width) solid var(--neu-border-control); border-radius: var(--neu-radius-md);
   box-shadow: var(--neu-shadow-sunken); cursor: pointer;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23525a66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23566070' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 14px center; background-size: 16px 16px;
 }
 .neu-root[data-theme="dark"] .neu-select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23aeb6c2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 .neu-root[data-theme="high-contrast"] .neu-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -330,14 +333,14 @@
 .neu-root .neu-spinner {
   display: inline-block; width: 28px; height: 28px; flex-shrink: 0;
   border-radius: var(--neu-radius-pill);
-  border: 3px solid var(--neu-lo); border-top-color: var(--neu-accent); border-right-color: var(--neu-accent);
+  border: 3px solid var(--neu-lo); border-top-color: var(--neu-accent-text); border-right-color: var(--neu-accent-text);
   box-shadow: inset 1px 1px 2px var(--neu-lo-soft), 0 0 0 1px var(--neu-hi-soft);
   animation: neu-spin 0.8s linear infinite;
 }
 .neu-root .neu-spinner-sm { width: 18px; height: 18px; border-width: 2.5px; }
 @keyframes neu-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .neu-root .neu-spinner { animation: none !important; border-style: dashed; border-top-color: var(--neu-accent); }
+  .neu-root .neu-spinner { animation: none !important; border-style: dashed; border-top-color: var(--neu-accent-text); }
 }
 
 /* ---- Badges / Chips (.neu-badge) ---------------------------------------- */
@@ -350,13 +353,13 @@
   box-shadow: var(--neu-shadow-raised-sm);
 }
 .neu-root .neu-badge::before { content: ""; width: 6px; height: 6px; border-radius: var(--neu-radius-pill); background: currentColor; opacity: 0.9; }
-.neu-root .neu-badge-accent { color: var(--neu-accent); background: color-mix(in srgb, var(--neu-accent) 14%, var(--neu-surface)); box-shadow: var(--neu-shadow-sunken); }
+.neu-root .neu-badge-accent { color: var(--neu-accent-text); background: color-mix(in srgb, var(--neu-accent) 10%, var(--neu-surface)); box-shadow: var(--neu-shadow-sunken); }
 .neu-root .neu-badge-success { color: var(--neu-success); background: var(--neu-success-soft); box-shadow: var(--neu-shadow-sunken); }
 .neu-root .neu-badge-warning { color: var(--neu-warning); background: var(--neu-warning-soft); box-shadow: var(--neu-shadow-sunken); }
 .neu-root .neu-badge-danger { color: var(--neu-danger); background: var(--neu-danger-soft); box-shadow: var(--neu-shadow-sunken); }
 .neu-root .neu-badge-info { color: var(--neu-info); background: var(--neu-info-soft); box-shadow: var(--neu-shadow-sunken); }
 .neu-root button.neu-badge, .neu-root .neu-chip { cursor: pointer; font-family: inherit; }
-.neu-root .neu-chip[aria-pressed="true"] { color: var(--neu-accent); border-color: var(--neu-border-strong); box-shadow: var(--neu-shadow-sunken); }
+.neu-root .neu-chip[aria-pressed="true"] { color: var(--neu-accent-text); box-shadow: var(--neu-shadow-sunken); }
 
 /* ---- Alerts / Callouts (.neu-alert) ------------------------------------- */
 .neu-root .neu-alert {
@@ -373,7 +376,7 @@
 }
 .neu-root .neu-alert-icon { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; color: var(--neu-alert-color); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .neu-root .neu-alert-title { font-weight: 700; color: var(--neu-alert-color); margin: 0 0 2px; }
-.neu-root .neu-alert p { margin: 0; color: var(--neu-text-secondary); font-size: 0.875rem; }
+.neu-root .neu-alert p { margin: 0; color: var(--neu-text-primary); font-size: 0.875rem; }
 .neu-root .neu-alert-info { background: linear-gradient(90deg, var(--neu-info-soft), var(--neu-surface) 60%); }
 .neu-root .neu-alert-success { --neu-alert-color: var(--neu-success); background: linear-gradient(90deg, var(--neu-success-soft), var(--neu-surface) 60%); }
 .neu-root .neu-alert-warning { --neu-alert-color: var(--neu-warning); background: linear-gradient(90deg, var(--neu-warning-soft), var(--neu-surface) 60%); }
@@ -406,8 +409,10 @@
   border-bottom: 1px solid var(--neu-lo); box-shadow: inset 0 -1px 0 var(--neu-hi-soft);
 }
 .neu-root .neu-table tbody tr { transition: background-color var(--neu-motion-fast) var(--neu-motion-ease); }
-@media (hover: hover) { .neu-root .neu-table tbody tr:hover td { background: color-mix(in srgb, var(--neu-text-primary) 4%, transparent); } }
-.neu-root .neu-table tbody tr[aria-selected="true"] td { background: color-mix(in srgb, var(--neu-accent) 10%, transparent); }
+@media (hover: hover) { .neu-root .neu-table tbody tr:hover td { background: color-mix(in srgb, var(--neu-text-primary) 6%, transparent); } }
+/* The current row is sunk (one inset shadow only on rows) with an accent label. */
+.neu-root .neu-table tbody tr[aria-selected="true"] td { background: linear-gradient(var(--neu-lo-soft), transparent 6px), var(--neu-surface-sunken); }
+.neu-root .neu-table tbody tr[aria-selected="true"] td:first-child { color: var(--neu-accent-text); font-weight: 600; }
 .neu-root .neu-table tbody tr:last-child td { border-bottom: 0; }
 .neu-root .neu-table .neu-num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
@@ -421,34 +426,34 @@
   transition: background-color var(--neu-motion-fast) var(--neu-motion-ease), color var(--neu-motion-fast) var(--neu-motion-ease);
 }
 .neu-root .neu-nav-item svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: hover) { .neu-root .neu-nav-item:hover { color: var(--neu-text-primary); background: color-mix(in srgb, var(--neu-text-primary) 5%, transparent); } }
+@media (hover: hover) { .neu-root .neu-nav-item:hover { color: var(--neu-text-primary); background: color-mix(in srgb, var(--neu-text-primary) 6%, transparent); } }
 .neu-root .neu-nav-item[aria-current="page"], .neu-root .neu-nav-item[aria-current="true"] {
-  color: var(--neu-accent); font-weight: 600;
+  color: var(--neu-accent-text); font-weight: 600;
   background: var(--neu-surface-sunken); box-shadow: var(--neu-shadow-sunken);
 }
-.neu-root .neu-nav-item[aria-current="page"]::before { content: ""; width: 3px; height: 16px; margin-left: -4px; border-radius: 2px; background: var(--neu-accent); }
+.neu-root .neu-nav-item[aria-current="page"]::before { content: ""; width: 3px; height: 16px; margin-left: -4px; border-radius: 2px; background: var(--neu-accent-text); }
 .neu-root .neu-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
 .neu-root .neu-breadcrumb li { display: inline-flex; align-items: center; gap: 6px; color: var(--neu-text-secondary); }
 .neu-root .neu-breadcrumb li + li::before { content: ""; width: 6px; height: 6px; border-top: 1.5px solid var(--neu-text-secondary); border-right: 1.5px solid var(--neu-text-secondary); transform: rotate(45deg); opacity: 0.7; margin-right: 2px; }
 .neu-root .neu-breadcrumb a { color: var(--neu-text-secondary); text-decoration: none; border-radius: 4px; }
-@media (hover: hover) { .neu-root .neu-breadcrumb a:hover { color: var(--neu-accent); text-decoration: underline; } }
+@media (hover: hover) { .neu-root .neu-breadcrumb a:hover { color: var(--neu-accent-text); text-decoration: underline; } }
 .neu-root .neu-breadcrumb [aria-current="page"] { color: var(--neu-text-primary); font-weight: 600; }
 
 /* ---- Content Tabs (.neu-tabs / .neu-tab / .neu-tabpanel) ---------------- */
 .neu-root .neu-tabs {
-  display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px;
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 0 4px 6px;
   border-bottom: 2px solid transparent; box-shadow: var(--neu-divider-groove);
 }
 .neu-root .neu-tab {
   position: relative; padding: 10px 16px; margin-bottom: 0;
   font: inherit; font-size: 0.9375rem; font-weight: 500; color: var(--neu-text-secondary);
-  background: transparent; border: 0; border-radius: var(--neu-radius-sm) var(--neu-radius-sm) 0 0; cursor: pointer;
+  background: transparent; border: 0; border-radius: var(--neu-radius-sm); cursor: pointer;
 }
 @media (hover: hover) { .neu-root .neu-tab:hover { color: var(--neu-text-primary); } }
-.neu-root .neu-tab[aria-selected="true"] { color: var(--neu-accent); font-weight: 600; }
+.neu-root .neu-tab[aria-selected="true"] { color: var(--neu-accent-text); font-weight: 600; background: var(--neu-surface-sunken); box-shadow: var(--neu-shadow-sunken); }
 .neu-root .neu-tab[aria-selected="true"]::after {
-  content: ""; position: absolute; left: 10px; right: 10px; bottom: -2px; height: 3px;
-  border-radius: 3px 3px 0 0; background: var(--neu-accent);
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 3px;
+  border-radius: 3px; background: var(--neu-accent-text);
 }
 .neu-root .neu-tabpanel { padding: var(--neu-space-4) 4px 0; }
 .neu-root .neu-tabpanel[hidden] { display: none; }
@@ -461,8 +466,8 @@
 .neu-root .neu-menu {
   position: absolute; z-index: 20; top: calc(100% + 10px); left: 0; min-width: 100%;
   display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 6px; list-style: none;
-  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
-  border: var(--neu-border-width) solid var(--neu-border-subtle); border-radius: var(--neu-radius-md);
+  background: var(--neu-surface);
+  border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-md);
   box-shadow: var(--neu-shadow-overlay);
 }
 .neu-root .neu-menu[hidden] { display: none; }
@@ -471,10 +476,10 @@
   padding: 8px 12px; font: inherit; font-size: 0.9375rem; color: var(--neu-text-primary); text-align: left;
   background: transparent; border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-sm); cursor: pointer; white-space: nowrap;
 }
-@media (hover: hover) { .neu-root .neu-menu-item:hover:not([aria-disabled="true"]) { background: color-mix(in srgb, var(--neu-text-primary) 6%, transparent); } }
+@media (hover: hover) { .neu-root .neu-menu-item:hover:not([aria-disabled="true"], [aria-selected="true"], [aria-checked="true"]) { background: color-mix(in srgb, var(--neu-text-primary) 6%, transparent); } }
 .neu-root .neu-menu-item[data-force-hover="true"] { background: color-mix(in srgb, var(--neu-text-primary) 6%, transparent); }
 .neu-root .neu-menu-item[aria-selected="true"], .neu-root .neu-menu-item[aria-checked="true"] {
-  color: var(--neu-accent); font-weight: 600; background: var(--neu-surface-sunken); box-shadow: var(--neu-shadow-sunken);
+  color: var(--neu-accent-text); font-weight: 600; background: var(--neu-surface-sunken); box-shadow: var(--neu-shadow-sunken);
 }
 .neu-root .neu-menu-item[aria-selected="true"]::after, .neu-root .neu-menu-item[aria-checked="true"]::after {
   content: ""; width: 10px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg) translateY(-1px);
@@ -499,7 +504,7 @@
   transform: rotate(45deg); transition: transform var(--neu-motion-normal) var(--neu-motion-ease);
 }
 .neu-root .neu-accordion[open] > summary::after { transform: rotate(-135deg); }
-.neu-root .neu-accordion[open] > summary { color: var(--neu-accent); box-shadow: var(--neu-divider-groove); }
+.neu-root .neu-accordion[open] > summary { color: var(--neu-accent-text); box-shadow: var(--neu-divider-groove); }
 .neu-root .neu-accordion-body { padding: 14px 16px 16px; color: var(--neu-text-secondary); font-size: 0.9375rem; }
 .neu-root .neu-accordion-body > :first-child { margin-top: 0; }
 .neu-root .neu-accordion-body > :last-child { margin-bottom: 0; }
@@ -510,7 +515,8 @@
   position: absolute; z-index: 30; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(2px);
   padding: 6px 10px; white-space: nowrap; font-size: 0.8125rem; font-weight: 500;
   color: var(--neu-tooltip-text); background: var(--neu-tooltip-bg);
-  border-radius: var(--neu-radius-sm); box-shadow: 0 6px 16px -4px rgba(10, 14, 20, 0.35);
+  border: var(--neu-border-width) solid transparent;
+  border-radius: var(--neu-radius-sm); box-shadow: 0 6px 16px -4px rgba(10, 14, 20, 0.35), var(--neu-shadow-raised-sm);
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity var(--neu-motion-fast) var(--neu-motion-ease), transform var(--neu-motion-fast) var(--neu-motion-ease), visibility 0s linear var(--neu-motion-fast);
 }
@@ -544,9 +550,9 @@
 .neu-root .neu-modal {
   width: min(460px, 100%); padding: 24px;
   color: var(--neu-text-primary);
-  background: linear-gradient(145deg, var(--neu-face-hi), var(--neu-surface) 55%, var(--neu-face-lo));
+  background: var(--neu-surface);
   border: var(--neu-border-width) solid transparent; border-radius: var(--neu-radius-lg);
-  box-shadow: var(--neu-shadow-overlay);
+  box-shadow: var(--neu-shadow-modal);
 }
 .neu-root .neu-modal-title { margin: 0 0 8px; font-size: 1.125rem; }
 .neu-root .neu-modal-body { color: var(--neu-text-secondary); margin: 0 0 20px; }
@@ -554,37 +560,52 @@
 dialog.neu-modal::backdrop { background: var(--neu-backdrop); }
 
 /* ---- High-Contrast fallbacks for the Basic UI Kit ----------------------- */
-.neu-root[data-theme="high-contrast"] :is(.neu-btn-icon, .neu-textarea, .neu-select, .neu-checkbox, .neu-radio, .neu-progress, .neu-badge, .neu-alert, .neu-table-wrap, .neu-accordion, .neu-menu, .neu-modal, .neu-nav-item[aria-current="page"], .neu-menu-item[aria-selected="true"]) {
+/* The same rules twice: as a chosen theme, and from the platform's prefers-contrast signal. */
+.neu-root[data-theme="high-contrast"] :is(.neu-btn-icon, .neu-textarea, .neu-select, .neu-checkbox, .neu-radio, .neu-progress, .neu-badge, .neu-alert, .neu-table-wrap, .neu-accordion, .neu-menu, .neu-modal, .neu-tooltip, .neu-segmented, .neu-toggle-thumb, .neu-segmented-btn[aria-selected="true"], .neu-tab[aria-selected="true"], .neu-nav-item[aria-current="page"], .neu-menu-item[aria-selected="true"]) {
   background: var(--neu-surface); border-color: var(--neu-border-control); box-shadow: none;
 }
+.neu-root[data-theme="high-contrast"] .neu-tab[aria-selected="true"] { border: var(--neu-border-width) solid var(--neu-border-control); }
 .neu-root[data-theme="high-contrast"] :is(.neu-checkbox, .neu-radio):checked,
 .neu-root[data-theme="high-contrast"] .neu-checkbox:indeterminate { background: var(--neu-accent); border-color: var(--neu-border-strong); }
-.neu-root[data-theme="high-contrast"] .neu-spinner { border-color: var(--neu-border-subtle); border-top-color: var(--neu-accent); border-right-color: var(--neu-accent); }
+/* Pressed has no shadow to sink into here: a second ring says it without relying on colour. */
+.neu-root[data-theme="high-contrast"] :is(.neu-btn-soft, .neu-btn-icon):is([aria-pressed="true"], [data-force-active="true"])::after,
+.neu-root[data-theme="high-contrast"] .neu-chip[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--neu-border-strong); }
+.neu-root[data-theme="high-contrast"] .neu-table tbody tr[aria-selected="true"] td { box-shadow: inset 0 2px 0 var(--neu-border-control), inset 0 -2px 0 var(--neu-border-control); }
+.neu-root[data-theme="high-contrast"] .neu-slider::-webkit-slider-thumb { background: var(--neu-surface); border: 2px solid var(--neu-border-control); box-shadow: none; }
+.neu-root[data-theme="high-contrast"] .neu-slider::-moz-range-thumb { background: var(--neu-surface); border: 2px solid var(--neu-border-control); box-shadow: none; }
+.neu-root[data-theme="high-contrast"] .neu-spinner { border-color: var(--neu-border-subtle); border-top-color: var(--neu-accent-text); border-right-color: var(--neu-accent-text); box-shadow: none; }
 .neu-root[data-theme="high-contrast"] .neu-progress-fill { background: var(--neu-accent); box-shadow: none; }
 .neu-root[data-theme="high-contrast"] .neu-divider { height: 0; border-top: 2px solid var(--neu-border-subtle); box-shadow: none; }
 .neu-root[data-theme="high-contrast"] .neu-tabs { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
 .neu-root[data-theme="high-contrast"] .neu-accordion[open] > summary { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
-.neu-root[data-theme="high-contrast"] .neu-tooltip { border: 2px solid #ffffff; }
-.neu-root[data-theme="high-contrast"] .neu-spinner { box-shadow: none; }
+.neu-root[data-theme="high-contrast"] .neu-tooltip::after { display: none; }
 @media (prefers-contrast: more) {
-  .neu-root :is(.neu-btn-icon, .neu-textarea, .neu-select, .neu-checkbox, .neu-radio, .neu-progress, .neu-badge, .neu-alert, .neu-table-wrap, .neu-accordion, .neu-menu, .neu-modal, .neu-nav-item[aria-current="page"], .neu-menu-item[aria-selected="true"]) {
+  .neu-root :is(.neu-btn-icon, .neu-textarea, .neu-select, .neu-checkbox, .neu-radio, .neu-progress, .neu-badge, .neu-alert, .neu-table-wrap, .neu-accordion, .neu-menu, .neu-modal, .neu-tooltip, .neu-segmented, .neu-toggle-thumb, .neu-segmented-btn[aria-selected="true"], .neu-tab[aria-selected="true"], .neu-nav-item[aria-current="page"], .neu-menu-item[aria-selected="true"]) {
     background: var(--neu-surface); border-color: var(--neu-border-control); box-shadow: none;
   }
+  .neu-root .neu-tab[aria-selected="true"] { border: var(--neu-border-width) solid var(--neu-border-control); }
   .neu-root :is(.neu-checkbox, .neu-radio):checked,
   .neu-root .neu-checkbox:indeterminate { background: var(--neu-accent); border-color: var(--neu-border-strong); }
-  .neu-root .neu-spinner { border-color: var(--neu-border-subtle); border-top-color: var(--neu-accent); border-right-color: var(--neu-accent); }
+  /* Pressed has no shadow to sink into here: a second ring says it without relying on colour. */
+  .neu-root :is(.neu-btn-soft, .neu-btn-icon):is([aria-pressed="true"], [data-force-active="true"])::after,
+  .neu-root .neu-chip[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--neu-border-strong); }
+  .neu-root .neu-table tbody tr[aria-selected="true"] td { box-shadow: inset 0 2px 0 var(--neu-border-control), inset 0 -2px 0 var(--neu-border-control); }
+  .neu-root .neu-slider::-webkit-slider-thumb { background: var(--neu-surface); border: 2px solid var(--neu-border-control); box-shadow: none; }
+  .neu-root .neu-slider::-moz-range-thumb { background: var(--neu-surface); border: 2px solid var(--neu-border-control); box-shadow: none; }
+  .neu-root .neu-spinner { border-color: var(--neu-border-subtle); border-top-color: var(--neu-accent-text); border-right-color: var(--neu-accent-text); box-shadow: none; }
   .neu-root .neu-progress-fill { background: var(--neu-accent); box-shadow: none; }
   .neu-root .neu-divider { height: 0; border-top: 2px solid var(--neu-border-subtle); box-shadow: none; }
   .neu-root .neu-tabs { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
   .neu-root .neu-accordion[open] > summary { box-shadow: none; border-bottom: 2px solid var(--neu-border-subtle); }
-  .neu-root .neu-spinner { box-shadow: none; }
-}
-@media (prefers-contrast: more) and (selector(::-webkit-scrollbar)) {
-  .neu-root .neu-scroll::-webkit-scrollbar-thumb, .neu-root.neu-scroll::-webkit-scrollbar-thumb { background: #101828; border-color: transparent; box-shadow: none; }
-  .neu-root .neu-scroll::-webkit-scrollbar-track, .neu-root.neu-scroll::-webkit-scrollbar-track { box-shadow: none; border: 1px solid #475467; }
+  .neu-root .neu-tooltip::after { display: none; }
 }
 @supports selector(::-webkit-scrollbar) {
   .neu-root[data-theme="high-contrast"] .neu-scroll::-webkit-scrollbar-thumb, .neu-root[data-theme="high-contrast"].neu-scroll::-webkit-scrollbar-thumb { background: var(--neu-scrollbar-thumb); border-color: transparent; box-shadow: none; }
   .neu-root[data-theme="high-contrast"] .neu-scroll::-webkit-scrollbar-thumb:hover { background: var(--neu-scrollbar-thumb-hover); }
   .neu-root[data-theme="high-contrast"] .neu-scroll::-webkit-scrollbar-track, .neu-root[data-theme="high-contrast"].neu-scroll::-webkit-scrollbar-track { box-shadow: none; border: 1px solid var(--neu-border-subtle); }
+  @media (prefers-contrast: more) {
+    .neu-root .neu-scroll::-webkit-scrollbar-thumb, .neu-root.neu-scroll::-webkit-scrollbar-thumb { background: var(--neu-scrollbar-thumb); border-color: transparent; box-shadow: none; }
+    .neu-root .neu-scroll::-webkit-scrollbar-thumb:hover { background: var(--neu-scrollbar-thumb-hover); }
+    .neu-root .neu-scroll::-webkit-scrollbar-track, .neu-root.neu-scroll::-webkit-scrollbar-track { box-shadow: none; border: 1px solid var(--neu-border-subtle); }
+  }
 }
