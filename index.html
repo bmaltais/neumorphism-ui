@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neumorphism UI Standard — Live Showcase</title>
+  <link rel="stylesheet" href="./neumorphism.css" />
+  <script src="./tokens-data.js"></script>
+  <style>
+    body { margin: 0; }
+    .page-wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .pad { padding: 20px; }
+    .muted { color: var(--neu-text-secondary); font-size: 0.875rem; margin-top: 4px; }
+    .label-sm { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--neu-text-secondary); margin-bottom: 10px; }
+    .row-gap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .swatch-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--neu-radius-md); border: var(--neu-border-width) solid var(--neu-border-subtle); background: var(--neu-surface); }
+    .swatch-chip { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--neu-border-control); flex-shrink: 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--neu-border-subtle); vertical-align: top; }
+    th { color: var(--neu-text-secondary); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    /* Broken pure-soft anti-pattern demo (intentional contrast violation) */
+    .bad-neu-card { background: var(--neu-surface); border: none; border-radius: 16px; padding: 18px; box-shadow: 6px 6px 14px var(--neu-lo-soft), -6px -6px 14px var(--neu-hi-soft); }
+    .bad-neu-btn { background: var(--neu-surface); color: var(--neu-text-secondary); border: none; border-radius: 12px; padding: 10px 16px; font-weight: 600; cursor: pointer; box-shadow: 4px 4px 8px var(--neu-lo-soft), -4px -4px 8px var(--neu-hi-soft); }
+    .rotary-wrap { display: flex; align-items: center; gap: 16px; }
+    .rotary-knob { width: 64px; height: 64px; border-radius: 9999px; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .rotary-indicator { position: absolute; top: 8px; width: 4px; height: 14px; border-radius: 2px; background: var(--neu-accent); transform-origin: 2px 24px; }
+  </style>
+</head>
+<body class="neu-root" id="root" data-theme="light" data-accent="indigo">
+  <div class="page-wrap">
+    <header class="topbar">
+      <div>
+        <h1 style="margin:0; font-size:1.75rem;">Neumorphism UI Standard</h1>
+        <div class="muted" id="meta-line">Spec-driven from tokens.json &rarr; tokens.css &rarr; neumorphism.css</div>
+      </div>
+      <div class="controls-row">
+        <div class="neu-segmented" role="tablist" aria-label="Theme mode">
+          <button class="neu-segmented-btn" role="tab" aria-selected="true" data-set-theme="light">Light</button>
+          <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-theme="dark">Dark</button>
+          <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-theme="high-contrast">High Contrast</button>
+        </div>
+        <div class="neu-segmented" role="tablist" aria-label="Accent hue">
+          <button class="neu-segmented-btn" role="tab" aria-selected="true" data-set-accent="indigo">Indigo</button>
+          <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-accent="emerald">Emerald</button>
+          <button class="neu-segmented-btn" role="tab" aria-selected="false" data-set-accent="amber">Amber</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Elevation Ladder -->
+    <section style="margin-bottom: 32px;">
+      <div class="label-sm">1. Elevation Ladder (Single Top-Left 145deg Light Source)</div>
+      <div class="grid-3">
+        <div class="neu-card pad">
+          <strong>Raised Card (.neu-card)</strong>
+          <p class="muted">Multi-layered contact + medium + wide shadows, subtle convex face gradient, 1px top rim, mandatory 3:1 control border.</p>
+        </div>
+        <div class="neu-surface-flat pad">
+          <strong>Flat Surface (.neu-surface-flat)</strong>
+          <p class="muted">Flush reading surface with subtle divider. Required for dense text, tables, and navigation.</p>
+        </div>
+        <div class="neu-surface-sunken pad">
+          <strong>Sunken Well (.neu-surface-sunken)</strong>
+          <p class="muted">Recessed inset shadows for inputs, tracks, active button states, and meter wells.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Controls -->
+    <section style="margin-bottom: 32px;">
+      <div class="label-sm">2. Live Interactive Component Kit</div>
+      <div class="grid-2">
+        <div class="neu-card pad">
+          <div class="label-sm">Actions &amp; Dual-Cue States</div>
+          <div class="row-gap" style="margin-bottom: 16px;">
+            <button class="neu-btn-primary" id="primary-cta">Apply DSP Preset</button>
+            <button class="neu-btn-soft" id="soft-toggle-btn" aria-pressed="false"><span>Bypass: OFF</span></button>
+            <button class="neu-btn-soft" disabled><span>Disabled</span></button>
+          </div>
+          <div class="muted" id="action-log">Click Primary CTA or toggle the Soft Secondary button to test pressed/inset + accent dual cues.</div>
+          <div style="margin-top: 16px;">
+            <label for="preset-name" class="label-sm" style="display:block;">Inset Text Input (.neu-input)</label>
+            <input id="preset-name" class="neu-input" type="text" value="Warm Tape Saturation" placeholder="Preset name..." />
+          </div>
+        </div>
+
+        <div class="neu-card pad">
+          <div class="label-sm">Hardware Controls: Toggle, Segmented &amp; Gain</div>
+          <div class="row-gap" style="justify-content: space-between; margin-bottom: 16px;">
+            <div class="row-gap">
+              <button class="neu-toggle" id="live-toggle" role="switch" aria-checked="true" aria-label="Analog warmth">
+                <span class="neu-toggle-thumb"></span>
+              </button>
+              <span id="toggle-label" style="font-weight:600;">Analog Warmth: ON</span>
+            </div>
+            <div class="neu-segmented" role="tablist" aria-label="Filter mode" id="filter-tabs">
+              <button class="neu-segmented-btn" role="tab" aria-selected="true">Low</button>
+              <button class="neu-segmented-btn" role="tab" aria-selected="false">Band</button>
+              <button class="neu-segmented-btn" role="tab" aria-selected="false">High</button>
+            </div>
+          </div>
+          <div class="rotary-wrap">
+            <div class="neu-card rotary-knob" aria-hidden="true">
+              <div class="rotary-indicator" id="knob-needle"></div>
+            </div>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <label for="gain-slider" style="font-weight:600;">Drive Gain</label>
+                <span class="mono" id="gain-readout">65% (+3.0 dB)</span>
+              </div>
+              <input id="gain-slider" class="neu-slider" type="range" min="0" max="100" value="65" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Do vs Don't Comparison -->
+    <section style="margin-bottom: 32px;">
+      <div class="label-sm">3. Live Accessibility Comparison: Do vs. Don&#39;t</div>
+      <div class="grid-2">
+        <div class="neu-card pad">
+          <div style="font-weight:700; margin-bottom:8px;">DO: Accessible Hybrid (WCAG 1.4.11 Pass)</div>
+          <p class="muted" style="margin-bottom:14px;">1px &ge;3:1 border, flat high-contrast Primary CTA, dual-cue secondary button, crisp 3px focus ring.</p>
+          <div class="row-gap">
+            <button class="neu-btn-primary">Confirm Export</button>
+            <button class="neu-btn-soft" aria-pressed="true"><span>Mono Check: ON</span></button>
+          </div>
+        </div>
+        <div class="bad-neu-card">
+          <div style="font-weight:700; margin-bottom:8px;">DON&#39;T: Pure Soft-Only (WCAG 1.4.11 Fail)</div>
+          <p class="muted" style="margin-bottom:14px;">No border (~1.5:1 edges vanish in sunlight), shadow-only Primary CTA competes with decorative cards, low-contrast label.</p>
+          <div class="row-gap">
+            <button class="bad-neu-btn">Confirm Export</button>
+            <button class="bad-neu-btn">Mono Check</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Token Swatches (rendered directly from tokens-data.js / tokens.json) -->
+    <section style="margin-bottom: 32px;">
+      <div class="label-sm">4. Live Token Table (Generated Directly from tokens.json)</div>
+      <div class="swatch-grid" id="swatch-grid"></div>
+    </section>
+
+    <!-- 5. Deterministic State Matrix -->
+    <section>
+      <div class="label-sm">5. Deterministic State Pinning (data-force-*)</div>
+      <div class="neu-surface-flat pad" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>State</th><th>Live Secondary Button</th><th>Live Primary CTA</th><th>QA Hook</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rest</td><td><button class="neu-btn-soft"><span>Rest</span></button></td><td><button class="neu-btn-primary">Rest</button></td><td class="mono">(default)</td></tr>
+            <tr><td>Hover</td><td><button class="neu-btn-soft" data-force-hover="true"><span>Hover</span></button></td><td><button class="neu-btn-primary" data-force-hover="true">Hover</button></td><td class="mono">data-force-hover="true"</td></tr>
+            <tr><td>Active / Pressed</td><td><button class="neu-btn-soft" data-force-active="true"><span>Pressed</span></button></td><td><button class="neu-btn-primary" data-force-active="true">Pressed</button></td><td class="mono">data-force-active="true"</td></tr>
+            <tr><td>Focus-Visible</td><td><button class="neu-btn-soft" data-force-focus-visible="true"><span>Focused</span></button></td><td><button class="neu-btn-primary" data-force-focus-visible="true">Focused</button></td><td class="mono">data-force-focus-visible="true"</td></tr>
+            <tr><td>Disabled</td><td><button class="neu-btn-soft" disabled><span>Disabled</span></button></td><td><button class="neu-btn-primary" disabled>Disabled</button></td><td class="mono">disabled</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const root = document.getElementById("root");
+    const tokens = window.NEU_TOKENS;
+
+    function renderSwatches(themeKey) {
+      const grid = document.getElementById("swatch-grid");
+      if (!tokens || !grid) return;
+      const tKey = themeKey === "high-contrast" ? "highContrast" : themeKey;
+      const group = tokens.theme[tKey];
+      const entries = [];
+      for (const [cat, items] of Object.entries(group)) {
+        for (const [name, obj] of Object.entries(items)) {
+          if (obj.$type === "color") {
+            const fallback = (obj.$extensions && obj.$extensions["com.neumorphism.srgb"]) || obj.$value;
+            entries.push({ label: `${cat}.${name}`, value: obj.$value, srgb: fallback });
+          }
+        }
+      }
+      grid.innerHTML = entries.map(e => `
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:${e.srgb}; background:${e.value};"></div>
+          <div style="min-width:0;">
+            <div style="font-weight:600; font-size:0.85rem;">${e.label}</div>
+            <div class="mono muted" style="word-break:break-all;">${e.value}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-set-theme]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.setTheme;
+        root.dataset.theme = val;
+        document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+        renderSwatches(val);
+      });
+    });
+
+    document.querySelectorAll("[data-set-accent]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        root.dataset.accent = btn.dataset.setAccent;
+        document.querySelectorAll("[data-set-accent]").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      });
+    });
+
+    const softBtn = document.getElementById("soft-toggle-btn");
+    const actionLog = document.getElementById("action-log");
+    let ctaClicks = 0;
+    document.getElementById("primary-cta").addEventListener("click", () => {
+      ctaClicks += 1;
+      actionLog.textContent = `Primary CTA triggered (${ctaClicks}x) — flat accent fill guarantees unmistakable hierarchy.`;
+    });
+    softBtn.addEventListener("click", () => {
+      const pressed = softBtn.getAttribute("aria-pressed") === "true";
+      softBtn.setAttribute("aria-pressed", String(!pressed));
+      softBtn.querySelector("span").textContent = !pressed ? "Bypass: ON" : "Bypass: OFF";
+      actionLog.textContent = !pressed ? "Secondary button pressed: sunken inset + strong border + accent label." : "Secondary button released: raised-md elevation restored.";
+    });
+
+    const toggle = document.getElementById("live-toggle");
+    const toggleLabel = document.getElementById("toggle-label");
+    toggle.addEventListener("click", () => {
+      const next = toggle.getAttribute("aria-checked") !== "true";
+      toggle.setAttribute("aria-checked", String(next));
+      toggleLabel.textContent = next ? "Analog Warmth: ON" : "Analog Warmth: OFF";
+    });
+
+    document.querySelectorAll("#filter-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filter-tabs button").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      });
+    });
+
+    const slider = document.getElementById("gain-slider");
+    const readout = document.getElementById("gain-readout");
+    const needle = document.getElementById("knob-needle");
+    function updateGain() {
+      const v = Number(slider.value);
+      const db = ((v - 50) * 0.2).toFixed(1);
+      const sign = Number(db) >= 0 ? "+" : "";
+      readout.textContent = `${v}% (${sign}${db} dB)`;
+      const deg = -135 + (v / 100) * 270;
+      needle.style.transform = `rotate(${deg}deg)`;
+    }
+    slider.addEventListener("input", updateGain);
+    updateGain();
+    renderSwatches("light");
+  </script>
+</body>
+</html>
