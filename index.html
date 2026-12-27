@@ -256,7 +256,14 @@
     }
     slider.addEventListener("input", updateGain);
     updateGain();
-    renderSwatches("light");
+    const params = new URLSearchParams(window.location.search);
+    const initTheme = ["light", "dark", "high-contrast"].includes(params.get("theme")) ? params.get("theme") : "light";
+    const initAccent = ["indigo", "emerald", "amber"].includes(params.get("accent")) ? params.get("accent") : "indigo";
+    root.dataset.theme = initTheme;
+    root.dataset.accent = initAccent;
+    document.querySelectorAll("[data-set-theme]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.setTheme === initTheme)));
+    document.querySelectorAll("[data-set-accent]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.setAccent === initAccent)));
+    renderSwatches(initTheme);
   </script>
 </body>
 </html>

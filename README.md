@@ -2,6 +2,19 @@
 
 An enterprise-grade, spec-driven **Hybrid Neumorphism** design system with **zero-drift W3C Design Tokens**, OKLCH perceptual shadow math, WCAG 2.2 SC 1.4.11 accessibility guardrails, Web CSS, Qt Quick (QML) reference code, an AI coding-agent contract, and a live interactive GitHub Pages showcase.
 
+## Visual Previews (Rendered from `index.html` + `tokens.json`)
+
+Regenerate these previews anytime with `./scripts/capture-previews.sh` (captures live headless Chrome renders of `index.html` driven directly by `tokens.json` → `tokens.css` → `neumorphism.css`).
+
+### Light Mode (`data-theme="light"`)
+![Neumorphism UI Standard — Light Mode](./assets/preview-light.png)
+
+### Dark Mode (`data-theme="dark"`)
+![Neumorphism UI Standard — Dark Mode](./assets/preview-dark.png)
+
+### High-Contrast Mode (`data-theme="high-contrast"` / `prefers-contrast: more`)
+![Neumorphism UI Standard — High-Contrast Mode](./assets/preview-high-contrast.png)
+
 ## Architecture (Single Source of Truth)
 
 ```text
