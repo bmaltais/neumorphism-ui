@@ -4,14 +4,17 @@
 // Key principles:
 // 1. NEVER use HSV Qt.lighter() / Color.lighter() to derive shadows; use NeuTokens.shiftOklab().
 // 2. Use RectangularShadow (Qt 6.9+) for outer dual shadows on rounded rectangles (analytic SDF).
-// 3. Interactive soft controls keep a whisper-soft translucent edge (t.borderControl) at rest and a 3px focus ring;
-//    High-Contrast mode (t.borderWidth == 2) draws crisp 2px solid borders. Never draw hard outlines on moulded surfaces.
+// 3. Raised cards and buttons have no edge line. The soft outline (t.borderControl) is only on wells whose shape is
+//    their one cue (fields, sliders, switches, checkboxes, radios). High-Contrast mode (t.borderWidth == 2) has no
+//    shadows and draws 2px borders everywhere.
+// 3b. Two accents: t.accent is the fill (t.onAccent is the ink on it); t.accentText colours text, icons, focus rings
+//     and thin markers. Focus ring: 3px at 3px offset where there is room, 2px on the control's own edge in dense rows.
 // 4. For true directional inset shadows in a single GPU pass, compile an SDF fragment shader
 //    (sdRoundBox) via qt_add_shaders (.qsb) and drive a ShaderEffect.
 
 /*
- * Basic UI Kit (v1.1.0) -- ScrollBar reference.
- * Sunken track well + moulded pill thumb; thumb turns accent orange (t.scrollbarThumbHover)
+ * Basic UI Kit -- ScrollBar and list row reference.
+ * Sunken track well + moulded pill thumb; thumb turns the orange accent (t.scrollbarThumbHover)
  * on hover / press. High-Contrast theme uses a solid dark thumb on a flat track.
  * Usage: attach to a Flickable / ListView:
  *   ScrollBar.vertical: NeuScrollBar {}
@@ -24,6 +27,8 @@
 //     policy: ScrollBar.AsNeeded
 //     contentItem: Rectangle { ... }   // see the concrete instance below
 // }
+
+pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls.Basic
@@ -44,11 +49,10 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.leftMargin: 24
         width: 340
         height: 200
-        property bool pressed: false
         property bool staticPanel: true
 
         RectangularShadow {
-            visible: canvas.t.shadowsEnabled && !raisedPanel.pressed
+            visible: canvas.t.shadowsEnabled
             anchors.fill: face
             radius: NeuTokens.RADIUS.lg
             offset: Qt.vector2d(6, 7)
@@ -58,7 +62,7 @@ Rectangle {
         }
 
         RectangularShadow {
-            visible: canvas.t.shadowsEnabled && !raisedPanel.pressed
+            visible: canvas.t.shadowsEnabled
             anchors.fill: face
             radius: NeuTokens.RADIUS.lg
             offset: Qt.vector2d(-6, -6)
@@ -67,30 +71,14 @@ Rectangle {
             cached: raisedPanel.staticPanel
         }
 
+        // A card: the raised surface, flat, with no edge line. Its controls take the card's surface.
         Rectangle {
             id: face
             anchors.fill: parent
             radius: NeuTokens.RADIUS.lg
-            border.width: canvas.t.borderWidth
-            border.color: raisedPanel.pressed ? canvas.t.borderStrong : canvas.t.borderControl
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: raisedPanel.pressed ? canvas.t.faceLo : canvas.t.faceHi }
-                GradientStop { position: 0.55; color: canvas.t.surface }
-                GradientStop { position: 1.0; color: raisedPanel.pressed ? canvas.t.faceHi : canvas.t.faceLo }
-            }
-
-            // Top 1px inner specular rim (crucial edge cue in dark mode)
-            Rectangle {
-                visible: canvas.t.shadowsEnabled && !raisedPanel.pressed
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.margins: 1
-                height: 1
-                radius: NeuTokens.RADIUS.lg
-                color: canvas.t.rim
-                opacity: 0.85
-            }
+            color: canvas.t.surfaceRaised
+            border.width: canvas.t.shadowsEnabled ? 0 : canvas.t.borderWidth
+            border.color: canvas.t.borderControl
 
             Column {
                 anchors.fill: parent
@@ -104,7 +92,7 @@ Rectangle {
                     font.weight: Font.DemiBold
                 }
 
-                // Simulated Inset Well (sunken surface + mandatory 3:1 border)
+                // Inset well: sunken surface + soft outline (below 3:1 by choice; the value text identifies it)
                 Rectangle {
                     width: parent.width
                     height: 40
@@ -127,8 +115,8 @@ Rectangle {
                     Rectangle {
                         visible: gainInput.activeFocus
                         anchors.fill: parent
-                        anchors.margins: -4
-                        radius: NeuTokens.RADIUS.md + 3
+                        anchors.margins: -6 // 3px ring at 3px offset
+                        radius: NeuTokens.RADIUS.md + 6
                         color: "transparent"
                         border.width: 3
                         border.color: canvas.t.focusRing
@@ -157,35 +145,121 @@ Rectangle {
                             Rectangle {
                                 visible: applyBtn.visualFocus
                                 anchors.fill: parent
-                                anchors.margins: -4
-                                radius: NeuTokens.RADIUS.md + 3
+                                anchors.margins: -6
+                                radius: NeuTokens.RADIUS.md + 6
                                 color: "transparent"
                                 border.width: 3
                                 border.color: canvas.t.focusRing
                             }
                         }
                     }
+                    // Secondary soft button: raised, in the card's surface colour, no edge line.
                     Button {
+                        id: themeBtn
                         text: "Theme: " + canvas.themeName
+                        padding: 10
                         onClicked: canvas.themeName = canvas.themeName === "light" ? "dark" : (canvas.themeName === "dark" ? "highContrast" : "light")
+                        contentItem: Text {
+                            text: themeBtn.text
+                            color: canvas.t.textPrimary
+                            font.weight: Font.DemiBold
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                        background: Item {
+                            implicitWidth: 120
+                            implicitHeight: 38
+                            RectangularShadow {
+                                visible: canvas.t.shadowsEnabled && !themeBtn.down
+                                anchors.fill: parent
+                                radius: NeuTokens.RADIUS.md
+                                offset: Qt.vector2d(3, 3)
+                                blur: 8
+                                color: canvas.t.lo
+                            }
+                            RectangularShadow {
+                                visible: canvas.t.shadowsEnabled && !themeBtn.down
+                                anchors.fill: parent
+                                radius: NeuTokens.RADIUS.md
+                                offset: Qt.vector2d(-3, -3)
+                                blur: 8
+                                color: canvas.t.hi
+                            }
+                            Rectangle {
+                                anchors.fill: parent
+                                radius: NeuTokens.RADIUS.md
+                                color: themeBtn.down ? canvas.t.surfaceSunken : canvas.t.surfaceRaised
+                                border.width: canvas.t.shadowsEnabled ? 0 : canvas.t.borderWidth
+                                border.color: canvas.t.borderControl
+                            }
+                            Rectangle {
+                                visible: themeBtn.visualFocus
+                                anchors.fill: parent
+                                anchors.margins: -6
+                                radius: NeuTokens.RADIUS.md + 6
+                                color: "transparent"
+                                border.width: 3
+                                border.color: canvas.t.focusRing
+                            }
+                        }
                     }
                 }
             }
         }
     }
 
-    // ---- Basic UI Kit: moulded ScrollBar (sunken track + pill thumb, orange hover/active) ----
-    ListView {
-        id: presetList
+    // ---- Basic UI Kit: list rows and the moulded ScrollBar (sunken track + pill thumb, orange hover/active) ----
+    Rectangle {
+        id: listCard
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.margins: 16
-        width: 110
+        width: 130
+        radius: NeuTokens.RADIUS.lg
+        color: canvas.t.surfaceRaised
+        border.width: canvas.t.shadowsEnabled ? 0 : canvas.t.borderWidth
+        border.color: canvas.t.borderControl
+    }
+
+    ListView {
+        id: presetList
+        anchors.fill: listCard
+        anchors.margins: 8
         clip: true
-        spacing: 6
-        model: ["Tape", "Tube", "Plate", "Spring", "Chorus", "Echo", "Room", "Vinyl", "Phaser"]
-        delegate: Text { text: modelData; color: canvas.t.textSecondary; font.pixelSize: 12 }
+        spacing: 4
+        activeFocusOnTab: true
+        model: ["Tape", "Tube", "Plate", "Spring", "Chorus", "Echo", "Room", "Vinyl", "Phaser", "Rotary"]
+
+        // Pointer and keyboard share one highlight, so it is the current row: sunk, with an accent label.
+        // (A true inset shadow needs a shader; the well tone stands in for it here.)
+        delegate: Rectangle {
+            id: row
+            required property string modelData
+            required property int index
+            readonly property bool current: ListView.isCurrentItem
+            readonly property bool focused: current && presetList.activeFocus
+
+            width: presetList.width - canvas.t.scrollbarSize - 4
+            height: 28
+            radius: NeuTokens.RADIUS.sm
+            color: current ? canvas.t.surfaceSunken : "transparent"
+            // Dense row: the focus ring is 2px on the row's own edge, never offset.
+            border.width: focused ? 2 : (current && !canvas.t.shadowsEnabled ? canvas.t.borderWidth : 0)
+            border.color: focused ? canvas.t.focusRing : canvas.t.borderControl
+
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.left: parent.left
+                anchors.leftMargin: 10
+                text: row.modelData
+                color: row.current ? canvas.t.accentText : canvas.t.textPrimary
+                font.pixelSize: 12
+                font.weight: row.current ? Font.DemiBold : Font.Normal
+            }
+
+            HoverHandler { onHoveredChanged: if (hovered) presetList.currentIndex = row.index }
+        }
 
         ScrollBar.vertical: ScrollBar {
             id: neuScrollBar

@@ -8,12 +8,14 @@ Reads tokens.json (W3C Design Tokens Format) as the single source of truth and g
 
 Usage:
   python3 scripts/build.py          # Generate all artifacts
-  python3 scripts/build.py --check  # Verify zero drift (exit 1 if any file is out of date)
+  python3 scripts/build.py --check  # Verify zero drift and contrast (exit 1 on either failure)
 """
 
 import json
 import sys
 from pathlib import Path
+
+import contrast
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKENS_PATH = ROOT / "tokens.json"
@@ -46,6 +48,53 @@ def resolve_color(node, data):
             cur = cur[part]
         return srgb(cur)
     return srgb(node)
+
+
+# Containers whose controls take the container's surface (the matching-surface law).
+RAISED_CONTAINERS = ".neu-card, .neu-menu, .neu-modal, .neu-tooltip"
+SUNKEN_CONTAINERS = ".neu-card-concave, .neu-surface-sunken"
+
+
+def rgba(colour: str, alpha) -> str:
+    r, g, b, _ = contrast.parse(colour)
+    return f"rgba({round(r)}, {round(g)}, {round(b)}, {alpha})"
+
+
+def qml_color(colour: str) -> str:
+    """QML has no rgba() colour strings; it reads translucent colours as #AARRGGBB."""
+    if not colour.startswith("rgba("):
+        return colour
+    alpha = contrast.parse(colour)[3]
+    return f"#{round(alpha * 255):02x}{contrast.hex_of(contrast.parse(colour))[1:]}"
+
+
+def soft_shadow_css(theme: dict, indent: str = "  ") -> list:
+    """sRGB fallbacks of the alpha-mixed shadow stops (the oklch block below derives them live)."""
+    sh = theme["shadow"]
+    hi, lo = srgb(sh["hi"]), srgb(sh["lo"])
+    return [
+        f"{indent}--neu-hi-soft: {rgba(hi, val(sh['alphaLight']))};",
+        f"{indent}--neu-lo-soft: {rgba(lo, val(sh['alphaDark']))};",
+        f"{indent}--neu-hi-wide: {rgba(hi, 0.55)};",
+        f"{indent}--neu-lo-wide: {rgba(lo, 0.55)};",
+    ]
+
+
+def accent_css(pair: dict, value=srgb) -> str:
+    return (
+        f"--neu-accent: {value(pair['fill'])}; --neu-on-accent: {val(pair['onFill'])}; "
+        f"--neu-accent-text: {value(pair['text'])};"
+    )
+
+
+def high_contrast_accent_css(accent: dict, theme: dict) -> str:
+    """High contrast uses the light text colour as both text and fill, with the canvas as ink."""
+    colour = srgb(accent["light"]["text"])
+    return f"--neu-accent: {colour}; --neu-on-accent: {val(theme['surface']['base'])}; --neu-accent-text: {colour};"
+
+
+def selectors(prefix: str, extra: str) -> str:
+    return f"{prefix}, {prefix} :is({extra})"
 
 
 def theme_extra_css(theme: dict, data: dict, indent: str = "  ") -> list:
@@ -92,16 +141,15 @@ def generate_tokens_css(data: dict) -> str:
         ".neu-root {",
         "  color-scheme: light;",
         f"  --neu-surface: {srgb(L['surface']['base'])};",
+        f"  --neu-surface-raised: {srgb(L['surface']['raised'])};",
         f"  --neu-surface-sunken: {srgb(L['surface']['sunken'])};",
         f"  --neu-face-hi: {srgb(L['surface']['faceHi'])};",
         f"  --neu-face-lo: {srgb(L['surface']['faceLo'])};",
         f"  --neu-hi: {srgb(L['shadow']['hi'])};",
         f"  --neu-lo: {srgb(L['shadow']['lo'])};",
-        f"  --neu-rim: {srgb(L['shadow']['rim'])};",
         f"  --neu-dl-light: {val(L['shadow']['dlLight'])};",
         f"  --neu-dl-dark: {val(L['shadow']['dlDark'])};",
         f"  --neu-dl-face: {val(L['shadow']['dlFace'])};",
-        f"  --neu-dl-rim: {val(L['shadow']['dlRim'])};",
         f"  --neu-a-light: {val(L['shadow']['alphaLight'])};",
         f"  --neu-a-dark: {val(L['shadow']['alphaDark'])};",
         f"  --neu-border-subtle: {srgb(L['border']['subtle'])};",
@@ -110,9 +158,8 @@ def generate_tokens_css(data: dict) -> str:
         f"  --neu-text-primary: {srgb(L['text']['primary'])};",
         f"  --neu-text-secondary: {srgb(L['text']['secondary'])};",
         f"  --neu-text-disabled: {srgb(L['text']['disabled'])};",
-        f"  --neu-focus-ring: {srgb(L['focus']['ring'])};",
-        f"  --neu-accent: {srgb(A['orange']['light'])};",
-        f"  --neu-on-accent: {val(A['orange']['onLight'])};",
+        f"  {accent_css(A['orange']['light'])}",
+        "  --neu-focus-ring: var(--neu-accent-text);",
         "  --neu-border-width: 1px;",
         *theme_extra_css(L, data),
         "",
@@ -133,40 +180,39 @@ def generate_tokens_css(data: dict) -> str:
         f"  --neu-motion-ease: {val(M['easing'])};",
         "",
         "  /* Soft alpha-mixed shadow stops (sRGB fallback) */",
-        "  --neu-hi-soft: rgba(255, 255, 255, 0.85);",
-        "  --neu-lo-soft: rgba(163, 177, 198, 0.65);",
-        "  --neu-hi-wide: rgba(255, 255, 255, 0.55);",
-        "  --neu-lo-wide: rgba(163, 177, 198, 0.50);",
-        "",
-        "  /* Elevation ladder */",
-        f"  --neu-shadow-sunken: {val(E['sunken'])};",
-        f"  --neu-shadow-flat: {val(E['flat'])};",
-        f"  --neu-shadow-raised-sm: {val(E['raisedSm'])};",
-        f"  --neu-shadow-raised-md: {val(E['raisedMd'])};",
-        f"  --neu-shadow-raised-lg: {val(E['raisedLg'])};",
+        *soft_shadow_css(L),
         "",
         "  /* Component tokens (divider, overlay, tooltip) */",
         f"  --neu-divider-groove: {val(C['divider']['groove'])};",
         f"  --neu-backdrop: {val(C['overlay']['backdrop'])};",
         f"  --neu-shadow-overlay: {val(C['overlay']['shadow'])};",
+        f"  --neu-shadow-modal: {val(C['overlay']['modalShadow'])};",
         f"  --neu-tooltip-bg: {val(C['tooltip']['background'])};",
         f"  --neu-tooltip-text: {val(C['tooltip']['text'])};",
+        "}",
+        "",
+        "/* Elevation ladder (re-resolved on tinted panels so their shadows follow their surface) */",
+        ".neu-root, .neu-root [data-neu-surface] {",
+        f"  --neu-shadow-sunken: {val(E['sunken'])};",
+        f"  --neu-shadow-flat: {val(E['flat'])};",
+        f"  --neu-shadow-raised-sm: {val(E['raisedSm'])};",
+        f"  --neu-shadow-raised-md: {val(E['raisedMd'])};",
+        f"  --neu-shadow-raised-lg: {val(E['raisedLg'])};",
         "}",
         "",
         "/* Dark Theme (never pure black -- preserves downward shadow headroom) */",
         '.neu-root[data-theme="dark"] {',
         "  color-scheme: dark;",
         f"  --neu-surface: {srgb(D['surface']['base'])};",
+        f"  --neu-surface-raised: {srgb(D['surface']['raised'])};",
         f"  --neu-surface-sunken: {srgb(D['surface']['sunken'])};",
         f"  --neu-face-hi: {srgb(D['surface']['faceHi'])};",
         f"  --neu-face-lo: {srgb(D['surface']['faceLo'])};",
         f"  --neu-hi: {srgb(D['shadow']['hi'])};",
         f"  --neu-lo: {srgb(D['shadow']['lo'])};",
-        f"  --neu-rim: {srgb(D['shadow']['rim'])};",
         f"  --neu-dl-light: {val(D['shadow']['dlLight'])};",
         f"  --neu-dl-dark: {val(D['shadow']['dlDark'])};",
         f"  --neu-dl-face: {val(D['shadow']['dlFace'])};",
-        f"  --neu-dl-rim: {val(D['shadow']['dlRim'])};",
         f"  --neu-a-light: {val(D['shadow']['alphaLight'])};",
         f"  --neu-a-dark: {val(D['shadow']['alphaDark'])};",
         f"  --neu-border-subtle: {srgb(D['border']['subtle'])};",
@@ -175,20 +221,28 @@ def generate_tokens_css(data: dict) -> str:
         f"  --neu-text-primary: {srgb(D['text']['primary'])};",
         f"  --neu-text-secondary: {srgb(D['text']['secondary'])};",
         f"  --neu-text-disabled: {srgb(D['text']['disabled'])};",
-        f"  --neu-focus-ring: {srgb(D['focus']['ring'])};",
-        f"  --neu-accent: {srgb(A['orange']['dark'])};",
-        f"  --neu-on-accent: {val(A['orange']['onDark'])};",
+        f"  {accent_css(A['orange']['dark'])}",
         *theme_extra_css(D, data),
-        "  --neu-hi-soft: rgba(74, 84, 98, 0.72);",
-        "  --neu-lo-soft: rgba(12, 14, 18, 0.85);",
-        "  --neu-hi-wide: rgba(74, 84, 98, 0.42);",
-        "  --neu-lo-wide: rgba(10, 12, 16, 0.65);",
+        *soft_shadow_css(D),
+        "}",
+        "",
+        "/* Matching-surface law: a control has the surface of the container it sits on */",
+        f".neu-root :is({RAISED_CONTAINERS}) {{",
+        "  --neu-surface: var(--neu-surface-raised);",
+        "  --neu-face-hi: var(--neu-surface-raised);",
+        "  --neu-face-lo: var(--neu-surface-raised);",
+        "}",
+        f".neu-root :is({SUNKEN_CONTAINERS}) {{",
+        "  --neu-surface: var(--neu-surface-sunken);",
+        "  --neu-face-hi: var(--neu-surface-sunken);",
+        "  --neu-face-lo: var(--neu-surface-sunken);",
         "}",
         "",
         "/* OKLCH Relative Color Upgrade (CSS Color 4/5) */",
         "@supports (color: oklch(from white l c h)) {",
         "  .neu-root {",
         f"    --neu-surface: {val(L['surface']['base'])};",
+        f"    --neu-surface-raised: {val(L['surface']['raised'])};",
         f"    --neu-surface-sunken: {val(L['surface']['sunken'])};",
         f"    --neu-border-subtle: {val(L['border']['subtle'])};",
         f"    --neu-border-control: {val(L['border']['control'])};",
@@ -196,10 +250,10 @@ def generate_tokens_css(data: dict) -> str:
         f"    --neu-text-primary: {val(L['text']['primary'])};",
         f"    --neu-text-secondary: {val(L['text']['secondary'])};",
         f"    --neu-text-disabled: {val(L['text']['disabled'])};",
-        f"    --neu-focus-ring: {val(L['focus']['ring'])};",
         "  }",
         '  .neu-root[data-theme="dark"] {',
         f"    --neu-surface: {val(D['surface']['base'])};",
+        f"    --neu-surface-raised: {val(D['surface']['raised'])};",
         f"    --neu-surface-sunken: {val(D['surface']['sunken'])};",
         f"    --neu-border-subtle: {val(D['border']['subtle'])};",
         f"    --neu-border-control: {val(D['border']['control'])};",
@@ -207,18 +261,18 @@ def generate_tokens_css(data: dict) -> str:
         f"    --neu-text-primary: {val(D['text']['primary'])};",
         f"    --neu-text-secondary: {val(D['text']['secondary'])};",
         f"    --neu-text-disabled: {val(D['text']['disabled'])};",
-        f"    --neu-focus-ring: {val(D['focus']['ring'])};",
         "  }",
         "  .neu-root, .neu-root [data-neu-surface] {",
         "    --neu-hi: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-light), 1) calc(c * 0.55) h);",
         "    --neu-lo: oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-dark), 1) calc(c * 0.90) h);",
-        "    --neu-face-hi: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-face), 1) calc(c * 0.80) h);",
-        "    --neu-face-lo: oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-face), 1) c h);",
-        "    --neu-rim: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-rim), 1) calc(c * 0.40) h);",
         "    --neu-hi-soft: color-mix(in oklab, var(--neu-hi) calc(var(--neu-a-light) * 100%), transparent);",
         "    --neu-lo-soft: color-mix(in oklab, var(--neu-lo) calc(var(--neu-a-dark) * 100%), transparent);",
         "    --neu-hi-wide: color-mix(in oklab, var(--neu-hi) 55%, transparent);",
         "    --neu-lo-wide: color-mix(in oklab, var(--neu-lo) 55%, transparent);",
+        "  }",
+        f"  {selectors('.neu-root', '[data-neu-surface], ' + RAISED_CONTAINERS + ', ' + SUNKEN_CONTAINERS)} {{",
+        "    --neu-face-hi: oklch(from var(--neu-surface) clamp(0, l + var(--neu-dl-face), 1) calc(c * 0.80) h);",
+        "    --neu-face-lo: oklch(from var(--neu-surface) clamp(0, l - var(--neu-dl-face), 1) c h);",
         "  }",
         "}",
         "",
@@ -226,22 +280,24 @@ def generate_tokens_css(data: dict) -> str:
     ]
 
     for name, acc in A.items():
-        lines.append(f'.neu-root[data-accent="{name}"] {{ --neu-accent: {srgb(acc["light"])}; --neu-on-accent: {val(acc["onLight"])}; }}')
-        lines.append(f'.neu-root[data-theme="dark"][data-accent="{name}"] {{ --neu-accent: {srgb(acc["dark"])}; --neu-on-accent: {val(acc["onDark"])}; }}')
+        lines.append(f'.neu-root[data-accent="{name}"] {{ {accent_css(acc["light"])} }}')
+        lines.append(f'.neu-root[data-theme="dark"][data-accent="{name}"] {{ {accent_css(acc["dark"])} }}')
 
     lines.append("@supports (color: oklch(0.5 0.1 260)) {")
     for name, acc in A.items():
-        lines.append(f'  .neu-root[data-accent="{name}"] {{ --neu-accent: {val(acc["light"])}; }}')
-        lines.append(f'  .neu-root[data-theme="dark"][data-accent="{name}"] {{ --neu-accent: {val(acc["dark"])}; }}')
+        lines.append(f'  .neu-root[data-accent="{name}"] {{ {accent_css(acc["light"], val)} }}')
+        lines.append(f'  .neu-root[data-theme="dark"][data-accent="{name}"] {{ {accent_css(acc["dark"], val)} }}')
     lines.append("}")
     lines.append("")
 
     hc_body = [
         "  color-scheme: light;",
         f"  --neu-surface: {val(H['surface']['base'])};",
+        f"  --neu-surface-raised: {val(H['surface']['raised'])};",
         f"  --neu-surface-sunken: {val(H['surface']['sunken'])};",
         f"  --neu-face-hi: {val(H['surface']['raised'])};",
         f"  --neu-face-lo: {val(H['surface']['raised'])};",
+        "  --neu-dl-face: 0;",
         f"  --neu-border-subtle: {val(H['border']['subtle'])};",
         f"  --neu-border-control: {val(H['border']['control'])};",
         f"  --neu-border-strong: {val(H['border']['strong'])};",
@@ -257,16 +313,25 @@ def generate_tokens_css(data: dict) -> str:
         "  --neu-shadow-raised-lg: none;",
         *theme_extra_css(H, data),
         "  --neu-shadow-overlay: none;",
+        "  --neu-shadow-modal: none;",
         "  --neu-divider-groove: none;",
     ]
-    lines.append("/* High-Contrast Mode (flat surfaces, 2px solid borders, zero soft shadows) */")
-    lines.append('.neu-root[data-theme="high-contrast"] {')
+    lines.append("/* High-Contrast Mode (flat surfaces, 2px solid borders, zero soft shadows). */")
+    lines.append("/* Where the platform has no prefers-contrast signal, offer it as a theme of its own. */")
+    lines.append('.neu-root[data-theme="high-contrast"], .neu-root[data-theme="high-contrast"] [data-neu-surface] {')
     lines.extend(hc_body)
     lines.append("}")
+    lines.append(f'.neu-root[data-theme="high-contrast"] {{ {high_contrast_accent_css(A["orange"], H)} }}')
+    for name, acc in A.items():
+        lines.append(f'.neu-root[data-theme="high-contrast"][data-accent="{name}"] {{ {high_contrast_accent_css(acc, H)} }}')
+    # [data-theme] and [data-accent] in these selectors let the media query beat the light and dark theme rules.
     lines.append("@media (prefers-contrast: more) {")
-    lines.append("  .neu-root {")
+    lines.append("  .neu-root, .neu-root[data-theme], .neu-root[data-theme] [data-neu-surface] {")
     lines.extend(["  " + l for l in hc_body])
+    lines.append(f'    {high_contrast_accent_css(A["orange"], H)}')
     lines.append("  }")
+    for name, acc in A.items():
+        lines.append(f'  .neu-root[data-accent="{name}"], .neu-root[data-theme][data-accent="{name}"] {{ {high_contrast_accent_css(acc, H)} }}')
     lines.append("}")
     lines.append("")
     return "\n".join(lines)
@@ -282,64 +347,72 @@ def generate_qt_quick_tokens(data: dict) -> str:
     themes = {
         "light": {
             "surface": srgb(L["surface"]["base"]),
+            "surfaceRaised": srgb(L["surface"]["raised"]),
             "surfaceSunken": srgb(L["surface"]["sunken"]),
             "faceHi": srgb(L["surface"]["faceHi"]),
             "faceLo": srgb(L["surface"]["faceLo"]),
             "hi": srgb(L["shadow"]["hi"]),
             "lo": srgb(L["shadow"]["lo"]),
-            "rim": srgb(L["shadow"]["rim"]),
             "borderSubtle": srgb(L["border"]["subtle"]),
             "borderControl": srgb(L["border"]["control"]),
             "borderStrong": srgb(L["border"]["strong"]),
             "textPrimary": srgb(L["text"]["primary"]),
             "textSecondary": srgb(L["text"]["secondary"]),
-            "focusRing": srgb(L["focus"]["ring"]),
-            "accent": srgb(A["orange"]["light"]),
-            "onAccent": val(A["orange"]["onLight"]),
+            "focusRing": srgb(A["orange"]["light"]["text"]),
+            "accent": srgb(A["orange"]["light"]["fill"]),
+            "onAccent": val(A["orange"]["light"]["onFill"]),
+            "accentText": srgb(A["orange"]["light"]["text"]),
             "borderWidth": 1,
             "shadowsEnabled": True,
             **theme_extra_qt(L, data),
         },
         "dark": {
             "surface": srgb(D["surface"]["base"]),
+            "surfaceRaised": srgb(D["surface"]["raised"]),
             "surfaceSunken": srgb(D["surface"]["sunken"]),
             "faceHi": srgb(D["surface"]["faceHi"]),
             "faceLo": srgb(D["surface"]["faceLo"]),
             "hi": srgb(D["shadow"]["hi"]),
             "lo": srgb(D["shadow"]["lo"]),
-            "rim": srgb(D["shadow"]["rim"]),
             "borderSubtle": srgb(D["border"]["subtle"]),
             "borderControl": srgb(D["border"]["control"]),
             "borderStrong": srgb(D["border"]["strong"]),
             "textPrimary": srgb(D["text"]["primary"]),
             "textSecondary": srgb(D["text"]["secondary"]),
-            "focusRing": srgb(D["focus"]["ring"]),
-            "accent": srgb(A["orange"]["dark"]),
-            "onAccent": val(A["orange"]["onDark"]),
+            "focusRing": srgb(A["orange"]["dark"]["text"]),
+            "accent": srgb(A["orange"]["dark"]["fill"]),
+            "onAccent": val(A["orange"]["dark"]["onFill"]),
+            "accentText": srgb(A["orange"]["dark"]["text"]),
             "borderWidth": 1,
             "shadowsEnabled": True,
             **theme_extra_qt(D, data),
         },
         "highContrast": {
             "surface": val(H["surface"]["base"]),
+            "surfaceRaised": val(H["surface"]["raised"]),
             "surfaceSunken": val(H["surface"]["sunken"]),
             "faceHi": val(H["surface"]["raised"]),
             "faceLo": val(H["surface"]["raised"]),
             "hi": "transparent",
             "lo": "transparent",
-            "rim": "transparent",
             "borderSubtle": val(H["border"]["subtle"]),
             "borderControl": val(H["border"]["control"]),
             "borderStrong": val(H["border"]["strong"]),
             "textPrimary": val(H["text"]["primary"]),
             "textSecondary": val(H["text"]["secondary"]),
             "focusRing": val(H["focus"]["ring"]),
-            "accent": srgb(A["orange"]["light"]),
-            "onAccent": val(A["orange"]["onLight"]),
+            "accent": srgb(A["orange"]["light"]["text"]),
+            "onAccent": val(H["surface"]["base"]),
+            "accentText": srgb(A["orange"]["light"]["text"]),
             "borderWidth": 2,
             "shadowsEnabled": False,
             **theme_extra_qt(H, data),
         },
+    }
+
+    themes = {
+        name: {k: qml_color(v) if isinstance(v, str) else v for k, v in theme.items()}
+        for name, theme in themes.items()
     }
 
     return (
@@ -349,7 +422,8 @@ def generate_qt_quick_tokens(data: dict) -> str:
         f"var VERSION = {json.dumps(val(data['meta']['version']))};\n\n"
         f"var THEMES = {json.dumps(themes, indent=2)};\n\n"
         "var RADIUS = { sm: 8, md: 12, lg: 16, pill: 9999 };\n"
-        "var MOTION = { fast: 120, normal: 160 };\n\n"        f"var COMPONENTS = {{ backdrop: {json.dumps(val(C['overlay']['backdrop']))}, tooltipBackground: {json.dumps(val(C['tooltip']['background']))}, tooltipText: {json.dumps(val(C['tooltip']['text']))} }};\n\n"
+        "var MOTION = { fast: 120, normal: 160 };\n\n"
+        f"var COMPONENTS = {{ backdrop: {json.dumps(qml_color(val(C['overlay']['backdrop'])))} }};\n\n"
         "function _srgbToLinear(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }\n"
         "function _linearToSrgb(c) { var x = Math.max(0, Math.min(1, c)); return x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; }\n\n"
         "// Perceptual Oklab lightness shift helper (replaces HSV Qt.lighter()/Color.lighter())\n"
@@ -412,6 +486,13 @@ def main() -> int:
                 print(f"  - {s}", file=sys.stderr)
             return 1
         print("OK: all generated token artifacts match tokens.json (zero drift).")
+        failures = contrast.check(data)
+        if failures:
+            print("CONTRAST CHECK FAILED:", file=sys.stderr)
+            for line in failures:
+                print(f"  - {line}", file=sys.stderr)
+            return 1
+        print("OK: contrast and colour consistency.")
     return 0
 
 
