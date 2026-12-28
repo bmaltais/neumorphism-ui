@@ -459,6 +459,27 @@ def generate_tokens_data_js(data: dict) -> str:
     )
 
 
+def check_depth(depth: dict) -> list:
+    """Every look gives the same roles the same numbers, and the state heights keep their order."""
+    failures = []
+    looks = depth["look"]
+    names = {n: {(r, k) for r, part in look.items() if r != "$description" for k in part if k != "$description"}
+             for n, look in looks.items()}
+    first = next(iter(names))
+    for name, look in looks.items():
+        for role, key in sorted(names[name] ^ names[first]):
+            failures.append(f"depth.look.{name}: {role}.{key} is not in both this look and {first}")
+        for role in ("key", "iconKey"):
+            h = {k: val(look[role][k]) for k in ("rest", "pointed", "pressed", "on")}
+            if not h["pressed"] < h["on"] < 0 < h["rest"] < h["pointed"]:
+                failures.append(f"depth.look.{name}.{role}: heights must be pressed < on < 0 < rest < pointed")
+        if val(look["primary"]["pressed"]) <= 0:
+            failures.append(f"depth.look.{name}.primary: a pressed primary key stays above the surface")
+        if val(look["well"]["floor"]) >= 0:
+            failures.append(f"depth.look.{name}.well: the floor must be below the surface")
+    return failures
+
+
 def main() -> int:
     check_only = "--check" in sys.argv
     data = json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
@@ -493,6 +514,13 @@ def main() -> int:
                 print(f"  - {line}", file=sys.stderr)
             return 1
         print("OK: contrast and colour consistency.")
+        failures = check_depth(data["depth"])
+        if failures:
+            print("DEPTH CHECK FAILED:", file=sys.stderr)
+            for line in failures:
+                print(f"  - {line}", file=sys.stderr)
+            return 1
+        print("OK: 3D depth values.")
     return 0
 
 

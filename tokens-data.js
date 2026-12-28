@@ -5,7 +5,7 @@ window.NEU_TOKENS = {
   "$description": "Neumorphism UI Standard \u2014 W3C Design Tokens single source of truth. Run `python3 scripts/build.py` to regenerate tokens.css, qt-quick-tokens.js, and tokens-data.js.",
   "meta": {
     "version": {
-      "$value": "1.2.0",
+      "$value": "1.3.0",
       "$type": "string",
       "$description": "Specification and token schema version"
     },
@@ -1015,6 +1015,1090 @@ window.NEU_TOKENS = {
         "$value": "var(--neu-text-primary)",
         "$type": "color",
         "$description": "Tooltip text"
+      }
+    }
+  },
+  "depth": {
+    "$type": "number",
+    "$description": "3D bodies for renderers with real geometry (SPEC.md section 9). Numbers are px at 100 %: heights are the rim of the top face above the surface the part sits on, negative is below it.",
+    "light": {
+      "direction": {
+        "$value": 309,
+        "$description": "Where the light comes from, degrees clockwise from the top"
+      },
+      "height": {
+        "$value": 31.35,
+        "$description": "Degrees above the horizon: a shadow is 1.64 times the height"
+      },
+      "penumbra": {
+        "$value": 0.42,
+        "$description": "Half width of the shadow edge per px of height"
+      },
+      "contact": {
+        "$value": 0.34,
+        "$description": "Darkening where two things meet, 0 to 1"
+      }
+    },
+    "motion": {
+      "press": {
+        "$value": 60,
+        "$description": "ms"
+      },
+      "release": {
+        "$value": 160,
+        "$description": "ms, motion.easing"
+      },
+      "pointed": {
+        "$value": 120,
+        "$description": "ms, motion.easing"
+      },
+      "change": {
+        "$value": 160,
+        "$description": "ms, motion.easing"
+      }
+    },
+    "textInWell": {
+      "light": {
+        "$type": "color",
+        "$value": "#353c47",
+        "$description": "Secondary text on a sunk floor or in the shadow of a floating panel"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "#9aa3b2",
+        "$description": "Same as text.secondary"
+      }
+    },
+    "look": {
+      "moulded": {
+        "$description": "Default. One skin with dents and bulges",
+        "material": {
+          "roughness": {
+            "$value": 0.45
+          },
+          "gloss": {
+            "$value": 0.3
+          }
+        },
+        "key": {
+          "$description": "Soft button",
+          "rest": {
+            "$value": 6
+          },
+          "pointed": {
+            "$value": 8
+          },
+          "pressed": {
+            "$value": -3
+          },
+          "on": {
+            "$value": -2
+          },
+          "disabled": {
+            "$value": 2
+          },
+          "radius": {
+            "$value": 9
+          },
+          "edge": {
+            "$value": 5
+          },
+          "dome": {
+            "$value": 1
+          },
+          "fillet": {
+            "$value": 4
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "primary": {
+          "$description": "Primary action: the only control with a solid accent fill",
+          "rest": {
+            "$value": 6
+          },
+          "pointed": {
+            "$value": 8
+          },
+          "pressed": {
+            "$value": 1
+          },
+          "on": {
+            "$value": 1
+          },
+          "disabled": {
+            "$value": 2
+          },
+          "radius": {
+            "$value": 9
+          },
+          "edge": {
+            "$value": 5
+          },
+          "dome": {
+            "$value": 1
+          },
+          "fillet": {
+            "$value": 4
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "iconKey": {
+          "$description": "Round icon button",
+          "rest": {
+            "$value": 6
+          },
+          "pointed": {
+            "$value": 8
+          },
+          "pressed": {
+            "$value": -3
+          },
+          "on": {
+            "$value": -2
+          },
+          "disabled": {
+            "$value": 2
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 5
+          },
+          "dome": {
+            "$value": 1
+          },
+          "fillet": {
+            "$value": 4
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "knob": {
+          "$description": "Slider knob",
+          "rest": {
+            "$value": 9
+          },
+          "pointed": {
+            "$value": 10
+          },
+          "pressed": {
+            "$value": 9
+          },
+          "on": {
+            "$value": 9
+          },
+          "disabled": {
+            "$value": 4
+          },
+          "radius": {
+            "$value": 6
+          },
+          "edge": {
+            "$value": 6
+          },
+          "dome": {
+            "$value": 1.5
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "dial": {
+          "$description": "Rotary dial",
+          "rest": {
+            "$value": 14
+          },
+          "pointed": {
+            "$value": 15
+          },
+          "pressed": {
+            "$value": 14
+          },
+          "on": {
+            "$value": 14
+          },
+          "disabled": {
+            "$value": 5
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 8
+          },
+          "dome": {
+            "$value": 2
+          },
+          "fillet": {
+            "$value": 4
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "thumb": {
+          "$description": "Thumb of a switch or a checked radio, above the surface round its well",
+          "rest": {
+            "$value": 3
+          },
+          "pointed": {
+            "$value": 3.5
+          },
+          "pressed": {
+            "$value": 3
+          },
+          "on": {
+            "$value": 3
+          },
+          "disabled": {
+            "$value": 1.5
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 3
+          },
+          "dome": {
+            "$value": 1
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "segment": {
+          "$description": "Item of a one-of-several strip, above the strip floor",
+          "rest": {
+            "$value": 0
+          },
+          "pointed": {
+            "$value": 1
+          },
+          "pressed": {
+            "$value": 0.5
+          },
+          "on": {
+            "$value": 3
+          },
+          "disabled": {
+            "$value": 2
+          },
+          "radius": {
+            "$value": 7
+          },
+          "edge": {
+            "$value": 2
+          },
+          "dome": {
+            "$value": 0.5
+          },
+          "fillet": {
+            "$value": 2
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "badge": {
+          "$description": "Neutral badge; pressed and on are a chip",
+          "rest": {
+            "$value": 3
+          },
+          "pointed": {
+            "$value": 4
+          },
+          "pressed": {
+            "$value": -1
+          },
+          "on": {
+            "$value": -1.5
+          },
+          "disabled": {
+            "$value": 1.5
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 2
+          },
+          "dome": {
+            "$value": 0.5
+          },
+          "fillet": {
+            "$value": 2
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "alert": {
+          "$description": "Alert or callout",
+          "rest": {
+            "$value": 3
+          },
+          "pointed": {
+            "$value": 3
+          },
+          "pressed": {
+            "$value": 3
+          },
+          "on": {
+            "$value": 3
+          },
+          "disabled": {
+            "$value": 3
+          },
+          "radius": {
+            "$value": 10
+          },
+          "edge": {
+            "$value": 3
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 3
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "row": {
+          "$description": "List, table and tab item; the current one is sunk",
+          "rest": {
+            "$value": 0
+          },
+          "pointed": {
+            "$value": 0
+          },
+          "pressed": {
+            "$value": -1.5
+          },
+          "on": {
+            "$value": -2
+          },
+          "disabled": {
+            "$value": 0
+          },
+          "radius": {
+            "$value": 8
+          },
+          "edge": {
+            "$value": 3
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 2
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "scrollThumb": {
+          "$description": "Scrollbar thumb, above the track floor",
+          "rest": {
+            "$value": 3
+          },
+          "pointed": {
+            "$value": 3.5
+          },
+          "pressed": {
+            "$value": 3
+          },
+          "on": {
+            "$value": 3
+          },
+          "disabled": {
+            "$value": 1.5
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 2
+          },
+          "dome": {
+            "$value": 0.5
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "panel": {
+          "$description": "Card or app panel on the canvas",
+          "rest": {
+            "$value": 10
+          },
+          "radius": {
+            "$value": 16
+          },
+          "edge": {
+            "$value": 8
+          }
+        },
+        "well": {
+          "$description": "Grooves, tracks, strips, fields, checkboxes, radios, readouts",
+          "floor": {
+            "$value": -3
+          },
+          "lip": {
+            "$value": 3
+          }
+        },
+        "shape": {
+          "$description": "Corner radius of the wells",
+          "field": {
+            "$value": 10
+          },
+          "check": {
+            "$value": 6
+          },
+          "strip": {
+            "$value": 10
+          },
+          "readout": {
+            "$value": 10
+          },
+          "track": {
+            "$value": 99
+          }
+        },
+        "fill": {
+          "$description": "Accent fill in a slider, progress bar or meter, above the well floor",
+          "rest": {
+            "$value": 1.5
+          }
+        },
+        "divider": {
+          "$description": "Etched seam",
+          "floor": {
+            "$value": -1.5
+          },
+          "lip": {
+            "$value": 1
+          }
+        },
+        "floating": {
+          "$description": "Underside above the surface, and the body of the floating panel",
+          "tooltip": {
+            "$value": 8
+          },
+          "menu": {
+            "$value": 16
+          },
+          "dialog": {
+            "$value": 32
+          },
+          "thickness": {
+            "$value": 6
+          },
+          "radius": {
+            "$value": 12
+          },
+          "edge": {
+            "$value": 4
+          }
+        }
+      },
+      "low": {
+        "$description": "Thin and crisp, short shadows",
+        "material": {
+          "roughness": {
+            "$value": 0.6
+          },
+          "gloss": {
+            "$value": 0.15
+          }
+        },
+        "key": {
+          "$description": "Soft button",
+          "rest": {
+            "$value": 3
+          },
+          "pointed": {
+            "$value": 4
+          },
+          "pressed": {
+            "$value": -1.5
+          },
+          "on": {
+            "$value": -1
+          },
+          "disabled": {
+            "$value": 1
+          },
+          "radius": {
+            "$value": 7
+          },
+          "edge": {
+            "$value": 1.5
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 1
+          },
+          "slot": {
+            "$value": 3
+          },
+          "lip": {
+            "$value": 0.5
+          }
+        },
+        "primary": {
+          "$description": "Primary action: the only control with a solid accent fill",
+          "rest": {
+            "$value": 3
+          },
+          "pointed": {
+            "$value": 4
+          },
+          "pressed": {
+            "$value": 0.5
+          },
+          "on": {
+            "$value": 0.5
+          },
+          "disabled": {
+            "$value": 1
+          },
+          "radius": {
+            "$value": 7
+          },
+          "edge": {
+            "$value": 1.5
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 1
+          },
+          "slot": {
+            "$value": 3
+          },
+          "lip": {
+            "$value": 0.5
+          }
+        },
+        "iconKey": {
+          "$description": "Round icon button",
+          "rest": {
+            "$value": 3
+          },
+          "pointed": {
+            "$value": 4
+          },
+          "pressed": {
+            "$value": -1.5
+          },
+          "on": {
+            "$value": -1
+          },
+          "disabled": {
+            "$value": 1
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 1.5
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 1
+          },
+          "slot": {
+            "$value": 3
+          },
+          "lip": {
+            "$value": 0.5
+          }
+        },
+        "knob": {
+          "$description": "Slider knob",
+          "rest": {
+            "$value": 5
+          },
+          "pointed": {
+            "$value": 6
+          },
+          "pressed": {
+            "$value": 5
+          },
+          "on": {
+            "$value": 5
+          },
+          "disabled": {
+            "$value": 2.5
+          },
+          "radius": {
+            "$value": 4
+          },
+          "edge": {
+            "$value": 1.5
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "dial": {
+          "$description": "Rotary dial",
+          "rest": {
+            "$value": 8
+          },
+          "pointed": {
+            "$value": 8.5
+          },
+          "pressed": {
+            "$value": 8
+          },
+          "on": {
+            "$value": 8
+          },
+          "disabled": {
+            "$value": 3
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 2
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "thumb": {
+          "$description": "Thumb of a switch or a checked radio, above the surface round its well",
+          "rest": {
+            "$value": 2
+          },
+          "pointed": {
+            "$value": 2.5
+          },
+          "pressed": {
+            "$value": 2
+          },
+          "on": {
+            "$value": 2
+          },
+          "disabled": {
+            "$value": 1
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 1
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "segment": {
+          "$description": "Item of a one-of-several strip, above the strip floor",
+          "rest": {
+            "$value": 0
+          },
+          "pointed": {
+            "$value": 0.5
+          },
+          "pressed": {
+            "$value": 0.5
+          },
+          "on": {
+            "$value": 2
+          },
+          "disabled": {
+            "$value": 1
+          },
+          "radius": {
+            "$value": 6
+          },
+          "edge": {
+            "$value": 1
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "badge": {
+          "$description": "Neutral badge; pressed and on are a chip",
+          "rest": {
+            "$value": 2
+          },
+          "pointed": {
+            "$value": 2.5
+          },
+          "pressed": {
+            "$value": -0.5
+          },
+          "on": {
+            "$value": -1
+          },
+          "disabled": {
+            "$value": 1
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 1
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "alert": {
+          "$description": "Alert or callout",
+          "rest": {
+            "$value": 2
+          },
+          "pointed": {
+            "$value": 2
+          },
+          "pressed": {
+            "$value": 2
+          },
+          "on": {
+            "$value": 2
+          },
+          "disabled": {
+            "$value": 2
+          },
+          "radius": {
+            "$value": 8
+          },
+          "edge": {
+            "$value": 1
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "row": {
+          "$description": "List, table and tab item; the current one is sunk",
+          "rest": {
+            "$value": 0
+          },
+          "pointed": {
+            "$value": 0
+          },
+          "pressed": {
+            "$value": -1
+          },
+          "on": {
+            "$value": -1.5
+          },
+          "disabled": {
+            "$value": 0
+          },
+          "radius": {
+            "$value": 6
+          },
+          "edge": {
+            "$value": 1
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 1
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "scrollThumb": {
+          "$description": "Scrollbar thumb, above the track floor",
+          "rest": {
+            "$value": 2
+          },
+          "pointed": {
+            "$value": 2.5
+          },
+          "pressed": {
+            "$value": 2
+          },
+          "on": {
+            "$value": 2
+          },
+          "disabled": {
+            "$value": 1
+          },
+          "radius": {
+            "$value": 99
+          },
+          "edge": {
+            "$value": 1
+          },
+          "dome": {
+            "$value": 0
+          },
+          "fillet": {
+            "$value": 0
+          },
+          "gap": {
+            "$value": 0
+          },
+          "slot": {
+            "$value": 0
+          },
+          "lip": {
+            "$value": 0
+          }
+        },
+        "panel": {
+          "$description": "Card or app panel on the canvas",
+          "rest": {
+            "$value": 4
+          },
+          "radius": {
+            "$value": 16
+          },
+          "edge": {
+            "$value": 2
+          }
+        },
+        "well": {
+          "$description": "Grooves, tracks, strips, fields, checkboxes, radios, readouts",
+          "floor": {
+            "$value": -2
+          },
+          "lip": {
+            "$value": 1
+          }
+        },
+        "shape": {
+          "$description": "Corner radius of the wells",
+          "field": {
+            "$value": 10
+          },
+          "check": {
+            "$value": 6
+          },
+          "strip": {
+            "$value": 10
+          },
+          "readout": {
+            "$value": 10
+          },
+          "track": {
+            "$value": 99
+          }
+        },
+        "fill": {
+          "$description": "Accent fill in a slider, progress bar or meter, above the well floor",
+          "rest": {
+            "$value": 1
+          }
+        },
+        "divider": {
+          "$description": "Etched seam",
+          "floor": {
+            "$value": -1
+          },
+          "lip": {
+            "$value": 0.5
+          }
+        },
+        "floating": {
+          "$description": "Underside above the surface, and the body of the floating panel",
+          "tooltip": {
+            "$value": 8
+          },
+          "menu": {
+            "$value": 16
+          },
+          "dialog": {
+            "$value": 32
+          },
+          "thickness": {
+            "$value": 6
+          },
+          "radius": {
+            "$value": 12
+          },
+          "edge": {
+            "$value": 2
+          }
+        }
       }
     }
   }

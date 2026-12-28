@@ -35,6 +35,10 @@ The Basic UI Kit captures use `index.html?view=kit` (kit section only) and `?mod
 
 Scrollbars (`.neu-scroll`), icon buttons (`.neu-btn-icon`), text inputs, search input groups (`.neu-input-group`), textareas (`.neu-textarea`), native selects (`.neu-select`), custom dropdown menus (`.neu-dropdown` / `.neu-menu` / `.neu-menu-item`), validation states (`.neu-input-error` / `.neu-input-success`), checkboxes (`.neu-checkbox`), radio buttons (`.neu-radio`), toggles, segmented controls, content tabs (`.neu-tabs` / `.neu-tab` / `.neu-tabpanel`), sliders, progress bars (`.neu-progress`), spinners (`.neu-spinner`), badges (`.neu-badge-*`), alerts (`.neu-alert-*`), etched dividers (`.neu-divider`), data tables (`.neu-table`), navigation lists (`.neu-nav`), breadcrumbs (`.neu-breadcrumb`), accordions (`details.neu-accordion`), tooltips (`.neu-tooltip`), and modal dialogs (`.neu-modal`). Semantic status tokens (`success`, `warning`, `danger`, `info`) and scrollbar tokens live in `tokens.json`.
 
+## What 1.3.0 adds
+
+3D values for renderers that draw controls as lit solid bodies: two looks, `moulded` and `low`, in `tokens.json` under `depth`. See [SPEC.md, section 9](SPEC.md#9-3d-values-renderers-with-real-geometry). Nothing changes for web and Qt Quick products.
+
 ## What 1.2.0 changed
 
 Real use on a desktop shell and a taskbar showed where the standard was wrong and where products had to follow it. Each change and its evidence is a row in [`DECISIONS.md`](DECISIONS.md). If you consume the tokens:

@@ -18,6 +18,7 @@ Include this file in coding-agent prompts (`AGENTS.md`, Cursor rules, or Claude 
 13. **High contrast:** keep the `prefers-contrast: more` fallback; where the platform has no such signal, ship a separate theme with depth off and 2px borders. Every menu and popup, right-click menus included, closes on `Escape`.
 14. **MANDATORY: change the standard before diverging from it.** If a product needs to differ, first open a pull request on the standard with the evidence (a measurement, a user's observation, or a platform limit), add a row to `DECISIONS.md`, then implement. Settle any divergence you find by adopting or amending; never leave it.
 15. **After editing `tokens.json`, run `python3 scripts/build.py` and verify `python3 scripts/build.py --check` exits `0`** (it checks drift and contrast; fix the colour, never the check).
+16. **3D renderers only:** take heights, edges and movement from `depth.look` in `tokens.json` and follow SPEC.md section 9. Web and Qt Quick products ignore it and keep the flat primary button.
 
 ## Forbidden Anti-Patterns (DO NOT)
 - **DO NOT** create soft-extruded primary CTAs (shadow-only buttons with surface-colored backgrounds).
