@@ -1,4 +1,4 @@
-# Neumorphism UI Standard (v1.2.0)
+# Neumorphism UI Standard (v1.3.0)
 
 An enterprise-grade, accessible **Hybrid Neumorphism** design standard modeled on Material Design 3 (component specs), IBM Carbon (state matrices), Apple HIG (materiality & light), Adobe Spectrum (dark-first creative tooling), Atlassian (semantic tokens), GOV.UK (strict usage guardrails), and the W3C Design Tokens Format Module.
 
@@ -16,7 +16,7 @@ Neumorphism is **garnish, not navigation**. Soft extrusion mimics sculpted physi
 - **Tactile secondary controls:** secondary buttons, segmented toggles, recessed input wells. High-Contrast mode replaces the depth with 2px solid borders.
 
 ### When NOT to Use (Hard Prohibitions)
-- **Primary Calls to Action (CTAs):** Primary actions MUST be flat, solid-filled accent buttons (`.neu-btn-primary`), never soft-extruded surface-colored buttons.
+- **Primary Calls to Action (CTAs):** Primary actions MUST be flat, solid-filled accent buttons (`.neu-btn-primary`), never soft-extruded surface-colored buttons. (A renderer with real geometry may raise the solid accent body: [section 9](#9-3d-values-renderers-with-real-geometry).)
 - **Primary navigation & sidebars:** Do not extrude nav links, menus, or breadcrumbs.
 - **Dense text, articles, or documentation:** Keep reading surfaces flat.
 - **Data tables, spreadsheets, and long repeating lists:** Avoid layered shadows on repeated rows (visual noise + GPU raster cost).
@@ -193,3 +193,49 @@ The standard is tested by real products and changes with what they learn.
 2. **Bring evidence:** a measurement, a user's observation, or a platform limit.
 3. **Never leave a divergence.** Anything found diverging is settled by adopting the standard or amending it.
 4. **Record it.** Every change gets a row in [DECISIONS.md](DECISIONS.md): date, decision, evidence, where it came from.
+
+---
+
+## 9. 3D Values (renderers with real geometry)
+
+For a renderer that draws controls as lit solid bodies instead of painted shadows. These values stand **beside** the 2D ones; web and Qt Quick products are unaffected. All numbers are in `tokens.json` under `depth`, in px at 100 % scale.
+
+![The two looks: every state by day and at night](./assets/depth-looks.png)
+
+### Two looks
+A look is a complete set of numbers. The user picks one, may change any number, and may save the result as their own; the built-in looks never change.
+
+- **`moulded`** (default): one skin that bulges and dents, round edges, slightly domed controls.
+- **`low`**: thin and crisp, separate parts in narrow slots, short shadows.
+
+| Height above the surface | moulded | low |
+|---|---|---|
+| Soft button: rest / pointed / pressed / on | 6 / 8 / -3 / -2 | 3 / 4 / -1.5 / -1 |
+| Primary: rest / pointed / pressed | 6 / 8 / 1 | 3 / 4 / 0.5 |
+| Slider knob, dial | 9, 14 | 5, 8 |
+| Well floor | -3 | -2 |
+| Card on the canvas | 10 | 4 |
+| Tooltip, menu, dialog (underside) | 8, 16, 32 | 8, 16, 32 |
+
+### What the numbers mean
+- **Height** is the rim of the top face above the surface the part sits on; negative is below it. **Dome** moves the middle of the face, + up, - down. **Edge** rounds the top edge, **fillet** the foot. A part with a **gap** sits in a recess `slot` deep with a rounded `lip`.
+- **Material:** roughness and gloss strength belong to the look, not to a control.
+- **States** combine height with a second cue, as in section 4: pressed and on are below the surface with accent lettering, on is less deep than pressed. A press goes down in 60 ms; every other change takes 120 to 160 ms with the standard easing. With reduced motion, states change at once.
+- Lettering is printed on the face, and moves with it.
+
+### Light
+- One light for the whole scene, from the top left. At the default height a shadow is 1.64 times as long as the part is high.
+- A flat, unshadowed, level face shows exactly its colour token, whatever the light.
+
+### Two rules that differ in 3D
+1. **The primary button may be a raised body with a solid accent fill.** It stays the only button with one, and stays above the surface when pressed. In 2D it remains flat.
+2. **The accent is any colour the user chooses.** The four hues of section 3 keep their values. For any other colour, in OKLCH and keeping the hue:
+   - *text*: shift lightness (darker in light, lighter in dark) until it has 5.0:1 on canvas, raised, well, both control faces and the pointer tint. That leaves 4.5:1 on a face the light has shaded.
+   - *fill*: the colour itself, shifted the same way only if it is under 1.3:1 against canvas, raised or well.
+   - *ink on the fill*: the better of the theme's dark and light ink; if neither has 4.5:1, black or white.
+
+### Text in real shadow
+A calculated shadow is darker than a painted one. In light, secondary text on a sunk floor or under a floating panel uses `depth.textInWell`. Accent lettering sunk more than 8 px needs the same care; neither look goes that deep.
+
+### What any setting must keep
+A renderer that lets the user change these numbers keeps text at 4.5:1 or better, one visible focus ring, and state readable without depth, also at depth 0.
